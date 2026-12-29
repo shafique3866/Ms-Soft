@@ -59,6 +59,7 @@ h1 span{color:#facc15}
 <button type="button" onclick="var p=document.getElementById('pwd');p.type=p.type==='password'?'text':'password';this.innerHTML=p.type==='password'?'👁️':'🙈'" style="float:right;width:auto;margin-top:-54px;margin-right:12px;position:relative;z-index:2;background:none;border:0;font-size:22px;cursor:pointer;padding:4px">👁️</button>
 <div id="msg"></div>
 <button onclick="login()">▶ LOGIN</button>
+ <button type="button" onclick="forgot()" style="background:none;color:#166534">Forgot Password?</button>
 <div class="foot">MS SOFT © 2026</div>
 </div>
 </div>
@@ -84,4 +85,15 @@ function login(){
  }).catch(function(){msg.style.color='#dc2626';msg.innerHTML='📵 Internet nahi hai'});
 }
 document.getElementById('pwd').addEventListener('keydown',function(e){if(e.key==='Enter')login()});
+function forgot(){
+var id=document.getElementById('uid').value.trim();
+var msg=document.getElementById('msg');
+if(id.indexOf('@')<0){msg.style.color='#dc2626';msg.innerHTML='Pehle User Name wale khane mein apni Email likhen';return;}
+msg.style.color='#166534';msg.innerHTML='Email bheji ja rahi hai...';
+fetch('https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=AIzaSyBHtLHcK3rXSaJGD0mhN2s_w9PfcEKMFBE',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestType:'PASSWORD_RESET',email:id})})
+.then(function(r){return r.json();}).then(function(j){
+if(j.email){msg.innerHTML='✅ Password badalne ka link aapki Email par bhej diya gaya hai';}
+else{msg.style.color='#dc2626';msg.innerHTML='❌ Email nahi gayi, Email dobara check karen';}
+}).catch(function(){msg.style.color='#dc2626';msg.innerHTML='❌ Internet check karen';});
+});}
 </script></body></html>
