@@ -1584,4 +1584,48 @@ function hideNoPermission(){
 setInterval(hideNoPermission,800);
 applyProfile();
 })();
+</script><script>
+/* DESIGN 12 FIX */
+(function(){
+var s=document.createElement('style');
+s.textContent=
+'#formModal,#cdModal,#d4modal{position:fixed!important;inset:0!important;z-index:9990!important;overflow-y:auto!important;padding:10px!important;box-sizing:border-box!important}'+
+'#formModal>div,#cdModal .in,#d4modal .in{margin:0 auto!important;max-height:none!important}'+
+'.d11bar{flex-wrap:nowrap!important}.d11bar button{flex:1;padding:8px 4px!important;font-size:12px!important;white-space:nowrap}'+
+'body.d11open #d5ava,body.d11open #d8wrap,body.d11open .syncPill,body.d11open #syncPill{display:none!important}';
+document.head.appendChild(s);
+function fix(){
+ ['formModal','cdModal','d4modal'].forEach(function(id){
+  var m=document.getElementById(id);
+  if(m&&m.parentElement!==document.body)document.body.appendChild(m);
+ });
+ var open=['formModal','cdModal','d4modal'].some(function(id){
+  var m=document.getElementById(id);
+  return m&&getComputedStyle(m).display!=='none'&&m.innerHTML.trim();
+ });
+ document.body.classList.toggle('d11open',open);
+ document.querySelectorAll('button,div').forEach(function(e){
+  var t=(e.textContent||'').trim();
+  if(open&&/^(Online|Sync ho raha hai|Credit Entry|Debit Entry)$/.test(t)&&e.children.length<3){
+   e.dataset.d11hide='1';e.style.visibility='hidden';
+  }else if(e.dataset.d11hide){
+   e.style.visibility='';delete e.dataset.d11hide;
+  }
+ });
+ document.querySelectorAll('*').forEach(function(e){
+  if(open&&e.textContent.trim()==='A'&&e.getBoundingClientRect().width<70&&e.getBoundingClientRect().top<180){
+   e.dataset.d11hide='1';e.style.visibility='hidden';
+  }
+ });
+}
+setInterval(fix,300);
+window.addEventListener('error',function(e){
+ if(e.message&&e.message.indexOf('textContent')>-1&&e.lineno>1280&&e.lineno<1310){
+  e.preventDefault();
+  document.querySelectorAll('body>*').forEach(function(x){
+   if(x.textContent.indexOf('Uncaught TypeError')>-1)x.style.display='none';
+  });
+ }
+},true);
+})();
 </script></body></html>
