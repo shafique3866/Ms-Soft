@@ -1628,4 +1628,139 @@ window.addEventListener('error',function(e){
  }
 },true);
 })();
-</script></body></html>
+</script><script>
+/* DESIGN FINAL */
+(function(){
+var s=document.createElement('style');
+s.textContent=
+'.top{z-index:40!important}'+
+'#d5ava{z-index:41!important}#d5menu{z-index:42!important}#d8wrap{z-index:41!important}'+
+'#formModal,#cdModal,#d4modal{position:fixed!important;inset:0!important;z-index:9000!important;overflow-y:auto!important;padding:10px!important;box-sizing:border-box!important;background:rgba(15,23,42,.55)!important}'+
+'#formModal>div,#cdModal>div,#d4modal .in{margin:0 auto!important;animation:dfUp .3s ease}'+
+'@keyframes dfUp{from{transform:translateY(70px);opacity:0}to{transform:translateY(0);opacity:1}}'+
+'.d11bar{flex-wrap:nowrap!important}.d11bar button{flex:1;padding:8px 3px!important;font-size:12px!important;white-space:nowrap}'+
+'#d4modal .head{position:relative}';
+document.head.appendChild(s);
+window.closeD4=function(){var m=document.getElementById('d4modal');if(m)m.remove();go('Dashboard')};
+window.closeCd=function(){var m=document.getElementById('cdModal');if(m)m.remove()};
+function fixProfileBtn(){
+ document.querySelectorAll('#d5menu button').forEach(function(b){
+  if(b.textContent.indexOf('Profile')>-1&&!b.dataset.df){
+   b.dataset.df='1';
+   b.onclick=function(e){e.stopPropagation();d5Menu();if(typeof d11Profile==='function')d11Profile();else alert('Profile nahi mila')};
+  }
+ });
+}
+setInterval(fixProfileBtn,500);fixProfileBtn();
+})();
+  </script><script>
+/* PROFILE + ACCOUNT UPDATE POPUP */
+(function(){
+window.editAccount=function(i){
+ var k=KH[i];if(!k)return;
+ if(!(ISADMIN||can('updateEntry'))){alert('Update ki permission nahi hai');return}
+ openForm('<h3>✏️ Account Update</h3>'
+ +'<label><b>Account No</b></label><input id="eaNo">'
+ +'<label><b>Name</b></label><input id="eaName">'
+ +'<label><b>Phone Number</b></label><input id="eaPhone">'
+ +'<label><b>Address</b></label><input id="eaAddr">'
+ +'<label><b>Category</b></label><select id="eaCat">'
+ +cats.map(function(c){return '<option>'+c+'</option>'}).join('')
+ +'</select>'
+ +'<button class="btn" style="width:100%" onclick="saveEditAccount('+i+')">💾 SAVE UPDATE</button>');
+ eaNo.value=k.accno||'';eaName.value=k.name||'';
+ eaPhone.value=k.phone||'';eaAddr.value=k.address||'';
+ eaCat.value=k.cat||cats[0];
+};
+window.saveEditAccount=function(i){
+ var k=KH[i],old=k.name;
+ var n=eaName.value.trim(),ano=eaNo.value.trim(),ph=eaPhone.value.trim();
+ if(!n){alert('Naam likhein');return}
+ if(KH.some(function(x){return x.name===n&&x.name!==old})){
+  alert('❌ Ye naam pehle se mojood hai');return}
+ if(phoneTaken(ph,old)){
+  alert('❌ Ye mobile number pehle se mojood hai');return}
+ if(ano&&KH.some(function(x){return String(x.accno)===ano&&x.name!==old})){
+  alert('❌ Ye Account No pehle se mojood hai');return}
+ k.name=n;k.accno=ano;k.phone=ph;
+ k.address=eaAddr.value.trim();k.cat=eaCat.value;
+ KE.forEach(function(e){if(e.khata===old)e.khata=n});
+ closeForm();save();render();
+ alert('✅ Account Update ho gaya');
+};
+function fixProfile(){
+ document.querySelectorAll('#d5menu button').forEach(function(b){
+  if(b.textContent.indexOf('Profile')>-1&&!b.dataset.popup){
+   b.dataset.popup='1';
+   b.onclick=function(e){
+    e.stopPropagation();d5Menu();
+    if(typeof d11Profile==='function')d11Profile();
+    else alert('Profile wala hissa nahi mila');
+   };
+  }
+ });
+}
+setInterval(fixProfile,500);fixProfile();
+})();
+  </script><script>
+/* PRODUCT + CROP UPDATE POPUP */
+(function(){
+var _editAccount=window.editAccount;
+window.editAccount=function(i){
+ _editAccount(i);
+ var k=KH[i],h=document.querySelector('#formModal .d11head span');
+ if(h&&k)h.textContent='✏️ '+k.cat+' Update';
+};
+window.editProduct=function(i){
+ var p=PR[i];if(!p)return;
+ if(!(ISADMIN||can('updateEntry'))){alert('Update ki permission nahi hai');return}
+ var vs=varsOf(p);
+ openForm('<h3>✏️ '+p.cat+' Update</h3>'
+ +'<label><b>Account No</b></label><input id="epNo">'
+ +'<label><b>Name</b></label><input id="epName">'
+ +'<label><b>Category</b></label><input id="epCat" readonly>'
+ +'<div id="epVars"></div>'
+ +'<button class="btn blue" style="width:100%" onclick="epAddVariant()">➕ Variant</button>'
+ +'<button class="btn" style="width:100%" onclick="saveEditProduct('+i+')">💾 SAVE UPDATE</button>');
+ epNo.value=p.accno||'';epName.value=p.name||'';epCat.value=p.cat||'';
+ vs.forEach(function(v){epAddVariant(v)});
+ if(!vs.length)epAddVariant();
+};
+window.epAddVariant=function(v){
+ v=v||{vname:'',qty:'',rate:''};
+ var d=document.createElement('div');
+ d.className='epRow';
+ d.style.cssText='background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin:10px 0';
+ d.innerHTML='<label><b>Variant Name</b></label><input class="epVname">'
+ +'<label><b>Qty / Stock</b></label><input class="epQty" type="number">'
+ +'<label><b>Rate</b></label><input class="epRate" type="number">'
+ +'<button class="btn red sm" onclick="this.parentElement.remove()">🗑️ Variant Hatayein</button>';
+ document.getElementById('epVars').appendChild(d);
+ d.querySelector('.epVname').value=v.vname||'';
+ d.querySelector('.epQty').value=v.qty||0;
+ d.querySelector('.epRate').value=v.rate||0;
+};
+window.saveEditProduct=function(i){
+ var p=PR[i],old=p.name;
+ var n=epName.value.trim(),ano=epNo.value.trim();
+ if(!n){alert('Naam likhein');return}
+ if(PR.some(function(x){return x.name===n&&x.name!==old})){
+  alert('❌ Ye naam pehle se mojood hai');return}
+ if(ano&&PR.some(function(x){return String(x.accno)===ano&&x.name!==old})){
+  alert('❌ Ye Account No pehle se mojood hai');return}
+ var vs=[];
+ document.querySelectorAll('.epRow').forEach(function(r){
+  vs.push({
+   vname:r.querySelector('.epVname').value.trim(),
+   qty:+r.querySelector('.epQty').value||0,
+   rate:+r.querySelector('.epRate').value||0
+  });
+ });
+ if(!vs.length){alert('Kam az kam ek variant rakhein');return}
+ p.name=n;p.accno=ano;p.variants=vs;
+ KE.forEach(function(e){if(e.khata===old)e.khata=n});
+ closeForm();save();render();
+ alert('✅ '+p.cat+' Update ho gaya');
+};
+})();
+ </script></body></html>
