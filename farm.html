@@ -1326,4 +1326,262 @@ css.textContent='#d5ava{top:38px!important}'+
 '#d8wrap{top:46px!important}';
 document.head.appendChild(css);
 })();
+</script><script>
+/* DESIGN 11 */
+(function(){
+var css=document.createElement('style');
+css.textContent=
+'@keyframes d11up{from{transform:translateY(60px);opacity:0}to{transform:translateY(0);opacity:1}}'+
+'#d4modal .in,#formModal>div,#cdModal>div{animation:d11up .28s ease}'+
+'.d11head{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#14532d,#16a34a);color:#fff;border-radius:16px;padding:12px 14px;font-weight:bold;font-size:17px}'+
+'.d11x{background:#fff;color:#dc2626;border:2px solid #fecaca;width:38px;height:38px;border-radius:9px;font-size:18px;font-weight:bold;cursor:pointer;flex:none}'+
+'.d11bar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 4px}'+
+'.d11bar button{border:1.5px solid #cbd5e1;background:#fff;border-radius:9px;padding:8px 11px;font-weight:bold;font-size:13px;cursor:pointer;box-shadow:0 2px 5px #0001}'+
+'.d11bar .sv{background:#16a34a;color:#fff;border-color:#16a34a}.d11bar .dl{background:#dc2626;color:#fff;border-color:#dc2626}'+
+'.d11grp{grid-column:1/-1;font-weight:bold;color:#14532d;background:#dcfce7;border-radius:12px;padding:10px 13px;margin-top:6px}'+
+'.d11two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.d11side{border:1.5px solid #e2e8f0;border-radius:16px;padding:12px;background:#fff;min-width:0}'+
+'@media(max-width:700px){.d11two{grid-template-columns:1fr 1fr;gap:8px}.d11side{padding:8px;font-size:13px}}'+
+'body.d11open #d5ava,body.d11open #d8wrap{display:none!important}';
+document.head.appendChild(css);
+var DEFPROF={name:'TAWAKAL AGRICULTURE FARM',owner:'',phone:'',address:'Chak 34/12L, Chichawatni',logo:''};
+window.PROFILE=Object.assign({},DEFPROF,JSON.parse(localStorage.getItem(DB+'PROFILE')||'{}'));
+function saveProfile(){localStorage.setItem(DB+'PROFILE',JSON.stringify(PROFILE));if(typeof save==='function')save()}
+window.d11Profile=function(){
+ if(!(ISADMIN||can('profileEdit'))){alert('Profile badalne ki permission nahi hai');return}
+ openForm('<h3>👤 Profile</h3>'
+ +'<label><b>Farm / Company Name</b></label><input id="pfName" value="'+PROFILE.name.replace(/"/g,'&quot;')+'">'
+ +'<label><b>Owner Name</b></label><input id="pfOwner" value="'+(PROFILE.owner||'').replace(/"/g,'&quot;')+'">'
+ +'<label><b>Mobile Number</b></label><input id="pfPhone" value="'+(PROFILE.phone||'').replace(/"/g,'&quot;')+'">'
+ +'<label><b>Address</b></label><input id="pfAddr" value="'+(PROFILE.address||'').replace(/"/g,'&quot;')+'">'
+ +'<label><b>Logo / Photo</b></label><input id="pfLogo" type="file" accept="image/*">'
+ +(PROFILE.logo?'<img src="'+PROFILE.logo+'" style="width:80px;height:80px;object-fit:cover;border-radius:16px">':'')
+ +'<button class="btn" style="width:100%" onclick="d11ProfileSave()">💾 SAVE PROFILE</button>');
+};
+window.d11ProfileSave=function(){
+ PROFILE.name=pfName.value.trim()||DEFPROF.name;PROFILE.owner=pfOwner.value.trim();
+ PROFILE.phone=pfPhone.value.trim();PROFILE.address=pfAddr.value.trim();
+ var f=pfLogo.files[0];
+ if(f){var r=new FileReader();r.onload=function(){PROFILE.logo=r.result;saveProfile();closeForm();render();alert('✅ Profile save ho gaya')};r.readAsDataURL(f)}
+ else{saveProfile();closeForm();render();alert('✅ Profile save ho gaya')}
+};
+function applyProfile(){
+ document.title=PROFILE.name;
+ document.querySelectorAll('.top b,.mtop b').forEach(function(e){
+  if(e.textContent.indexOf('TAWAKAL')>-1||e.dataset.d11prof)e.textContent='🌾 '+PROFILE.name,e.dataset.d11prof=1;
+ });
+}
+var NEWPERMS=[['profileEdit','👤 Profile Badalna'],['permissionManage','🔐 Permission Dena'],
+['creditEntry','🟢 Credit Entry'],['debitEntry','🔴 Debit Entry'],
+['repDaily','🗓️ Report: Daily'],['repLedger','📒 Report: General Ledger'],
+['repAccount','👤 Report: Account'],['repProduct','📦 Report: Product'],
+['repCrop','🌾 Report: Crop'],['repAll','📊 Report: Sari Entries'],
+['bank','🏦 Bank'],['customer','🧑 Customer'],['expense','💸 Expense'],['asset','🏭 Asset'],
+['deleteEntry','🗑️ Delete Karna'],['updateEntry','✏️ Update Karna']];
+NEWPERMS.forEach(function(p){if(!PERMS.some(function(x){return x[0]===p[0]}))PERMS.push(p)});
+var _can=can;
+can=function(p){
+ if(ISADMIN)return true;
+ if(_can(p))return true;
+ if(p==='reports')return ['repDaily','repLedger','repAccount','repProduct','repCrop','repAll'].some(function(x){return _can(x)});
+ return false;
+};
+var VIEWPERM={'Daily Report':'repDaily','Holders Report':'repLedger','Account Report':'repAccount',
+'Product Report':'repProduct','Crop Report':'repCrop','Reports':'repAll','Bank':'bank','Expense':'expense','Asset':'asset','Customer':'customer'};
+['Customer','Bank','Expense','Asset'].forEach(function(c){if(cats.indexOf(c)<0)cats.push(c)});
+checkTrial=function(){var b=document.getElementById('lockBox');if(b)b.style.display='none';return trialLeft()};
+function trialBlock(){
+ if(trialLeft()>0)return false;
+ alert('🔒 Trial khatam ho gaya hai.\nEntry nahi ho sakti, sirf Report dekh sakte hain.');
+ return true;
+}
+['cdSave','singleSave','multiSave','spSave','cdEntrySave','addAccount','addProduct','addCrop'].forEach(function(fn){
+ if(typeof window[fn]==='function'){var old=window[fn];window[fn]=function(){if(trialBlock())return;return old.apply(this,arguments)}}
+});
+var _openForm=openForm;
+openForm=function(html){
+ var title='Form',m=html.match(/<h3>([\s\S]*?)<\/h3>/);
+ if(m){title=m[1];html=html.replace(m[0],'')}
+ _openForm('<div class="d11head"><span>'+title+'</span><button class="d11x" onclick="closeForm()">✕</button></div>'
+ +'<div class="d11bar"><button class="sv" onclick="d11Save(this)">💾 Save</button>'
+ +'<button onclick="d11Clear(this)">🧹 Clear</button>'
+ +(ISADMIN||can('deleteEntry')?'<button class="dl" onclick="d11Delete(this)">🗑️ Delete</button>':'')
+ +'<button onclick="closeForm()">✕ Close</button></div>'+html);
+ hideBigBtns(document.getElementById('formModal'));
+};
+function hideBigBtns(root){
+ if(!root)return;
+ root.querySelectorAll('button').forEach(function(b){
+  if(b.closest('.d11bar')||b.classList.contains('d11x'))return;
+  if(/SAVE|CREATE|Band Karein|REGISTER/i.test(b.textContent)&&!/Variant|Category|Line/i.test(b.textContent))b.style.display='none';
+ });
+}
+window.d11Save=function(btn){
+ var root=btn.closest('#formModal,#d4modal,#cdModal')||document,target=null;
+ root.querySelectorAll('button').forEach(function(b){
+  if(!target&&b!==btn&&/SAVE|CREATE/i.test(b.textContent)&&!/Variant|Category/i.test(b.textContent))target=b;
+ });
+ if(target)target.click();else alert('Save wala button nahi mila');
+};
+window.d11Clear=function(btn){
+ var root=btn.closest('#formModal,#d4modal,#cdModal')||document;
+ root.querySelectorAll('input,select,textarea').forEach(function(i){
+  if(i.type==='date')return;i.value='';i.dispatchEvent(new Event('input',{bubbles:true}));
+ });
+};
+window.d11Delete=function(btn){
+ var root=btn.closest('#formModal,#d4modal,#cdModal')||document,target=null;
+ root.querySelectorAll('button').forEach(function(b){
+  if(!target&&/Delete|Hatayein/i.test(b.textContent)&&!b.closest('.d11bar'))target=b;
+ });
+ if(target)target.click();else alert('Is form mein delete karne wali cheez select nahi hai');
+};
+function fixModal(modal,closeFn){
+ if(!modal||modal.dataset.d11)return;modal.dataset.d11=1;
+ var head=modal.querySelector('.head');
+ if(head){
+  var x=head.querySelector('button');
+  if(x){x.className='d11x';x.textContent='✕'}
+  var bar=document.createElement('div');bar.className='d11bar';
+  bar.innerHTML='<button class="sv" onclick="d11Save(this)">💾 Save</button><button onclick="d11Clear(this)">🧹 Clear</button>'
+   +(ISADMIN||can('deleteEntry')?'<button class="dl" onclick="d11Delete(this)">🗑️ Delete</button>':'')
+   +'<button onclick="'+closeFn+'">✕ Close</button>';
+  head.after(bar);
+ }
+ hideBigBtns(modal);
+}function d11Watch(){
+ var fm=document.getElementById('formModal'),cm=document.getElementById('cdModal'),dm=document.getElementById('d4modal');
+ fixModal(cm,'closeCd()');fixModal(dm,'closeD4()');
+ var open=[fm,cm,dm].some(function(m){return m&&m.style.display!=='none'&&m.offsetParent!==null});
+ document.body.classList.toggle('d11open',!!open);
+ applyProfile();
+}
+setInterval(d11Watch,400);
+function findBtn(words){
+ var bs=document.querySelectorAll('button,a,[onclick]');
+ for(var i=0;i<bs.length;i++){
+  var t=(bs[i].textContent||'').trim();
+  if(words.some(function(w){return t.toLowerCase().indexOf(w)>-1}))return bs[i];
+ }
+ return null;
+}
+window.d11Entry=function(type,kind){
+ closeForm();
+ setTimeout(function(){
+  var words={
+   single:[type+' single','single entry','single'],
+   double:[type+' double','double entry','double'],
+   multi:[type+' multi','multi entry','multi'],
+   transfer:[type+' transfer','transfer entry','transfer']
+  }[kind];
+  var b=findBtn(words);
+  if(b)b.click();
+  else alert(kind.toUpperCase()+' Entry wala purana button nahi mila');
+ },150);
+};
+window.d11EntryMenu=function(type){
+ if(trialLeft()<=0){alert('🔒 Trial khatam ho gaya hai.\nEntry nahi ho sakti, sirf Report dekh sakte hain.');return}
+ var credit=type==='credit';
+ var title=credit?'🟢 Credit / Aamdani':'🔴 Debit / Banam';
+ var first=credit?'Pehle Credit, phir Debit form khulega':'Pehle Banam, phir form khulega';
+ openForm('<h3>'+title+'</h3>'
+ +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">'
+ +'<button class="btn" onclick="d11Entry(\''+type+'\',\'single\')">1️⃣ Single Entry</button>'
+ +'<button class="btn" onclick="d11Entry(\''+type+'\',\'double\')">2️⃣ Double Entry</button>'
+ +'<button class="btn" onclick="d11Entry(\''+type+'\',\'multi\')">3️⃣ Multi Entry</button>'
+ +'<button class="btn" onclick="d11Entry(\''+type+'\',\'transfer\')">4️⃣ Transfer Entry</button>'
+ +'</div><p style="color:#64748b;font-size:13px">'+first+'<br>Multi aur Transfer mein line khud banti jayegi, Add Line ka button nahi hoga.</p>');
+};
+document.addEventListener('click',function(e){
+ var b=e.target.closest('button,a,[onclick]');if(!b)return;
+ var t=(b.textContent||'').trim();
+ if(/^🟢?\s*Credit Entry$/i.test(t)&&!b.dataset.d11menu){
+  e.preventDefault();e.stopPropagation();d11EntryMenu('credit');
+ }
+ if(/^🔴?\s*Debit Entry$/i.test(t)&&!b.dataset.d11menu){
+  e.preventDefault();e.stopPropagation();d11EntryMenu('debit');
+ }
+},true);
+function autoLine(root){
+ if(!root)return;
+ root.querySelectorAll('button').forEach(function(b){
+  if(/Add Line|Line Banayein|\+ Line/i.test(b.textContent))b.style.display='none';
+ });
+ root.querySelectorAll('input').forEach(function(inp){
+  if(inp.dataset.d11auto)return;inp.dataset.d11auto=1;
+  inp.addEventListener('input',function(){
+   var rows=root.querySelectorAll('input');
+   var last=rows[rows.length-1];
+   if(inp===last&&inp.value.trim()){
+    var add=null;
+    root.querySelectorAll('button').forEach(function(b){
+     if(/Add Line|Line Banayein|\+ Line/i.test(b.textContent))add=b;
+    });
+    if(add)setTimeout(function(){add.click();autoLine(root)},250);
+   }
+  });
+ });
+}
+setInterval(function(){
+ autoLine(document.getElementById('cdModal'));
+ autoLine(document.getElementById('formModal'));
+},700);
+function groupDashboard(){
+ var cards=document.querySelectorAll('#dashGrid>*,.dash>* ,.grid>*');
+ if(!cards.length||document.getElementById('d11grpCreate'))return;
+ var groups=[
+  ['d11grpCreate','➕ CREATE',['create','new account','new product','new crop','customer','bank','expense','asset']],
+  ['d11grpAccount','👤 ACCOUNT',['account','accounts','holder']],
+  ['d11grpEntry','🧾 ENTRY',['credit entry','debit entry','entry']],
+  ['d11grpReport','📊 REPORTS',['report','ledger','daily']],
+  ['d11grpAdmin','⚙️ ADMIN',['setting','permission','profile','user','trial']]
+ ];
+ var parent=cards[0].parentElement;
+ groups.forEach(function(g){
+  var head=document.createElement('div');
+  head.id=g[0];head.className='d11grp';head.textContent=g[1];
+  parent.appendChild(head);
+  cards.forEach(function(c){
+   var t=(c.textContent||'').toLowerCase();
+   if(g[2].some(function(w){return t.indexOf(w)>-1})&&!c.dataset.d11grp){
+    c.dataset.d11grp=g[1];parent.appendChild(c);
+   }
+  });
+ });
+ groups.forEach(function(g){
+  var head=document.getElementById(g[0]);
+  if(head&&(!head.nextElementSibling||head.nextElementSibling.classList.contains('d11grp')))head.style.display='none';
+ });
+}
+setInterval(groupDashboard,800);
+function addAdminButtons(){
+ if(document.getElementById('d11ProfileBtn'))return;
+ var host=document.querySelector('#dashGrid,.dash,.grid');
+ if(!host)return;
+ if(ISADMIN||can('profileEdit')){
+  var p=document.createElement('button');
+  p.id='d11ProfileBtn';p.className='btn';p.textContent='👤 Profile';
+  p.onclick=d11Profile;host.appendChild(p);
+ }
+ if(ISADMIN||can('permissionManage')){
+  var q=document.createElement('button');
+  q.id='d11PermBtn';q.className='btn';q.textContent='🔐 Permission';
+  q.onclick=function(){
+   if(typeof openPermissions==='function')openPermissions();
+   else if(typeof showPermissions==='function')showPermissions();
+   else alert('Permission wala purana form nahi mila');
+  };
+  host.appendChild(q);
+ }
+}
+setInterval(addAdminButtons,800);
+function hideNoPermission(){
+ document.querySelectorAll('button,a,[onclick]').forEach(function(b){
+  var t=(b.textContent||'').trim();
+  var key=VIEWPERM[t];
+  if(key&&!ISADMIN&&!can(key))b.style.display='none';
+ });
+}
+setInterval(hideNoPermission,800);
+applyProfile();
+})();
 </script></body></html>
