@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MS SOFT</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial;margin:0;min-height:100vh;background:linear-gradient(120deg,#14532d 0%,#65a30d 55%,#eab308 100%);color:#fff;padding:28px}
+.wrap{max-width:1180px;margin:auto;display:flex;gap:36px;align-items:center;min-height:calc(100vh - 56px)}
+.left{flex:1.4}.right{flex:1;display:flex;justify-content:center}
+h1{font-size:56px;margin:0;letter-spacing:1px}
+h1 span{color:#facc15}
+.sub{font-size:24px;font-weight:bold;margin:14px 0 6px;max-width:520px}
+.small{opacity:.92;margin-bottom:24px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:640px}
+.card{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:14px;backdrop-filter:blur(3px)}
+.card img{width:100%;height:110px;object-fit:cover;border-radius:12px;display:block;margin-bottom:10px}
+.card b{font-size:17px}.card p{margin:3px 0 0;font-size:13px;opacity:.92}
+.wa{position:fixed;left:18px;bottom:18px;z-index:99;background:#22c55e;color:#fff;font-weight:bold;border-radius:24px;padding:12px 20px;text-decoration:none;box-shadow:0 4px 14px #0005}
+.wa:active{transform:scale(.97)}
+.login{background:#fff;color:#111;border-radius:22px;padding:32px 30px;width:100%;max-width:400px;text-align:center;box-shadow:0 14px 40px #0005}
+.logo{width:64px;height:64px;margin:auto;border-radius:16px;background:linear-gradient(135deg,#166534,#f59e0b);color:#fff;font-size:28px;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.login h2{margin:16px 0 4px;font-size:28px}
+.login p{color:#64748b;margin:0 0 20px}
+.login label{display:block;text-align:left;font-weight:bold;font-size:14px;margin-top:12px}
+.login input{width:100%;padding:13px;margin:6px 0 4px;border:1px solid #cbd5e1;border-radius:12px;font-size:16px}
+.login button{width:100%;padding:15px;margin-top:18px;border:0;border-radius:14px;background:linear-gradient(90deg,#16a34a,#eab308,#db2777);color:#fff;font-size:17px;font-weight:bold;cursor:pointer;letter-spacing:1px}
+.login button:active{transform:scale(.98)}
+#msg{color:#dc2626;font-weight:bold;min-height:20px;margin-top:10px}
+.foot{color:#94a3b8;font-size:13px;margin-top:16px}
+@media(max-width:800px){
+ body{padding:18px;padding-bottom:84px}
+ .wrap{flex-direction:column;align-items:stretch;min-height:auto}
+ h1{font-size:42px}.sub{font-size:20px}
+ .cards{max-width:none}
+ .card img{height:90px}
+}
+</style></head><body>
+<div class="wrap">
+<div class="left">
+<h1>MS <span>SOFT</span></h1>
+<div class="sub">Complete accounts for your business, all in one place</div>
+<div class="small">Shop or farm, billing, stock, credit and reports. Everything easy, fast and secure.</div>
+<div class="cards">
+<div class="card"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=80" alt="Invoice"><b>🧾 Invoice</b><p>Fast billing, ready to print</p></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=600&q=80" alt="Stock"><b>📦 Stock</b><p>Products and stock control</p></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80" alt="Farm"><b>🌾 Farm</b><p>Accounts, credit debit and crop records</p></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80" alt="Reports"><b>📊 Reports</b><p>Daily sale and profit at a glance</p></div>
+</div>
+</div>
+<div class="right">
+<div class="login">
+<div class="logo">MS</div>
+<h2>Welcome Back</h2>
+<p>Enter your User Name and Password to open the software</p>
+<label>User Name</label>
+<input id="uid" placeholder="Enter User Name">
+<label>Password</label>
+<input id="pwd" type="password" placeholder="Enter Password">
+<button type="button" onclick="var p=document.getElementById('pwd');p.type=p.type==='password'?'text':'password';this.innerHTML=p.type==='password'?'👁️':'🙈'" style="float:right;width:auto;margin-top:-54px;margin-right:12px;position:relative;z-index:2;background:none;border:0;font-size:22px;cursor:pointer;padding:4px">👁️</button>
+<div id="msg"></div>
+<button onclick="login()">▶ LOGIN</button>
+<div class="foot">MS SOFT © 2026</div>
+</div>
+</div>
+</div>
+<a class="wa" href="#">💬 WhatsApp</a>
+<script>
+var ADMIN_ID='Tawakal.F2',ADMIN_PWD='Tfarm@786..';
+var FB='https://firestore.googleapis.com/v1/projects/ms-soft-c7e8b/databases/(default)/documents/mssoft/farm';
+function go(u){sessionStorage.setItem('MSUSER',JSON.stringify(u));location.href='farm.html'}
+function login(){
+ var id=document.getElementById('uid').value.trim();
+ var pwd=document.getElementById('pwd').value;
+ var msg=document.getElementById('msg');
+ if(!id||!pwd){msg.innerHTML='User Name aur Password likhein';return}
+ if(id===ADMIN_ID&&pwd===ADMIN_PWD){go({name:id,role:'Administrator',perms:'ALL'});return}
+ msg.style.color='#166534';msg.innerHTML='⏳ Check ho raha hai...';
+ fetch(FB,{cache:'no-store'}).then(r=>r.json()).then(j=>{
+  var data=JSON.parse(j.fields.data.stringValue);
+  var users=JSON.parse(data['MSFARM_USERS']||'[]');
+  var u=users.find(x=>x.name===id&&x.pwd===pwd);
+  if(u)go(u);
+  else{msg.style.color='#dc2626';msg.innerHTML='❌ User Name ya Password ghalat hai'}
+ }).catch(function(){msg.style.color='#dc2626';msg.innerHTML='📵 Internet nahi hai'});
+}
+document.getElementById('pwd').addEventListener('keydown',function(e){if(e.key==='Enter')login()});
+</script></body></html>

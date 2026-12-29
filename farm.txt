@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en"><head><script>window.onerror=function(m,s,l){document.body.innerHTML='<div style="padding:20px;color:red;font-size:18px">'+m+'<br>Line: '+l+'</div>'};</script><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAWAKAL AGRICULTURE FARM</title>
+<style>
+body{font-family:Arial;margin:0;background:#eef2f7}
+.top{background:#14532d;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;line-height:1.5}
+.top small{opacity:.9}
+#syncStatus{background:#fef9c3;color:#166534;font-weight:bold;border-radius:20px;padding:6px 14px;font-size:13px;display:inline-block;margin-top:6px}
+#syncSlide{height:5px;background:#e2e8f0;overflow:hidden;display:none}
+#syncSlide div{height:100%;width:40%;background:linear-gradient(90deg,#16a34a,#facc15,#db2777);border-radius:5px;animation:slide 1s linear infinite}
+@keyframes slide{0%{margin-left:-40%}100%{margin-left:100%}}
+body.syncing #syncSlide{display:block}
+.wrap{display:flex}.side{width:220px;background:#fff;min-height:92vh;padding:10px}
+.side button{display:block;width:100%;text-align:left;padding:11px;margin:4px 0;border:0;border-radius:12px;background:#f8fafc;cursor:pointer;font-size:15px;box-shadow:0 1px 4px #0001}
+.side button:active{transform:scale(.98)}
+.side button.on{background:#16a34a;color:#fff}
+.grp{background:linear-gradient(90deg,#14532d,#16a34a)!important;color:#fff;font-weight:bold}
+.sub{margin-left:14px!important;width:calc(100% - 14px)!important}
+.main{flex:1;padding:18px;min-width:0}.box{background:#fff;padding:18px;border-radius:16px;margin-bottom:15px;overflow-x:auto;box-shadow:0 2px 10px #0001}
+input,select{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #cbd5e1;border-radius:10px;box-sizing:border-box;background:#fff}
+input[type=checkbox]{width:auto;margin:0 8px 0 0;transform:scale(1.4)}
+.chk{display:block;background:#f8fafc;border-radius:10px;padding:11px;margin:6px 0;cursor:pointer}
+.btn{background:#16a34a;color:#fff;border:0;padding:11px 18px;border-radius:12px;cursor:pointer;box-shadow:0 2px 6px #0002;font-weight:bold}
+.btn:active{transform:scale(.97)}
+.blue{background:#2563eb}.pink{background:#db2777}.red{background:#dc2626}.orange{background:#ea580c}.grey{background:#64748b}.sm{padding:7px 11px;margin:2px}
+table{width:100%;border-collapse:separate;border-spacing:0 6px}
+th,td{border:0;padding:11px;text-align:left;white-space:nowrap}
+th{background:#dcfce7;color:#14532d;font-size:13px;text-transform:uppercase}
+th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}
+td{background:#f8fafc}
+td:first-child{border-radius:10px 0 0 10px}td:last-child{border-radius:0 10px 10px 0}
+tr:nth-child(even) td{background:#f0fdf4}
+.flex{display:flex;gap:12px}.flex div{flex:1}
+.vrow{background:#f8fafc;border:0;border-radius:12px;padding:10px;margin-bottom:10px;box-shadow:0 1px 4px #0001}
+.paybtn{flex:1;padding:16px;border-radius:14px;border:2px solid #e2e8f0;background:#fff;font-size:18px;font-weight:bold;cursor:pointer;margin-bottom:12px;box-shadow:0 2px 6px #0001}
+.paybtn.on{background:#16a34a;color:#fff;border-color:#16a34a}
+.calc{background:#fef9c3;border-radius:12px;padding:12px;margin-bottom:12px;font-weight:bold}
+.holders{display:flex;gap:12px;flex-wrap:wrap}.holders>div{flex:1;min-width:300px}
+.catrow td{background:#fef9c3!important;font-weight:bold}
+.subrow td{background:#e2e8f0!important;font-weight:bold}
+#offlineBox,#lockBox{position:fixed;inset:0;background:rgba(0,0,0,.8);color:#fff;display:none;align-items:center;justify-content:center;z-index:999;text-align:center;padding:20px}
+#offlineBox .in,#lockBox .in{background:#fff;color:#111;border-radius:18px;padding:30px;max-width:380px;width:100%}
+.mob{max-width:520px;margin:auto}
+.mtop{background:#facc15;margin:-18px -18px 0;padding:18px;border-radius:0 0 22px 22px}
+.mtop h1{margin:4px 0;font-size:28px}
+.mcards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.mcard{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 8px #0001}
+.mcard small{color:#64748b;font-weight:bold}.mcard b{font-size:24px;display:block;margin:6px 0}
+.mcard span{color:#db2777}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tile{background:#fff;border:0;border-radius:18px;padding:20px;text-align:center;cursor:pointer;box-shadow:0 2px 8px #0001}
+.tile:active{transform:scale(.97)}
+.tile .ic{font-size:42px;display:block;background:#f0fdf4;border-radius:50%;width:70px;height:70px;line-height:70px;margin:auto}
+.tile b{display:block;font-size:18px;margin:8px 0 2px}.tile span{color:#94a3b8}
+.bnav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:none;justify-content:space-around;padding:8px 0;border-top:1px solid #e2e8f0;z-index:50}
+.bnav button{background:none;border:0;font-size:11px;cursor:pointer}.bnav button b{display:block;font-size:19px}
+@media(max-width:700px){.side{display:none}.main{padding-bottom:80px}.bnav{display:flex}}
+@media(min-width:701px){
+ body{font-size:16px}
+ .side{width:250px;position:sticky;top:0;height:100vh;overflow-y:auto;box-sizing:border-box}
+ .main{padding:24px}
+ .mob{max-width:1100px}
+ .mtop{margin:0;border-radius:22px;padding:24px}
+ .tiles{grid-template-columns:repeat(4,1fr);gap:16px}
+ .tile{padding:26px 16px}
+ .tile:hover{box-shadow:0 6px 18px #0002}
+ .mcards{gap:16px}
+ .mcard b{font-size:30px}
+ .box{padding:24px}
+ th,td{padding:13px}
+ input,select{padding:13px;font-size:16px}
+ .side button{padding:13px;font-size:16px}
+}
+</style></head><body>
+<div id="app"></div>
+<div id="offlineBox"><div class="in"><h2>📵 Internet nahi hai</h2>
+<p>Net ke baghair app nahi chalegi.<br>Jese hi net aayega, khud chal padegi.</p>
+<button class="btn blue" onclick="boot()">🔄 Dobara try karein</button></div></div>
+<div id="lockBox"><div class="in"><h2>🔒 Trial Khatam Ho Gaya</h2>
+<p>30 din ka trial khatam ho gaya hai.<br>Aap ka data bilkul mehfooz hai.<br>Registration Key likh kar app dobara chalayein.</p>
+<input id="regCode" placeholder="MS-XXXXX-XXXX">
+<button class="btn" style="width:100%" onclick="doRegister()">✅ REGISTER KAREIN</button>
+<p id="regMsg" style="color:#dc2626;font-weight:bold"></p></div></div>
+<script>
+var ME=JSON.parse(sessionStorage.getItem('MSUSER')||'null');
+if(!ME)location.href='index.html';
+var ISADMIN=ME&&ME.role==='Administrator';
+var PERMS=[['dashboard','🏠 Dashboard'],['creditDebit','💱 Credit / Debit'],['salePurchase','🛒 Sale / Purchase'],
+['createAccount','👤 Create Account'],['accounts','📒 Accounts Dekhna'],
+['createProduct','📦 Create Product'],['products','🧴 Products Dekhna'],
+['createCrop','🌱 Create Crop'],['crops','🌾 Crops Dekhna'],['reports','📊 Reports']];
+function can(p){return ISADMIN||(ME.perms&&ME.perms.indexOf(p)>-1)}
+var DB='MSFARM_';
+var KH=[],KE=[],PR=[],cats=[],pcats=['Fertilizer','Pesticide','Seeds'],SUB={},USERS=[];
+var view='Dashboard',selKhata='',fromD='2026-01-01',toD='2026-12-31',openGroup='Accounts';
+var searchQ='',filterCat='All',spSel='',spType='Purchase',spKind='Product';
+var tillD=new Date().toISOString().slice(0,10),dailyD=tillD;
+var FARM_FB='https://firestore.googleapis.com/v1/projects/ms-soft-c7e8b/databases/(default)/documents/mssoft/farm';
+var farmTimer=null,lastSeen=0,syncing=false,pending=false,booted=false,syncText='⏳ Sync ho raha hai...';
+function loadLocal(){
+ KH=JSON.parse(localStorage.getItem(DB+'ACCOUNTS')||'[]');
+ KE=JSON.parse(localStorage.getItem(DB+'ENTRIES')||'[]');
+ PR=JSON.parse(localStorage.getItem(DB+'PRODUCTS')||'[]');
+ USERS=JSON.parse(localStorage.getItem(DB+'USERS')||'[]');
+ cats=JSON.parse(localStorage.getItem(DB+'CATS')||'null')||['Bank','Dealers','Commission Agents','Expense','Employee'];
+ SUB=JSON.parse(localStorage.getItem(DB+'SUBCATS')||'null')||{
+  'Pesticide':['Insecticide','Fungicide','Herbicide','Seed Care','Micro Nutrients']};
+ var catMap={'Beej':'Seeds','Khaad':'Fertilizer','Dawai':'Pesticide','Spray Machine':'Pesticide'};
+ PR.forEach(p=>{if(catMap[p.cat])p.cat=catMap[p.cat];
+  if(p.cat!=='Crop'&&pcats.indexOf(p.cat)<0)p.cat='Fertilizer';
+  if(p.cat==='Crop')p.subcat=''});
+ if(cats.indexOf('Cash')<0)cats.push('Cash');
+ if(!KH.some(k=>k.name==='Cash in Hand'))
+  KH.push({name:'Cash in Hand',cat:'Cash',accno:'',phone:'',address:''});
+}
+function storeLocal(){
+ localStorage.setItem(DB+'ACCOUNTS',JSON.stringify(KH));
+ localStorage.setItem(DB+'ENTRIES',JSON.stringify(KE));
+ localStorage.setItem(DB+'PRODUCTS',JSON.stringify(PR));
+ localStorage.setItem(DB+'USERS',JSON.stringify(USERS));
+ localStorage.setItem(DB+'CATS',JSON.stringify(cats));
+ localStorage.setItem(DB+'PCATS',JSON.stringify(pcats));
+ localStorage.setItem(DB+'SUBCATS',JSON.stringify(SUB));
+}
+function trialLeft(){
+ var start=+localStorage.getItem(DB+'TRIAL_START')||0;
+ var reg=+localStorage.getItem(DB+'REG_UNTIL')||0;
+ if(!start){start=Date.now();localStorage.setItem(DB+'TRIAL_START',start)}
+ var end=Math.max(start+30*864e5,reg);
+ return Math.ceil((end-Date.now())/864e5);
+}
+function trialText(){
+ var left=trialLeft();
+ if(left>3650)return 'Lifetime';
+ if(left>365)return Math.ceil(left/365)+' saal baqi';
+ return left+' din baqi';
+}
+function checkTrial(){
+ var left=trialLeft();
+ document.getElementById('lockBox').style.display=left>0?'none':'flex';
+ return left;
+}
+function keyCheck(body){
+ var s=body+'TAWAKAL786',h=0;
+ for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;
+ return ('0000'+h.toString(36).toUpperCase()).slice(-4);
+}
+function applyKey(code){
+ code=String(code||'').trim().toUpperCase();
+ var m=code.match(/^MS-([125L][A-Z0-9]{4})-([A-Z0-9]{4})$/);
+ if(!m||keyCheck(m[1])!==m[2])return false;
+ var y=m[1][0];
+ var days=y==='L'?36500:(+y)*365;
+ var cur=+localStorage.getItem(DB+'REG_UNTIL')||0;
+ var until=Math.max(Date.now(),cur)+days*864e5;
+ localStorage.setItem(DB+'REG_UNTIL',until);
+ return true;
+}
+function doRegister(){
+ if(!applyKey(document.getElementById('regCode').value)){
+  document.getElementById('regMsg').innerHTML='❌ Key ghalat hai';return;
+ }
+ save();checkTrial();render();
+ alert('✅ Registration ho gayi');
+}
+function doRegister2(){
+ if(!applyKey(document.getElementById('regCode2').value)){
+  alert('❌ Key ghalat hai');return;
+ }
+ save();checkTrial();render();
+ alert('✅ Registration ho gayi, ab '+trialText());
+}
+function syncMsg(t){
+ syncText=t;
+ var e=document.getElementById('syncStatus');
+ if(e)e.innerHTML=t;
+ document.body.classList.toggle('syncing',t.indexOf('⏳')>-1);
+}
+function syncTime(){var d=new Date();return d.getHours()+':'+('0'+d.getMinutes()).slice(-2)}
+function farmData(){storeLocal();var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf(DB)===0)o[k]=localStorage.getItem(k)}return o}
+function applyServer(o){
+ Object.keys(o).forEach(function(k){localStorage.setItem(k,o[k])});
+ loadLocal();
+}
+
+function fetchServer(){
+ return fetch(FARM_FB,{cache:'no-store'}).then(function(r){
+  if(r.status===404)return null;
+  if(!r.ok)throw 0;
+  return r.json();
+ }).then(function(j){
+  if(!j||!j.fields||!j.fields.data)return null;
+  return {data:JSON.parse(j.fields.data.stringValue),
+   at:j.fields.updatedAt?+j.fields.updatedAt.integerValue:0};
+ });
+}
+function uploadNow(){
+ var at=Date.now();
+ return fetch(FARM_FB,{method:'PATCH',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({fields:{data:{stringValue:JSON.stringify(farmData())},
+ updatedAt:{integerValue:String(at)}}})})
+ .then(function(r){if(!r.ok)throw 0;lastSeen=at;pending=false;
+  syncMsg('🟢 Online | ✅ Sync ho gaya '+syncTime())});
+}
+function save(){
+ storeLocal();pending=true;
+ syncMsg('⏳ Sync ho raha hai...');
+ clearTimeout(farmTimer);
+ farmTimer=setTimeout(function(){
+  if(syncing)return;syncing=true;
+  fetchServer().then(function(s){
+   if(s&&s.at>lastSeen)mergeServer(s.data);
+   return uploadNow();
+  }).then(function(){syncing=false;checkTrial();render()})
+  .catch(function(){syncing=false;showOffline()});
+ },400);
+}
+function showOffline(){
+ document.getElementById('offlineBox').style.display='flex';
+ syncMsg('🔴 Offline | 📵 Internet nahi hai');
+}
+function hideOffline(){document.getElementById('offlineBox').style.display='none'}
+function poll(force){
+ if(syncing||pending||document.hidden)return;
+ var a=document.activeElement;
+ if(!force&&a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))return;
+ syncMsg('⏳ Sync ho raha hai...');
+ fetchServer().then(function(s){
+  hideOffline();
+  if(s&&s.at>lastSeen){
+   lastSeen=s.at;applyServer(s.data);checkTrial();render();
+   syncMsg('🟢 Online | ✅ Naya data aa gaya '+syncTime());
+  }else syncMsg('🟢 Online | ✅ Sync ho gaya '+syncTime());
+ }).catch(function(){showOffline()});
+}
+function boot(){
+ syncMsg('⏳ Sync ho raha hai...');
+ fetchServer().then(function(s){
+  hideOffline();
+  if(s){lastSeen=s.at;applyServer(s.data)}
+  else{loadLocal();uploadNow().catch(showOffline)}
+  booted=true;checkTrial();render();
+  syncMsg('🟢 Online | ✅ Sync ho gaya '+syncTime());
+ }).catch(function(){
+  if(!booted)document.getElementById('app').innerHTML='';
+  showOffline();
+ });
+}
+window.addEventListener('offline',showOffline);
+window.addEventListener('online',function(){hideOffline();syncMsg('🟢 Online');if(booted)poll(true);else boot()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&booted)poll(false)});
+setInterval(function(){if(booted)poll(false)},5000);
+function newId(){return Date.now()+'-'+Math.random().toString(36).slice(2,8)}
+function today(){return new Date().toISOString().slice(0,10)}
+function bal(n){return KE.filter(e=>e.khata===n).reduce((s,e)=>s+e.debit-e.credit,0)}
+function balTill(n,d){return KE.filter(e=>e.khata===n&&e.d<=d).reduce((s,e)=>s+e.debit-e.credit,0)}
+function esc(s){return String(s).replace(/'/g,"\\'")}
+function go(v,g){view=v;if(g)openGroup=g;searchQ='';filterCat='All';render()}
+function logout(){sessionStorage.removeItem('MSUSER');location.href='index.html'}
+function varsOf(p){
+ if(!p.variants)p.variants=[{vname:'',qty:p.qty||0,rate:p.rate||0}];
+ return p.variants;
+}
+function productsOnly(){return PR.filter(p=>p.cat!=='Crop')}
+function cropsOnly(){return PR.filter(p=>p.cat==='Crop')}
+function newCategory(kind){
+ var c=prompt('New Category ka naam likhein');if(!c)return;c=c.trim();
+ var list=kind==='p'?pcats:cats;
+ if(list.indexOf(c)>-1){alert('Ye category pehle hai');return}
+ list.push(c);save();render();
+}
+function newSubCategory(cat){
+ if(!SUB[cat])SUB[cat]=[];
+ var c=prompt(cat+' ki New Category ka naam likhein');if(!c)return;c=c.trim();
+ if(SUB[cat].indexOf(c)>-1){alert('Ye category pehle hai');return}
+ SUB[cat].push(c);save();
+ var sel=document.getElementById('psc');
+ if(sel){sel.innerHTML=SUB[cat].map(x=>'<option>'+x+'</option>').join('');sel.value=c}
+ else render();
+}
+function delCategory(kind,i){
+ var list=kind==='p'?pcats:cats;
+ if(!confirm('Category "'+list[i]+'" Delete kar dein?'))return;
+ list.splice(i,1);save();render();
+}
+function addUser(){
+ var n=document.getElementById('un').value.trim();
+ var p=document.getElementById('up').value;
+ if(!n||!p){alert('User ID aur Password likhein');return}
+ if(USERS.some(u=>u.name===n)){alert('Ye User ID pehle hai');return}
+ var perms=[];
+ document.querySelectorAll('.perm:checked').forEach(c=>perms.push(c.value));
+ USERS.push({name:n,pwd:p,role:'User',perms:perms});
+ save();alert('✅ User ban gaya: '+n);render();
+}
+function editUserPerms(i){
+ var u=USERS[i];
+ PERMS.forEach(function(pr){
+  if(confirm(u.name+' ko "'+pr[1]+'" ki permission dein?\nOK = Haan, Cancel = Nahi')){
+   if(u.perms.indexOf(pr[0])<0)u.perms.push(pr[0]);
+  }else u.perms=u.perms.filter(x=>x!==pr[0]);
+ });
+ save();alert('✅ Permission save ho gayi');render();
+}
+function openingEntry(name){
+ return KE.find(e=>e.khata===name&&e.detail.indexOf('Opening Balance')===0);
+}
+function setOpening(name,amt,type){
+ var e=openingEntry(name);
+ if(!amt){if(e)KE=KE.filter(x=>x!==e);return}
+ if(e){e.debit=type==='Debit'?amt:0;e.credit=type==='Credit'?amt:0}
+ else KE.unshift({id:newId(),khata:name,d:today(),detail:'Opening Balance',
+  debit:type==='Debit'?amt:0,credit:type==='Credit'?amt:0});
+}
+function editOpening(name){
+ var e=openingEntry(name);
+ var cur=e?(e.debit||e.credit):0;
+ var amt=prompt(name+' ka Opening Balance likhein (0 = khatam)',cur);
+ if(amt===null)return;amt=+amt||0;
+ var type='Debit';
+ if(amt)type=confirm('Debit hai?\nOK = Debit, Cancel = Credit')?'Debit':'Credit';
+ setOpening(name,amt,type);save();alert('✅ Opening Balance save ho gaya');render();
+}
+function searchBar(list){
+ var h='<label><b>🔍 Search</b></label>'
+ +'<input placeholder="Account No, Name ya Phone likhein..." value="'+searchQ+'" oninput="searchQ=this.value;render();var i=document.querySelector(\'.sinput\');i.focus();i.setSelectionRange(i.value.length,i.value.length)" class="sinput">';
+ if(!list)return h;
+ return '<div class="flex"><div>'+h+'</div>'
+ +'<div><label><b>Filter</b></label><select onchange="filterCat=this.value;render()">'
+ +'<option '+(filterCat==='All'?'selected':'')+'>All</option>'
+ +list.map(c=>'<option '+(filterCat===c?'selected':'')+'>'+c+'</option>').join('')
+ +'</select></div></div>';
+}
+function accSearchHTML(label,selId){
+ return '<label><b>'+label+'</b></label>'
+ +'<input placeholder="🔍 Account No, Name ya Phone search karein..." oninput="filterAccSelect(this.value,\''+selId+'\')">'
+ +'<select id="'+selId+'">'+options()+'</select>';
+}
+function filterAccSelect(q,selId){
+ q=q.toLowerCase();
+ var sel=document.getElementById(selId);
+ sel.innerHTML='<option value="">-- Select Account --</option>'
+ +KH.concat(PR).filter(k=>k.name.toLowerCase().indexOf(q)>-1||String(k.accno||'').toLowerCase().indexOf(q)>-1||String(k.phone||'').indexOf(q)>-1)
+ .map(k=>'<option value="'+k.name+'">'+(k.accno?k.accno+' - ':'')+k.name+'</option>').join('');
+}
+function filterProdSelect(q){
+ q=q.toLowerCase();spSel='';
+ var src=spKind==='Crop'?cropsOnly():productsOnly();
+ var h='<option value="">-- Select '+spKind+' Variant --</option>';
+ src.forEach(p=>{varsOf(p).forEach(v=>{
+  var txt=(p.accno||'')+' '+p.name+' '+(p.subcat||'')+' '+v.vname;
+  if(txt.toLowerCase().indexOf(q)>-1)
+   h+='<option value="'+p.name+'|'+v.vname+'">'+(p.accno?p.accno+' - ':'')+p.name+(p.subcat?' - '+p.subcat:'')
+    +(v.vname?' - '+v.vname:'')+' (Stock: '+v.qty+(p.cat==='Crop'?' kg':'')+')</option>';
+ })});
+ document.getElementById('spProd').innerHTML=h;
+}
+function khTable(list){
+ if(!list.length)return '<p>No account yet.</p>';
+ return '<table><tr><th>Account No</th><th>Account</th><th>Category</th><th>Phone</th><th>Balance</th><th>Action</th></tr>'
+ +list.map(k=>{var i=KH.indexOf(k);return '<tr><td>'+(k.accno||'-')+'</td><td><b>'+k.name+'</b></td><td>'+k.cat+'</td><td>'+(k.phone||'-')+'</td><td><b>Rs '+bal(k.name)+'</b></td><td>'
+ +(can('reports')?'<button class="btn blue sm" onclick="selKhata=\''+esc(k.name)+'\';go(\'Account Report\',\'Reports\')">📒 Open</button>':'')
+ +(ISADMIN?'<button class="btn orange sm" onclick="editAccount('+i+')">✏️ Update</button>'
+ +'<button class="btn red sm" onclick="delAccount('+i+')">🗑️ Delete</button>':'')+'</td></tr>'}).join('')+'</table>';
+}
+function prodTable(list,action){
+ if(!list.length)return '<p>Abhi kuch nahi hai.</p>';
+ var isCropList=list.length&&list[0].cat==='Crop';
+ var rows='';
+ list.forEach(p=>{
+  var i=PR.indexOf(p),isCrop=p.cat==='Crop';
+  varsOf(p).forEach((v,vi)=>{
+   rows+='<tr><td>'+(vi===0?(p.accno||'-'):'')+'</td><td>'+(vi===0?'<b>'+p.name+'</b>':'')+'</td>'
+   +(isCrop?'':'<td>'+(vi===0?p.cat+(p.subcat?' - '+p.subcat:''):'')+'</td>')
+   +'<td>'+(v.vname||'-')+'</td><td>'+v.qty+(isCrop?' kg':'')+'</td><td>'+v.rate+(isCrop?' /mann':'')+'</td>'
+   +'<td>'+Math.round(isCrop?v.qty/40*v.rate:v.qty*v.rate)+'</td>'
+   +(action?'<td>'+(vi===0&&ISADMIN?'<button class="btn orange sm" onclick="editProduct('+i+')">✏️ Update</button>'
+   +'<button class="btn red sm" onclick="delProduct('+i+')">🗑️ Delete</button>':'')+'</td>':'')+'</tr>';
+  });
+ });
+ return '<table><tr><th>Account No</th><th>Name</th>'+(isCropList?'':'<th>Category</th>')
+ +'<th>Variant</th><th>Stock</th><th>Rate</th><th>Total</th>'
+ +(action?'<th>Action</th>':'')+'</tr>'+rows+'</table>';
+}
+function holdersTable(kind,q){
+ var sn=0,total=0,rows='';
+ var allCats=cats.slice();
+ KH.forEach(k=>{if(allCats.indexOf(k.cat)<0)allCats.push(k.cat)});
+ allCats.forEach(cat=>{
+  var list=KH.filter(k=>{
+   var b=balTill(k.name,tillD);
+   return k.cat===cat&&(kind==='Credit'?b<0:b>0)
+    &&(k.name.toLowerCase().indexOf(q)>-1||String(k.accno||'').toLowerCase().indexOf(q)>-1||String(k.phone||'').indexOf(q)>-1);
+  });
+  if(!list.length)return;
+  rows+='<tr class="catrow"><td colspan="5">'+cat+'</td></tr>';
+  var sub=0;
+  list.forEach(k=>{
+   var amt=Math.abs(balTill(k.name,tillD));sub+=amt;sn++;
+   rows+='<tr><td>'+sn+'</td><td>'+(k.accno||'-')+'</td><td>'+k.name+'</td><td>'+(k.phone||'-')+'</td><td>'+amt+'</td></tr>';
+  });
+  total+=sub;
+  rows+='<tr class="subrow"><td colspan="4">'+cat+' Total</td><td>'+sub+'</td></tr>';
+ });
+ return '<h3>LIST OF '+kind.toUpperCase()+' HOLDERS</h3>'
+ +'<table><tr><th>S.N</th><th>Account</th><th>Name</th><th>Phone #</th><th>'+kind+' Amount</th></tr>'
+ +(rows||'<tr><td colspan="5">Koi account nahi</td></tr>')
+ +'<tr class="catrow"><td colspan="4">TOTAL</td><td>'+total+'</td></tr></table>';
+}
+
+
+function editProduct(i){
+ var p=PR[i],isCrop=p.cat==='Crop';
+ var ano=prompt('Account No',p.accno||'');if(ano===null)return;
+ var n=prompt((isCrop?'Crop':'Product')+' ka naam',p.name);if(!n)return;
+ var sub='';
+ if(!isCrop){
+  var cat=prompt('Category likhein: '+pcats.join(', '),p.cat);if(!cat)return;p.cat=cat.trim();
+  if(pcats.indexOf(p.cat)<0)pcats.push(p.cat);
+  if(SUB[p.cat]){
+   sub=prompt(p.cat+' Sub Category likhein: '+SUB[p.cat].join(', '),p.subcat||SUB[p.cat][0]);
+   if(sub===null)return;sub=sub.trim();
+   if(SUB[p.cat].indexOf(sub)<0)SUB[p.cat].push(sub);
+  }
+ }
+ var cur=varsOf(p).map(v=>v.vname).join(', ');
+ var txt=prompt('Variants ke naam likhein, darmiyan mein comma:\nMisal: 50kg Bag, 25kg Bag',cur);
+ if(txt===null)return;
+ var old=varsOf(p);
+ var vs=txt.split(',').map(s=>s.trim()).filter(s=>s).map(name=>{
+  var o=old.find(v=>v.vname===name);
+  return o||{vname:name,qty:0,rate:0};
+ });
+ if(!vs.length){alert('Kam az kam ek variant likhein');return}
+ p.accno=ano.trim();p.name=n.trim();p.subcat=sub;p.variants=vs;delete p.qty;delete p.rate;
+ save();alert('✅ Update ho gaya');render();
+}
+
+function ledger(n){
+ var run=0,rows=KE.filter(e=>e.khata===n&&e.d>=fromD&&e.d<=toD);
+ return '<div class="box"><h3>📒 '+n+' | Balance Rs '+bal(n)+'</h3>'
+ +'<div class="flex"><div><label>From Date</label><input type="date" value="'+fromD+'" onchange="fromD=this.value;render()"></div>'
+ +'<div><label>To Date</label><input type="date" value="'+toD+'" onchange="toD=this.value;render()"></div></div>'
+ +'<table><tr><th>Date</th><th>Detail</th><th>Debit</th><th>Credit</th><th>Balance</th></tr>'
+ +rows.map(e=>{run+=e.debit-e.credit;return '<tr><td>'+e.d+'</td><td>'+e.detail+'</td><td>'+(e.debit||'')+'</td><td>'+(e.credit||'')+'</td><td><b>'+run+'</b></td></tr>'}).join('')
+ +'</table><br><button class="btn blue" onclick="window.print()">🖨️ Print</button></div>';
+}
+function options(){return '<option value="">-- Select Account --</option>'+KH.concat(PR).map(k=>'<option value="'+k.name+'">'+(k.accno?k.accno+' - ':'')+k.name+'</option>').join('')}
+
+function cdSave(){
+ var f=document.getElementById('cdFrom').value,t=document.getElementById('cdTo').value;
+ var a=+document.getElementById('cdAmt').value||0,d=document.getElementById('cdDetail').value;
+ if(!f||!t||f===t||!a){alert('Dono accounts aur amount check karein');return}
+ KE.push({id:newId(),khata:t,d:today(),detail:d+' ('+f+' se) ['+ME.name+']',debit:a,credit:0});
+ KE.push({id:newId(),khata:f,d:today(),detail:d+' ('+t+' ko) ['+ME.name+']',debit:0,credit:a});
+ save();alert('Save: '+f+' Credit / '+t+' Debit Rs '+a);render();
+}
+function variantRowHTML(){
+ return '<div class="vrow"><label><b>Variant Name</b></label>'
+ +'<input class="vname" placeholder="Misal: 50kg Bag / 25kg Bag / 1 Litre">'
+ +'<button class="btn red sm" onclick="this.parentNode.remove()">🗑️ Ye Variant Hatayein</button></div>';
+}
+function addVariantRow(){
+ document.getElementById('variants').insertAdjacentHTML('beforeend',variantRowHTML());
+}
+function pcChanged(){
+ var cat=document.getElementById('pc').value;
+ var box=document.getElementById('subcatBox');
+ if(SUB[cat]){
+  box.style.display='block';
+  document.getElementById('subcatLabel').innerHTML='<b>'+cat+' Sub Category</b>';
+  document.getElementById('psc').innerHTML=SUB[cat].map(c=>'<option>'+c+'</option>').join('');
+  document.getElementById('newSubBtn').setAttribute('onclick',"newSubCategory('"+cat+"')");
+ }else box.style.display='none';
+}
+function collectVariants(){
+ var vs=[];
+ document.querySelectorAll('.vrow').forEach(r=>{
+  var vn=r.querySelector('.vname').value.trim();
+  if(vn)vs.push({vname:vn,qty:0,rate:0});
+ });
+ return vs;
+}
+
+
+function spCalc(){
+ var q=+document.getElementById('spQty').value||0;
+ var r=+document.getElementById('spRate').value||0;
+ if(spKind==='Crop'){
+  var mann=q/40,gross=mann*r,exp=0;
+  document.querySelectorAll('.exp').forEach(i=>exp+=+i.value||0);
+  document.getElementById('spCalcBox').innerHTML=
+   '⚖️ '+q+' kg = <b>'+mann.toFixed(2)+' mann</b><br>'
+   +'💰 Kul Raqam: <b>Rs '+Math.round(gross)+'</b><br>'
+   +'➖ Kharchay: <b>Rs '+exp+'</b><br>'
+   +'✅ Asal Raqam: <b>Rs '+Math.round(gross-exp)+'</b>';
+  document.getElementById('spAmt').value=Math.round(gross-exp);
+ }else{
+  document.getElementById('spAmt').value=q*r;
+ }
+}
+function spSave(){
+ var qty=+document.getElementById('spQty').value||0;
+ var rate=+document.getElementById('spRate').value||0;
+ if(!spSel){alert(spKind+' variant select karein');return}
+ if(!qty||!rate){alert('Qty/Wazan aur Rate likhein');return}
+ var debitAcc=document.getElementById('spDebit').value;
+ var creditAcc=document.getElementById('spCredit').value;
+ if(!debitAcc||!creditAcc){alert('Debit Account aur Credit Account dono select karein, dono ke baghair entry save nahi hogi');return}
+ if(debitAcc===creditAcc){alert('Dono account alag alag select karein');return}
+ var parts=spSel.split('|'),pname=parts[0],vname=parts[1]||'';
+ var p=PR.find(x=>x.name===pname);
+ var v=varsOf(p).find(x=>x.vname===vname);
+ var isCrop=p.cat==='Crop';
+ if(spType==='Sale'&&v.qty<qty){alert('Stock kam hai, sirf '+v.qty+(isCrop?' kg':'')+' hai');return}
+ v.qty+=spType==='Purchase'?qty:-qty;v.rate=rate;
+ var amt=+document.getElementById('spAmt').value||0;
+ var detail;
+ if(isCrop){
+  var e1=+document.getElementById('expComm').value||0;
+  var e2=+document.getElementById('expMaz').value||0;
+  var e3=+document.getElementById('expKiraya').value||0;
+  var e4=+document.getElementById('expKanta').value||0;
+  detail=spType+' Crop: '+(p.accno?p.accno+' - ':'')+pname+(vname?' ('+vname+')':'')
+   +' '+qty+'kg ('+(qty/40).toFixed(2)+' mann) @ '+rate+'/mann'
+   +' | Kharchay: Commission '+e1+', Mazdoori '+e2+', Kiraya '+e3+', Kanta '+e4;
+ }else{
+  detail=spType+': '+(p.accno?p.accno+' - ':'')+pname+(vname?' ('+vname+')':'')+' x '+qty+' @ '+rate;
+ }
+ detail+=' ['+ME.name+']';
+ KE.push({id:newId(),khata:debitAcc,d:today(),detail:detail+' ('+creditAcc+' Credit)',debit:amt,credit:0});
+ KE.push({id:newId(),khata:creditAcc,d:today(),detail:detail+' ('+debitAcc+' Debit)',debit:0,credit:amt});
+ save();alert(spType+' Save: '+pname+' Rs '+amt+'\n'+debitAcc+' Debit / '+creditAcc+' Credit');render();
+}
+function sideHTML(){
+ var h='';
+ if(can('dashboard'))h+='<button class="'+(view==='Dashboard'?'on':'')+'" onclick="go(\'Dashboard\')">🏠 Dashboard</button>';
+ if(can('creditDebit'))h+='<button style="background:#db2777;color:#fff;font-weight:bold" onclick="go(\'Credit / Debit\')">💱 Credit / Debit</button>';
+ if(can('salePurchase'))h+='<button style="background:#2563eb;color:#fff;font-weight:bold" onclick="go(\'Sale / Purchase\')">🛒 Sale / Purchase</button>';
+ var groups={};
+ if(can('createAccount')||can('accounts')){
+  groups['Accounts']=[];
+  if(can('createAccount'))groups['Accounts'].push('Create Account');
+  if(can('accounts'))groups['Accounts'].push('Accounts'),groups['Accounts']=groups['Accounts'].concat(cats);
+ }
+ if(can('createProduct')||can('products')){
+  groups['Products']=[];
+  if(can('createProduct'))groups['Products'].push('Create Product');
+  if(can('products'))groups['Products'].push('Products'),groups['Products']=groups['Products'].concat(pcats);
+ }
+ if(can('createCrop')||can('crops')){
+  groups['Crops']=[];
+  if(can('createCrop'))groups['Crops'].push('Create Crop');
+  if(can('crops'))groups['Crops'].push('Crops');
+ }
+ if(can('reports'))groups['Reports']=['Reports','Daily Report','Holders Report','Account Report','Product Report','Crop Report'];
+ var icons={'Accounts':'📒','Products':'📦','Crops':'🌾','Reports':'📊'};
+ Object.keys(groups).forEach(function(g){
+  h+='<button class="grp" onclick="openGroup=openGroup===\''+g+'\'?\'\':\''+g+'\';render()">'+icons[g]+' '+g+' '+(openGroup===g?'▾':'▸')+'</button>';
+  if(openGroup===g){
+   groups[g].forEach(m=>{h+='<button class="sub '+(view===m?'on':'')+'" onclick="go(\''+esc(m)+'\',\''+g+'\')">'+m+'</button>'});
+   if(g==='Accounts'&&ISADMIN)h+='<button class="sub" onclick="newCategory(\'a\')">➕ New Category</button>';
+  }
+ });
+ return h;
+}
+function matchQ(p,q){
+ return p.name.toLowerCase().indexOf(q)>-1||String(p.accno||'').toLowerCase().indexOf(q)>-1
+  ||(p.subcat||'').toLowerCase().indexOf(q)>-1
+  ||varsOf(p).some(v=>v.vname.toLowerCase().indexOf(q)>-1);
+}
+function entriesTable(rows){
+ var rd=rows.reduce((s,e)=>s+e.debit,0),rc=rows.reduce((s,e)=>s+e.credit,0);
+ return '<p><b>Total Debit: Rs '+rd+' &nbsp;|&nbsp; Total Credit: Rs '+rc+'</b></p>'
+ +'<table><tr><th>Date</th><th>Account</th><th>Detail</th><th>Debit</th><th>Credit</th></tr>'
+ +rows.map(e=>'<tr><td>'+e.d+'</td><td>'+e.khata+'</td><td>'+e.detail+'</td><td>'+(e.debit||'')+'</td><td>'+(e.credit||'')+'</td></tr>').join('')
+ +'</table><br><button class="btn blue" onclick="window.print()">🖨️ Print Report</button>';
+}
+function tile(perm,viewName,group,icon,label,urdu){
+ if(!can(perm))return '';
+ return '<button class="tile" onclick="go(\''+viewName+'\''+(group?',\''+group+'\'':'')+')"><span class="ic">'+icon+'</span><b>'+label+'</b><span>'+urdu+'</span></button>';
+}
+function render(){
+ var h='',q=searchQ.toLowerCase();
+ if(view==='Dashboard'&&can('dashboard')){
+  var td=KE.reduce((s,e)=>s+e.debit,0),tc=KE.reduce((s,e)=>s+e.credit,0);
+  h='<div class="mob"><div class="mtop">'
+  +'<h1>Salaam! السلام علیکم</h1><b>TAWAKAL AGRICULTURE FARM</b><br><span style="color:#475569">Chak 34/12L, Chichawatni</span></div>'
+  +'<div class="mcards"><div class="mcard"><small>TOTAL DEBIT</small><b>Rs '+td+'</b><span>کل خرچ</span></div>'
+  +'<div class="mcard"><small>TOTAL CREDIT</small><b>Rs '+tc+'</b><span>کل آمدن</span></div></div>'
+  +'<div class="tiles">'
+  +tile('creditDebit','Credit / Debit','','💱','Credit / Debit','نئی انٹری')
+  +tile('salePurchase','Sale / Purchase','','🛒','Sale / Purchase','خرید و فروخت')
+  +tile('createAccount','Create Account','Accounts','👤','Create Account','نیا کھاتہ')
+  +tile('accounts','Accounts','Accounts','📒','Accounts','کھاتے')
+  +tile('createProduct','Create Product','Products','📦','Create Product','نئی پروڈکٹ')
+  +tile('products','Products','Products','🧴','Products','پروڈکٹ')
+  +tile('createCrop','Create Crop','Crops','🌱','Create Crop','نئی فصل')
+  +tile('crops','Crops','Crops','🌾','Crops','فصلیں')
+  +tile('reports','Reports','Reports','📊','Reports','رپورٹس')
+  +tile('reports','Crop Report','Reports','🏪','Crop Stock','فصل اسٹاک')
+  +tile('reports','Daily Report','Reports','🗓️','Daily Report','روزانہ رپورٹ')
+  +tile('reports','Holders Report','Reports','⚖️','Holders Report','کریڈٹ / ڈیبٹ')
+  +'</div></div>';
+ }else if(view==='Settings'&&ISADMIN){
+  h='<div class="box"><h3>👥 Users</h3>'
+  +'<label><b>User ID</b></label><input id="un" placeholder="Misal: Ali.1">'
+  +'<label><b>Password</b></label><input id="up" placeholder="Password">'
+  +'<label><b>Permission (jis par tick karein ge, sirf wohi nazar aayega)</b></label>'
+  +PERMS.map(pr=>'<label class="chk"><input type="checkbox" class="perm" value="'+pr[0]+'" checked>'+pr[1]+'</label>').join('')
+  +'<button class="btn" style="width:100%;margin-top:10px" onclick="addUser()">➕ CREATE USER</button>'
+  +(USERS.length?'<table><tr><th>User ID</th><th>Permission</th><th>Action</th></tr>'
+   +USERS.map((u,i)=>'<tr><td><b>'+u.name+'</b></td><td>'+u.perms.length+' cheezein</td><td>'
+   +'<button class="btn orange sm" onclick="editUserPerms('+i+')">✏️ Permission</button>'
+   +'<button class="btn red sm" onclick="delUser('+i+')">🗑️ Delete</button></td></tr>').join('')+'</table>'
+   :'<p>Abhi koi user nahi hai.</p>')
+  +'</div>'
+  +'<div class="box"><h3>💰 Opening Balance</h3>'
+  +'<table><tr><th>Account No</th><th>Account</th><th>Opening Balance</th><th>Action</th></tr>'
+  +KH.map(k=>{var e=openingEntry(k.name);
+   return '<tr><td>'+(k.accno||'-')+'</td><td><b>'+k.name+'</b></td><td>'
+   +(e?('Rs '+(e.debit||e.credit)+' '+(e.debit?'Debit':'Credit')):'-')
+   +'</td><td><button class="btn orange sm" onclick="editOpening(\''+esc(k.name)+'\')">✏️ Update</button></td></tr>'}).join('')
+  +'</table></div>'
+  +'<div class="box"><h3>⏳ Trial / Registration</h3><p><b>'+trialText()+'</b></p>'
+  +'<label><b>Registration Key</b></label><input id="regCode2" placeholder="MS-XXXXX-XXXX">'
+  +'<button class="btn blue" style="width:100%" onclick="doRegister2()">✅ KEY LAGAYEIN</button></div>'
+  +'<div class="box"><h3>📒 Account Categories</h3>'
+  +cats.map((c,i)=>'<p><b>'+c+'</b> <button class="btn red sm" onclick="delCategory(\'a\','+i+')">🗑️ Delete</button></p>').join('')
+  +'<button class="btn blue" onclick="newCategory(\'a\')">➕ New Account Category</button></div>'
+  +'<div class="box"><h3>📦 Product Categories</h3>'
+  +pcats.map((c,i)=>'<p><b>'+c+'</b>'+(SUB[c]?' ('+SUB[c].join(', ')+')':'')
+  +' <button class="btn red sm" onclick="delCategory(\'p\','+i+')">🗑️ Delete</button></p>').join('')
+  +'<button class="btn blue" onclick="newCategory(\'p\')">➕ New Product Category</button></div>'
+  +'<div class="box"><h3>☁️ Data</h3>'
+  +'<button class="btn blue" onclick="poll(true)">🔄 Sync</button> '
+  +'<button class="btn red" onclick="logout()">🚪 Logout</button></div>';
+ }else if(view==='Create Account'&&can('createAccount')){
+  h='<div class="box"><label><b>Account No</b></label><input id="ano" placeholder="Misal: 301">'
+  +'<label><b>Name</b></label><input id="an" placeholder="Account ka naam">'
+  +'<label><b>Phone Number</b></label><input id="ap" placeholder="03XXXXXXXXX">'
+  +'<label><b>Address</b></label><input id="aa" placeholder="Address">'
+  +'<label><b>Category</b></label><select id="ac">'+cats.map(c=>'<option>'+c+'</option>').join('')+'</select>'
+  +(ISADMIN?'<button class="btn blue" style="width:100%;margin:-4px 0 12px" onclick="newCategory(\'a\')">➕ New Category</button>'
+   +'<div class="flex"><div><label><b>Opening Balance</b></label><input id="aob" type="number" placeholder="0"></div>'
+   +'<div><label><b>Debit / Credit</b></label><select id="aobt"><option>Debit</option><option>Credit</option></select></div></div>':'')
+  +'<button class="btn" style="width:100%;font-size:16px" onclick="addAccount()">💾 CREATE ACCOUNT</button></div>';
+ }else if((view==='Accounts'||cats.indexOf(view)>-1)&&can('accounts')){
+  var list=KH.filter(k=>(view==='Accounts'||k.cat===view)&&(filterCat==='All'||k.cat===filterCat)
+   &&(k.name.toLowerCase().indexOf(q)>-1||String(k.accno||'').toLowerCase().indexOf(q)>-1||String(k.phone||'').indexOf(q)>-1));
+  h='<div class="box">'+searchBar(cats)+khTable(list)+'</div>';
+ }else if(view==='Create Product'&&can('createProduct')){
+  h='<div class="box"><label><b>Account No</b></label><input id="pano" placeholder="Misal: 101">'
+  +'<label><b>Product Name</b></label><input id="pn" placeholder="Misal: Urea Khaad">'
+  +'<label><b>Category</b></label><select id="pc" onchange="pcChanged()">'+pcats.map(c=>'<option>'+c+'</option>').join('')+'</select>'
+  +'<div id="subcatBox" style="display:none"><label id="subcatLabel"><b>Sub Category</b></label>'
+  +'<select id="psc"></select>'
+  +(ISADMIN?'<button id="newSubBtn" class="btn blue" style="width:100%;margin:-4px 0 12px">➕ New Category</button>':'')+'</div>'
+  +'<h3>📦 Variants</h3><div id="variants">'+variantRowHTML()+'</div>'
+  +'<button class="btn orange" style="width:100%;margin-bottom:12px" onclick="addVariantRow()">➕ Add Variant</button>'
+  +'<button class="btn" style="width:100%;font-size:16px" onclick="addProduct()">💾 CREATE PRODUCT</button></div>';
+ }else if(view==='Create Crop'&&can('createCrop')){
+  h='<div class="box"><label><b>Account No</b></label><input id="pano" placeholder="Misal: 201">'
+  +'<label><b>Crop Name</b></label><input id="pn" placeholder="Misal: Gandum, Makai, Kapas">'
+  +'<h3>🌾 Variants</h3><div id="variants">'+variantRowHTML()+'</div>'
+  +'<button class="btn orange" style="width:100%;margin-bottom:12px" onclick="addVariantRow()">➕ Add Variant</button>'
+  +'<button class="btn" style="width:100%;font-size:16px" onclick="addCrop()">💾 CREATE CROP</button></div>';
+ }else if((view==='Products'||pcats.indexOf(view)>-1)&&can('products')){
+  var plist=productsOnly().filter(p=>(view==='Products'||p.cat===view)&&(filterCat==='All'||p.cat===filterCat)&&matchQ(p,q));
+  h='<div class="box">'+searchBar(pcats)+prodTable(plist,true)+'</div>';
+ }else if(view==='Crops'&&can('crops')){
+  var clist=cropsOnly().filter(p=>matchQ(p,q));
+  h='<div class="box">'+searchBar(null)+prodTable(clist,true)+'</div>';
+ }else if(view==='Credit / Debit'&&can('creditDebit')){
+  h='<div class="box">'+accSearchHTML('From Account (Credit)','cdFrom')
+  +accSearchHTML('To Account (Debit)','cdTo')
+  +'<label><b>Detail</b></label><input id="cdDetail" placeholder="Khaad li / Fasal bechi">'
+  +'<label><b>Amount</b></label><input id="cdAmt" type="number">'
+  +'<button class="btn pink" style="width:100%;font-size:16px" onclick="cdSave()">SAVE ENTRY</button></div>';
+ }else if(view==='Sale / Purchase'&&can('salePurchase')){
+  var src=spKind==='Crop'?cropsOnly():productsOnly();
+  var popts='<option value="">-- Select '+spKind+' Variant --</option>';
+  src.forEach(p=>{varsOf(p).forEach(v=>{
+   var val=p.name+'|'+v.vname;
+   popts+='<option value="'+val+'" '+(spSel===val?'selected':'')+'>'
+    +(p.accno?p.accno+' - ':'')+p.name+(p.subcat?' - '+p.subcat:'')+(v.vname?' - '+v.vname:'')
+    +' (Stock: '+v.qty+(p.cat==='Crop'?' kg':'')+')</option>';
+  })});
+  var isCrop=spKind==='Crop';
+  h='<div class="box"><div class="flex">'
+  +'<button class="paybtn '+(spKind==='Product'?'on':'')+'" onclick="spKind=\'Product\';spSel=\'\';render()">📦 Product</button>'
+  +'<button class="paybtn '+(spKind==='Crop'?'on':'')+'" onclick="spKind=\'Crop\';spSel=\'\';render()">🌾 Crop</button></div>'
+  +'<label><b>Type</b></label>'
+  +'<select id="spType" onchange="spType=this.value"><option '+(spType==='Purchase'?'selected':'')+'>Purchase</option>'
+  +'<option '+(spType==='Sale'?'selected':'')+'>Sale</option></select>'
+  +'<label><b>'+spKind+' Variant</b></label>'
+  +'<input placeholder="🔍 Account No ya Name search karein..." oninput="filterProdSelect(this.value)">'
+  +'<select id="spProd" onchange="spSel=this.value">'+popts+'</select>'
+  +accSearchHTML('Debit Account','spDebit')
+  +accSearchHTML('Credit Account','spCredit')
+  +(isCrop
+   ?'<div class="flex"><div><label><b>Wazan (kg)</b></label><input id="spQty" type="number" oninput="spCalc()"></div>'
+    +'<div><label><b>Rate fi Mann (40kg)</b></label><input id="spRate" type="number" oninput="spCalc()"></div></div>'
+    +'<h3>➖ Kharchay (Crop se katengay)</h3>'
+    +'<div class="flex"><div><label><b>Commission</b></label><input id="expComm" class="exp" type="number" oninput="spCalc()"></div>'
+    +'<div><label><b>Mazdoori</b></label><input id="expMaz" class="exp" type="number" oninput="spCalc()"></div></div>'
+    +'<div class="flex"><div><label><b>Kiraya</b></label><input id="expKiraya" class="exp" type="number" oninput="spCalc()"></div>'
+    +'<div><label><b>Kanta</b></label><input id="expKanta" class="exp" type="number" oninput="spCalc()"></div></div>'
+    +'<div class="calc" id="spCalcBox">⚖️ Wazan aur Rate likhein, hisaab yahan bane ga</div>'
+   :'<div class="flex"><div><label><b>Qty</b></label><input id="spQty" type="number" oninput="spCalc()"></div>'
+    +'<div><label><b>Rate fi Product</b></label><input id="spRate" type="number" oninput="spCalc()"></div></div>')
+  +'<label><b>Total Amount</b></label><input id="spAmt" type="number" readonly>'
+  +'<button class="btn" style="width:100%;font-size:16px" onclick="spSave()">💾 SAVE</button></div>'
+  +'<div class="box"><h3>'+(isCrop?'🌾 Crop Stock':'📦 Product Stock')+'</h3>'+prodTable(src,false)+'</div>';
+ }else if(view==='Account Report'&&can('reports')){
+  h='<div class="box"><label><b>🔍 Search</b></label>'
+  +'<input placeholder="Account No, Name ya Phone search karein..." oninput="filterAccSelect(this.value,\'accReportSel\')">'
+  +'<select id="accReportSel" onchange="selKhata=this.value;render()"><option value="">-- Select Account --</option>'
+  +KH.concat(PR).map(k=>'<option value="'+k.name+'" '+(selKhata===k.name?'selected':'')+'>'+(k.accno?k.accno+' - ':'')+k.name+'</option>').join('')+'</select></div>'
+  +(selKhata?ledger(selKhata):'');
+ }else if(view==='Product Report'&&can('reports')){
+  var slist=productsOnly().filter(p=>(filterCat==='All'||p.cat===filterCat)&&matchQ(p,q));
+  h='<div class="box">'+searchBar(pcats)+prodTable(slist,false)+'</div>';
+ }else if(view==='Crop Report'&&can('reports')){
+  var klist=cropsOnly().filter(p=>matchQ(p,q));
+  h='<div class="box">'+searchBar(null)+prodTable(klist,false)+'</div>';
+ }else if(view==='Holders Report'&&can('reports')){
+  h='<div class="box"><label><b>Till Date</b></label>'
+  +'<input type="date" value="'+tillD+'" onchange="tillD=this.value;render()">'
+  +searchBar(null)
+  +'<div class="holders"><div>'+holdersTable('Credit',q)+'</div>'
+  +'<div>'+holdersTable('Debit',q)+'</div></div>'
+  +'<br><button class="btn blue" onclick="window.print()">🖨️ Print Report</button></div>';
+ }else if(view==='Daily Report'&&can('reports')){
+  var drows=KE.filter(e=>e.d===dailyD&&(e.khata.toLowerCase().indexOf(q)>-1||e.detail.toLowerCase().indexOf(q)>-1));
+  h='<div class="box"><label><b>Date</b></label>'
+  +'<input type="date" value="'+dailyD+'" onchange="dailyD=this.value;render()">'
+  +searchBar(null)+entriesTable(drows)+'</div>';
+ }else if(can('reports')){
+  var rows=KE.filter(e=>e.d>=fromD&&e.d<=toD&&(e.khata.toLowerCase().indexOf(q)>-1||e.detail.toLowerCase().indexOf(q)>-1));
+  h='<div class="box">'+searchBar(null)
+  +'<div class="flex"><div><label><b>From Date</b></label><input type="date" value="'+fromD+'" onchange="fromD=this.value;render()"></div>'
+  +'<div><label><b>To Date</b></label><input type="date" value="'+toD+'" onchange="toD=this.value;render()"></div></div>'
+  +entriesTable(rows)+'</div>';
+ }else{
+  h='<div class="box"><h3>🔒 Is ki permission nahi hai</h3><p>Administrator se permission lein.</p></div>';
+ }
+ document.getElementById('app').innerHTML='<div class="top"><div><b>🌾 TAWAKAL AGRICULTURE FARM</b><br><small>Chak 34/12L, Chichawatni</small>'
+ +'<br><small>👤 '+ME.name+' ('+ME.role+') | ⏳ '+trialText()+'</small>'
+ +'<br><span id="syncStatus">'+syncText+'</span></div>'
+ +'<span><button class="btn blue sm" onclick="poll(true)">🔄 Sync</button> '
+ +(ISADMIN?'<button class="btn grey sm" onclick="go(\'Settings\')">⚙️ Settings</button> ':'')
+ +'<button class="btn red sm" onclick="logout()">🚪 Logout</button></span></div>'
+ +'<div id="syncSlide"><div></div></div>'
+ +'<div class="wrap"><div class="side">'+sideHTML()+'</div>'
+ +'<div class="main">'+(view==='Dashboard'?'':'<h2>'+view+'</h2>')+h+'</div></div>'
+ +'<div class="bnav">'
+ +(can('dashboard')?'<button onclick="go(\'Dashboard\')"><b>🏠</b>Home</button>':'')
+ +(can('accounts')?'<button onclick="go(\'Accounts\',\'Accounts\')"><b>📒</b>Accounts</button>':'')
+ +(can('products')?'<button onclick="go(\'Products\',\'Products\')"><b>📦</b>Products</button>':'')
+ +(can('crops')?'<button onclick="go(\'Crops\',\'Crops\')"><b>🌾</b>Crops</button>':'')
+ +(can('salePurchase')?'<button onclick="go(\'Sale / Purchase\')"><b>🛒</b>Sale</button>':'')
+ +(can('reports')?'<button onclick="go(\'Reports\',\'Reports\')"><b>📊</b>Reports</button>':'')
+ +'</div>';
+}
+/* ===== PATCH: Single + Multi Entry, General Ledger, Crop Link ===== */
+var _render=render;
+function fmt(n){return Math.round(n).toLocaleString('en-PK')}
+function allAcc(){return KH.concat(PR)}
+function accCat(k){
+  if(k.cat==='Crop')return 'Crops';
+  if(PR.indexOf(k)>-1)return 'Products - '+k.cat;
+  return k.cat||'Accounts';
+}
+function accOpts(sel){
+  return '<option value="">-- Select Account --</option>'+allAcc().map(k=>
+   '<option value="'+k.name+'" '+(sel===k.name?'selected':'')+'>'
+   +(k.accno?k.accno+' - ':'')+k.name+'</option>').join('');
+}
+/* Test entry khatam (sirf ek dafa) */
+function killTest(){
+  if(localStorage.getItem(DB+'TEST_KILLED'))return;
+  var before=KE.length;
+  KE=KE.filter(e=>!/cash test/i.test(e.detail||''));
+  localStorage.setItem(DB+'TEST_KILLED','1');
+  if(KE.length!==before)save();
+}
+/* ---- Modal Form ---- */
+function openForm(html){
+  closeForm();
+  var d=document.createElement('div');d.id='formModal';
+  d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;overflow:auto;padding:14px;box-sizing:border-box';
+  d.innerHTML='<div style="background:#fff;border-radius:18px;padding:18px;max-width:560px;margin:20px auto;box-sizing:border-box">'
+   +html+'</div>';
+  document.body.appendChild(d);
+}
+function closeForm(){var d=document.getElementById('formModal');if(d)d.remove()}
+/* ---- Single Entry: 1 Credit, 1 Debit ---- */
+function singleForm(){
+  openForm('<h3>💱 Single Entry</h3>'
+  +'<label><b>Date</b></label><input id="sDate" type="date" value="'+today()+'">'
+  +'<label><b>From Account (Credit)</b></label><select id="sFrom">'+accOpts()+'</select>'
+  +'<label><b>To Account (Debit)</b></label><select id="sTo">'+accOpts()+'</select>'
+  +'<label><b>Detail</b></label><input id="sDetail" placeholder="Cheque No / tafseel yahan likhein">'
+  +'<label><b>Amount</b></label><input id="sAmt" type="number">'
+  +'<button class="btn pink" style="width:100%" onclick="singleSave()">💾 SAVE</button>'
+  +'<button class="btn grey" style="width:100%;margin-top:8px" onclick="closeForm()">Band Karein</button>');
+}
+function singleSave(){
+  var f=sFrom.value,t=sTo.value,a=+sAmt.value||0;
+  if(!f||!t||f===t||!a){alert('Dono account aur amount check karein');return}
+  var d=sDetail.value,dt=sDate.value||today(),vid=newId();
+  KE.push({id:newId(),vid:vid,khata:t,d:dt,detail:d+' ('+f+' se) ['+ME.name+']',debit:a,credit:0});
+  KE.push({id:newId(),vid:vid,khata:f,d:dt,detail:d+' ('+t+' ko) ['+ME.name+']',debit:0,credit:a});
+  closeForm();save();alert('✅ Save: '+f+' Credit / '+t+' Debit Rs '+fmt(a));
+}
+/* ---- Multi Entry: ek taraf 1, dusri taraf kai ---- */
+var multiMode='CreditOne';
+function multiForm(mode){
+  multiMode=mode;
+  var one=mode==='CreditOne'?'Credit':'Debit';
+  var many=mode==='CreditOne'?'Debit':'Credit';
+  openForm('<h3>🧾 Multi Entry</h3>'
+  +'<p>Ek <b>'+one+'</b> ke samne kai <b>'+many+'</b> khate</p>'
+  +'<label><b>Date</b></label><input id="mDate" type="date" value="'+today()+'">'
+  +'<label><b>'+one+' Account (ek)</b></label><select id="mOne">'+accOpts()+'</select>'
+  +'<label><b>Detail</b></label><input id="mDetail" placeholder="Cheque No 123456 - 27-12-2026">'
+  +'<h4>'+many+' Khate</h4><div id="mLines"></div>'
+  +'<button class="btn orange" style="width:100%" onclick="addLine()">➕ Add Line</button>'
+  +'<div class="calc" id="mTotal" style="margin-top:12px">Total: Rs 0</div>'
+  +'<button class="btn pink" style="width:100%" onclick="multiSave()">💾 SAVE</button>'
+  +'<button class="btn grey" style="width:100%;margin-top:8px" onclick="closeForm()">Band Karein</button>');
+  addLine();
+}
+function addLine(){
+  var d=document.createElement('div');d.className='vrow mline';
+  d.innerHTML='<select class="mAcc">'+accOpts()+'</select>'
+   +'<input class="mAmt" type="number" placeholder="Amount" oninput="mCalc()">'
+   +'<button class="btn red sm" onclick="this.parentNode.remove();mCalc()">🗑️ Hatayein</button>';
+  document.getElementById('mLines').appendChild(d);
+}
+function mCalc(){
+  var t=0;document.querySelectorAll('.mAmt').forEach(i=>t+=+i.value||0);
+  document.getElementById('mTotal').innerHTML='Total: Rs '+fmt(t);return t;
+}
+function multiSave(){
+  var one=mOne.value,total=mCalc(),lines=[];
+  document.querySelectorAll('.mline').forEach(r=>{
+    var a=r.querySelector('.mAcc').value,v=+r.querySelector('.mAmt').value||0;
+    if(a&&v)lines.push({acc:a,amt:v});
+  });
+  if(!one||!lines.length||!total){alert('Account aur amount check karein');return}
+  if(lines.some(l=>l.acc===one)){alert('Ek wala khata lines me dobara na likhein');return}
+  var dt=mDate.value||today(),det=mDetail.value,vid=newId();
+  var oneIsCredit=multiMode==='CreditOne';
+  KE.push({id:newId(),vid:vid,khata:one,d:dt,
+    detail:det+' ('+lines.length+' khaton me) ['+ME.name+']',
+    debit:oneIsCredit?0:total,credit:oneIsCredit?total:0});
+  lines.forEach(l=>KE.push({id:newId(),vid:vid,khata:l.acc,d:dt,
+    detail:det+' ('+one+' '+(oneIsCredit?'Credit':'Debit')+') ['+ME.name+']',
+    debit:oneIsCredit?l.amt:0,credit:oneIsCredit?0:l.amt}));
+  closeForm();save();alert('✅ Multi Entry Save: Rs '+fmt(total));
+}
+/* ---- General Ledger: Custom Date + har group ka Subtotal ---- */
+function generalLedger(){
+  var groups={},order=[];
+  allAcc().forEach(k=>{
+    var g=accCat(k);
+    if(!groups[g]){groups[g]=[];order.push(g)}
+    var rows=KE.filter(e=>e.khata===k.name&&e.d>=fromD&&e.d<=toD);
+    var dr=rows.reduce((s,e)=>s+e.debit,0),cr=rows.reduce((s,e)=>s+e.credit,0);
+    var opening=KE.filter(e=>e.khata===k.name&&e.d<fromD)
+                  .reduce((s,e)=>s+e.debit-e.credit,0);
+    groups[g].push({k:k,dr:dr,cr:cr,bal:opening+dr-cr});
+  });
+  var gDr=0,gCr=0,h='<div class="box"><h3>📊 General Ledger</h3>'
+   +'<div class="flex"><div><label><b>From Date</b></label>'
+   +'<input type="date" value="'+fromD+'" onchange="fromD=this.value;render()"></div>'
+   +'<div><label><b>To Date</b></label>'
+   +'<input type="date" value="'+toD+'" onchange="toD=this.value;render()"></div></div>'
+   +searchBar(null);
+  var q=searchQ.toLowerCase();
+  order.forEach(g=>{
+    var list=groups[g].filter(x=>x.k.name.toLowerCase().indexOf(q)>-1
+      ||String(x.k.accno||'').toLowerCase().indexOf(q)>-1);
+    if(!list.length)return;
+    var sDr=0,sCr=0;
+    h+='<h4>'+g+'</h4><table><tr><th>Account</th><th>Name</th>'
+      +'<th>Debit</th><th>Credit</th><th>Balance</th></tr>';
+    list.forEach(x=>{sDr+=x.dr;sCr+=x.cr;
+      h+='<tr><td>'+(x.k.accno||'-')+'</td><td><b>'+x.k.name+'</b></td>'
+        +'<td>'+fmt(x.dr)+'</td><td>'+fmt(x.cr)+'</td><td><b>'+fmt(x.bal)+'</b></td></tr>'});
+    gDr+=sDr;gCr+=sCr;
+    h+='<tr class="subrow"><td colspan="2">'+g+' Subtotal</td><td>'+fmt(sDr)
+      +'</td><td>'+fmt(sCr)+'</td><td>'+fmt(sDr-sCr)+'</td></tr></table>';
+  });
+  h+='<p><b>GRAND TOTAL &nbsp; Debit: Rs '+fmt(gDr)+' &nbsp;|&nbsp; Credit: Rs '
+    +fmt(gCr)+' &nbsp;|&nbsp; Farq: Rs '+fmt(gDr-gCr)+'</b></p>'
+    +'<button class="btn blue" onclick="window.print()">🖨️ Print</button></div>';
+  return h;
+}
+/* ---- Crop/Product table me Balance + Open (Ledger se link) ---- */
+var _prodTable=prodTable;
+prodTable=function(list,action){
+  if(!list.length)return _prodTable(list,action);
+  var h=_prodTable(list,action);
+  var extra='<div class="box"><h4>📒 Khata Balance (Ledger)</h4><table>'
+   +'<tr><th>Account</th><th>Name</th><th>Debit</th><th>Credit</th><th>Balance</th><th></th></tr>'
+   +list.map(p=>{
+      var dr=KE.filter(e=>e.khata===p.name).reduce((s,e)=>s+e.debit,0);
+      var cr=KE.filter(e=>e.khata===p.name).reduce((s,e)=>s+e.credit,0);
+      return '<tr><td>'+(p.accno||'-')+'</td><td><b>'+p.name+'</b></td><td>'+fmt(dr)
+       +'</td><td>'+fmt(cr)+'</td><td><b>'+fmt(dr-cr)+'</b></td>'
+       +'<td><button class="btn blue sm" onclick="selKhata=\''+esc(p.name)
+       +'\';go(\'Account Report\',\'Reports\')">📒 Open</button></td></tr>';
+     }).join('')+'</table></div>';
+  return h+extra;
+};
+/* ---- Reports screen ke andar fit ---- */
+var st=document.createElement('style');
+st.innerHTML='.box{overflow-x:hidden}table{table-layout:fixed;width:100%}'
+ +'th,td{white-space:normal;word-break:break-word;padding:8px 5px;font-size:13px}'
+ +'.holders>div{min-width:0}';
+document.head.appendChild(st);
+/* ---- Render override ---- */
+render=function(){
+  _render();
+  document.querySelectorAll('button').forEach(b=>{
+    if(b.textContent.indexOf('Holders Report')>-1)
+      b.innerHTML=b.innerHTML.replace('Holders Report','General Ledger');
+  });
+  var main=document.querySelector('.main');if(!main)return;
+  if(view==='Holders Report'){
+    main.innerHTML='<h2>General Ledger</h2>'+generalLedger();
+  }
+  if(view==='Credit / Debit'){
+    main.innerHTML='<h2>Credit / Debit</h2><div class="box">'
+     +'<button class="btn pink" style="width:100%;margin-bottom:10px" onclick="singleForm()">💱 Single Entry<br><small>Ek Credit, Ek Debit</small></button>'
+     +'<button class="btn blue" style="width:100%;margin-bottom:10px" onclick="multiForm(\'CreditOne\')">🧾 Multi Entry<br><small>Ek Credit, Kai Debit</small></button>'
+     +'<button class="btn orange" style="width:100%" onclick="multiForm(\'DebitOne\')">🧾 Multi Entry<br><small>Ek Debit, Kai Credit</small></button>'
+     +'</div>';
+  }
+};
+killTest();
+/* Crop Balance card style */
+prodTable=function(list,action){
+  var h=_prodTable(list,action);
+  if(!list.length)return h;
+  return h+'<div class="box"><h4>📒 Khata Balance</h4>'
+   +list.map(p=>{
+      var dr=KE.filter(e=>e.khata===p.name).reduce((s,e)=>s+e.debit,0);
+      var cr=KE.filter(e=>e.khata===p.name).reduce((s,e)=>s+e.credit,0);
+      return '<div style="display:flex;justify-content:space-between;align-items:center;'
+       +'background:#f8fafc;border-radius:12px;padding:12px;margin-bottom:8px">'
+       +'<div><b>'+(p.accno?p.accno+' - ':'')+p.name+'</b><br>'
+       +'<small>Debit '+fmt(dr)+' | Credit '+fmt(cr)+'</small><br>'
+       +'<b>Balance Rs '+fmt(dr-cr)+'</b></div>'
+       +'<button class="btn blue" onclick="selKhata=\''+esc(p.name)
+       +'\';go(\'Account Report\',\'Reports\')">📒 Open</button></div>';
+     }).join('')+'</div>';
+};
+var st2=document.createElement('style');
+st2.innerHTML='table{table-layout:auto}th,td{white-space:nowrap;word-break:normal;font-size:14px}'
+ +'.box{overflow-x:auto}';
+document.head.appendChild(st2);
+/* Report card style */
+entriesTable=function(rows){
+  var rd=rows.reduce((s,e)=>s+e.debit,0);
+  var rc=rows.reduce((s,e)=>s+e.credit,0);
+  return '<p><b>Total Debit: Rs '+fmt(rd)+'<br>Total Credit: Rs '+fmt(rc)+'</b></p>'
+   +rows.map(e=>'<div style="background:#f8fafc;border-radius:12px;padding:12px;margin-bottom:8px">'
+     +'<div style="display:flex;justify-content:space-between">'
+     +'<b>'+e.khata+'</b>'
+     +'<b style="color:'+(e.debit?'#16a34a':'#db2777')+'">'
+     +(e.debit?'Debit ':'Credit ')+fmt(e.debit||e.credit)+'</b></div>'
+     +'<small>'+e.d+'<br>'+e.detail+'</small></div>').join('')
+   +'<button class="btn blue" onclick="window.print()">🖨️ Print Report</button>';
+}/* Wipe all entries */
+;
+setTimeout(function(){
+  var b=document.createElement('button');
+  b.textContent='🧹 Sari Entries Saaf Karein';
+  b.className='btn red';
+  b.style.cssText='position:fixed;bottom:70px;right:12px;z-index:999;width:auto';
+  b.onclick=wipeAll;
+  document.body.appendChild(b);
+},600);
+/* ===== Delete wapas na aaye ===== */
+var DEL=JSON.parse(localStorage.getItem(DB+'DELETED')||'{"e":[],"a":[],"p":[],"u":[]}');
+function saveDel(){localStorage.setItem(DB+'DELETED',JSON.stringify(DEL))}
+function markDel(kind,val){
+ if(DEL[kind].indexOf(val)<0)DEL[kind].push(val);
+ saveDel();
+}
+function applyDel(){
+ KE=KE.filter(e=>DEL.e.indexOf(e.id)<0);
+ KH=KH.filter(k=>DEL.a.indexOf(k.name)<0);
+ PR=PR.filter(p=>DEL.p.indexOf(p.name)<0);
+ USERS=USERS.filter(u=>DEL.u.indexOf(u.name)<0);
+}
+function mergeServer(o){
+ var sDel=JSON.parse(o[DB+'DELETED']||'{"e":[],"a":[],"p":[],"u":[]}');
+ ['e','a','p','u'].forEach(function(k){
+  (sDel[k]||[]).forEach(function(v){if(DEL[k].indexOf(v)<0)DEL[k].push(v)});
+ });
+ saveDel();
+ var sKH=JSON.parse(o[DB+'ACCOUNTS']||'[]'),sKE=JSON.parse(o[DB+'ENTRIES']||'[]'),
+ sPR=JSON.parse(o[DB+'PRODUCTS']||'[]'),sCats=JSON.parse(o[DB+'CATS']||'[]'),
+ sUsers=JSON.parse(o[DB+'USERS']||'[]');
+ var seen={};KE.forEach(e=>seen[e.id||JSON.stringify(e)]=1);
+ sKE.forEach(e=>{if(!seen[e.id||JSON.stringify(e)])KE.push(e)});
+ sKH.forEach(k=>{if(!KH.some(x=>x.name===k.name))KH.push(k)});
+ sPR.forEach(p=>{if(!PR.some(x=>x.name===p.name))PR.push(p)});
+ sCats.forEach(c=>{if(cats.indexOf(c)<0)cats.push(c)});
+ sUsers.forEach(u=>{if(!USERS.some(x=>x.name===u.name))USERS.push(u)});
+ if(o[DB+'REG_UNTIL']&&+o[DB+'REG_UNTIL']>+(localStorage.getItem(DB+'REG_UNTIL')||0))
+  localStorage.setItem(DB+'REG_UNTIL',o[DB+'REG_UNTIL']);
+ applyDel();
+ storeLocal();
+}
+function wipeAll(){
+ if(!ISADMIN){alert('Ye sirf Admin kar sakta hai');return}
+ if(!confirm('Sari entries delete kar dein? Khatay bache rahenge.'))return;
+ if(prompt('Tasdeeq ke liye DELETE likhein')!=='DELETE')return;
+ KE.forEach(e=>{if(e.id)markDel('e',e.id)});
+ KE=[];
+ save();render();
+ alert('Sari entries saaf ho gayi, Server se wapas nahi aayengi');
+}
+function delAccount(i){
+ var k=KH[i];
+ if(!confirm('Account "'+k.name+'" Delete kar dein? Is ki saari entries bhi delete ho jayengi.'))return;
+ KE.filter(e=>e.khata===k.name).forEach(e=>{if(e.id)markDel('e',e.id)});
+ markDel('a',k.name);
+ KH.splice(i,1);KE=KE.filter(e=>e.khata!==k.name);
+ save();alert('🗑️ Account Delete ho gaya');render();
+}
+function delProduct(i){
+ if(!confirm('"'+PR[i].name+'" Delete kar dein?'))return;
+ markDel('p',PR[i].name);
+ PR.splice(i,1);save();alert('🗑️ Delete ho gaya');render();
+}
+function delUser(i){
+ if(!confirm('User "'+USERS[i].name+'" Delete kar dein?'))return;
+ markDel('u',USERS[i].name);
+ USERS.splice(i,1);save();render();
+}
+/* ===== Auto Code aur Mobile Duplicate ===== */
+function nextAccNo(list,start){
+ var m=start-1;
+ list.forEach(function(x){var n=parseInt(x.accno);if(!isNaN(n)&&n>m)m=n});
+ return String(m+1);
+}
+function phoneTaken(phone,exceptName){
+ if(!phone)return false;
+ return KH.some(function(k){return k.phone===phone&&k.name!==exceptName});
+}
+
+function editAccount(i){
+ var k=KH[i],old=k.name;
+ var n=prompt('Account ka naam',k.name);if(!n)return;n=n.trim();
+ var ano=prompt('Account No',k.accno||'');if(ano===null)return;ano=ano.trim();
+ var ph=prompt('Phone Number',k.phone||'');if(ph===null)return;ph=ph.trim();
+ if(phoneTaken(ph,old)){alert('❌ Ye mobile number pehle se mojood hai');return}
+ if(ano&&KH.some(function(x){return String(x.accno)===ano&&x.name!==old})){
+  alert('❌ Ye Account No pehle se mojood hai');return}
+ var ad=prompt('Address',k.address||'');if(ad===null)return;
+ var cat=prompt('Category likhein: '+cats.join(', '),k.cat);if(!cat)return;
+ k.name=n;k.accno=ano;k.phone=ph;k.address=ad;k.cat=cat.trim();
+ if(cats.indexOf(k.cat)<0)cats.push(k.cat);
+ KE.forEach(e=>{if(e.khata===old)e.khata=n});
+ save();alert('✅ Account Update ho gaya');render();
+}
+function addProduct(){
+ var n=document.getElementById('pn').value.trim();
+ if(!n){alert('Product naam likhein');return}
+ if(PR.some(p=>p.name===n)){alert('Ye naam pehle hai');return}
+ var cat=document.getElementById('pc').value;
+ var sub=SUB[cat]?document.getElementById('psc').value:'';
+ var vs=collectVariants();
+ if(!vs.length){alert('Kam az kam ek variant likhein');return}
+ var ano=document.getElementById('pano').value.trim()
+  ||nextAccNo(PR.filter(p=>p.cat!=='Crop'),101);
+ if(PR.some(p=>String(p.accno)===ano)){alert('❌ Ye Account No pehle se mojood hai');return}
+ PR.push({name:n,accno:ano,cat:cat,subcat:sub,variants:vs});
+ save();alert('✅ Product ban gaya: '+ano+' - '+n);go('Products','Products');
+}
+function addCrop(){
+ var n=document.getElementById('pn').value.trim();
+ if(!n){alert('Crop naam likhein');return}
+ if(PR.some(p=>p.name===n)){alert('Ye naam pehle hai');return}
+ var vs=collectVariants();
+ if(!vs.length){alert('Kam az kam ek variant likhein');return}
+ var ano=document.getElementById('pano').value.trim()
+  ||nextAccNo(PR.filter(p=>p.cat==='Crop'),201);
+ if(PR.some(p=>String(p.accno)===ano)){alert('❌ Ye Account No pehle se mojood hai');return}
+ PR.push({name:n,accno:ano,cat:'Crop',subcat:'',variants:vs});
+ save();alert('✅ Crop ban gayi: '+ano+' - '+n);go('Crops','Crops');
+}
+/* ===== Account with Opening Balance ===== */
+function addAccount(){
+ var n=document.getElementById('an').value.trim();
+ if(!n){alert('Naam likhein');return}
+ if(KH.some(k=>k.name===n)){alert('Ye account pehle hai');return}
+ var phone=document.getElementById('ap').value.trim();
+ if(phoneTaken(phone,'')){alert('❌ Ye mobile number pehle se mojood hai');return}
+ var ano=document.getElementById('ano').value.trim()||nextAccNo(KH,101);
+ if(KH.some(k=>String(k.accno)===ano)){alert('❌ Ye Account No pehle se mojood hai');return}
+ KH.push({name:n,accno:ano,cat:document.getElementById('ac').value,phone:phone,address:document.getElementById('aa').value});
+ var ob=+document.getElementById('aob').value||0;
+ if(ob)setOpening(n,ob,document.getElementById('aobt').value);
+ save();alert('✅ Account ban gaya: '+ano+' - '+n);go('Accounts','Accounts');
+}
+boot();
+/* Credit Entry / Debit Entry */
+function cdAccOpts(){var groups={},order=[];allAcc().forEach(function(k){var g=accCat(k);if(!groups[g]){groups[g]=[];order.push(g)}groups[g].push(k)});var h='<option value="">-- Account Chunein --</option>';order.forEach(function(g){h+='<optgroup label="'+g+'">'+groups[g].map(function(k){return '<option value="'+k.name+'">'+(k.accno?k.accno+' - ':'')+k.name+'</option>'}).join('')+'</optgroup>'});return h}
+
+
+function cdCalc(){var t=0;document.querySelectorAll('.cdAmt').forEach(function(i){t+=+i.value||0});var b=document.getElementById('cdTotal');if(b)b.innerHTML='Total: Rs '+fmt(t);return t}
+var cdType='Credit';
+
+
+setTimeout(function(){if(!can('creditDebit'))return;var c=document.createElement('button');c.textContent='Credit Entry';c.style.cssText='position:fixed;left:12px;bottom:128px;z-index:9998;background:#16a34a;color:#fff;border:0;padding:12px 16px;border-radius:8px;font-size:15px;font-weight:bold';c.onclick=function(){cdForm('Credit')};document.body.appendChild(c);var d=document.createElement('button');d.textContent='Debit Entry';d.style.cssText='position:fixed;left:12px;bottom:76px;z-index:9998;background:#dc2626;color:#fff;border:0;padding:12px 16px;border-radius:8px;font-size:15px;font-weight:bold';d.onclick=function(){cdForm('Debit')};document.body.appendChild(d)},700);
+function cdNextNo(p){var m=0;KE.forEach(function(e){var x=(e.detail||'').match(new RegExp(p+'-(\\d+)'));if(x)m=Math.max(m,+x[1])});return p+'-'+String(m+1).padStart(3,'0')}
+function cdEntrySave(){var rows=[],bad=false;document.querySelectorAll('.cdrow').forEach(function(r){var acc=r.querySelector('.cdAcc').value;var det=r.querySelector('.cdDetail').value.trim();var amt=+r.querySelector('.cdAmt').value||0;if(!acc&&!det&&!amt)return;if(!acc||!amt){bad=true;return}rows.push({acc:acc,det:det,amt:amt})});if(bad){alert('Har line me Account aur Amount lazmi hai');return}if(!rows.length){alert('Kam az kam ek entry likhein');return}var total=rows.reduce(function(s,r){return s+r.amt},0);if(!confirm(cdType+' ki '+rows.length+' entries save karein? Total: Rs '+fmt(total)))return;var nos=[];rows.forEach(function(r){var no=cdNextNo(cdType==='Credit'?'CR':'DR');nos.push(no);KE.push({id:newId(),khata:r.acc,d:today(),detail:no+' '+(r.det||cdType+' Entry')+' ['+ME.name+']',debit:cdType==='Debit'?r.amt:0,credit:cdType==='Credit'?r.amt:0})});closeForm();save();alert(cdType+' entries save ho gayi\n'+nos.join(', ')+'\nTotal: Rs '+fmt(total))}
+var cdOldClose=closeForm;closeForm=function(){var m=document.getElementById('cdModal');if(m)m.remove();cdOldClose()};
+function cdAddLine(){var box=document.getElementById('cdLines');box.insertAdjacentHTML('beforeend',cdRowHTML());box.lastElementChild.scrollIntoView({behavior:'smooth',block:'center'})}
+function cdForm(type){if(!can('creditDebit')){alert('Is ki permission nahi hai');return}cdType=type;var old=document.getElementById('cdModal');if(old)old.remove();var col=type==='Credit'?'#16a34a':'#dc2626';var m=document.createElement('div');m.id='cdModal';m.style.cssText='position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow:auto';m.innerHTML='<div style="background:#fff;width:100%;max-width:560px;border-radius:16px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)"><div style="background:'+col+';color:#fff;padding:16px"><div style="font-size:20px;font-weight:bold">'+type+' Entry</div><div style="font-size:13px;opacity:.9">Date: '+today()+' (System se khud aayi hai)</div></div><div style="padding:14px"><div id="cdLines" style="max-height:52vh;overflow:auto;padding-right:2px"></div><button class="btn orange" style="width:100%;margin-top:10px" onclick="cdAddLine()">Ek Aur Entry</button></div><div style="position:sticky;bottom:0;background:#f8fafc;border-top:1px solid #e2e8f0;padding:12px 14px"><div id="cdTotal" style="font-size:17px;font-weight:bold;margin-bottom:10px">Total: Rs 0</div><button style="width:100%;background:'+col+';color:#fff;border:0;padding:14px;border-radius:10px;font-size:16px;font-weight:bold" onclick="cdEntrySave()">SAVE '+type.toUpperCase()+' ENTRIES</button><button class="btn grey" style="width:100%;margin-top:8px" onclick="closeForm()">Band Karein</button></div></div>';document.body.appendChild(m);cdAddLine()}
+function cdRowHTML(){return '<div class="vrow cdrow" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-bottom:12px"><label><b>Account</b></label><input class="cdAccSearch" placeholder="Search: Naam ya Account Code likhein" oninput="cdSearch(this)" autocomplete="off"><input type="hidden" class="cdAcc"><div class="cdList"></div><label><b>Detail</b></label><input class="cdDetail" placeholder="Detail likhein"><label><b>Amount</b></label><input class="cdAmt" type="number" placeholder="Amount" oninput="cdCalc()"><button class="btn red sm" onclick="this.parentNode.remove();cdCalc()">Ye Line Hatayein</button></div>'}
+
+function cdPick(btn){var row=btn.closest('.cdrow');row.querySelector('.cdAcc').value=decodeURIComponent(btn.dataset.name);row.querySelector('.cdAccSearch').value=decodeURIComponent(btn.dataset.label);row.querySelector('.cdList').innerHTML=''}
+function cdSearch(inp){var q=inp.value.trim().toLowerCase();var box=inp.parentNode.querySelector('.cdList');if(!q)inp.parentNode.querySelector('.cdAcc').value='';var res=allAcc().filter(function(k){return !q||k.name.toLowerCase().indexOf(q)>-1||String(k.accno||'').indexOf(q)>-1});box.innerHTML='<div style="max-height:240px;overflow:auto">'+(res.length?res.map(function(k){return '<button type="button" style="display:block;width:100%;text-align:left;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;margin-top:6px" onclick="cdPick(this)" data-name="'+encodeURIComponent(k.name)+'" data-label="'+encodeURIComponent((k.accno?k.accno+' - ':'')+k.name)+'">'+(k.accno?k.accno+' - ':'')+k.name+'</button>'}).join(''):'<div style="padding:8px;color:#dc2626">Koi Account nahi mila</div>')+'</div>'}
+document.addEventListener('focusin',function(e){if(e.target.classList&&e.target.classList.contains('cdAccSearch'))cdSearch(e.target)});
+</script><script>
+/* ===== DESIGN 4 : Purple Modern ===== */
+(function(){
+var css=document.createElement('style');
+css.textContent=
+'body{background:#f3f0ff;font-family:Arial}'+
+'.top{background:linear-gradient(135deg,#6d28d9,#db2777)!important;border-radius:0 0 24px 24px;box-shadow:0 8px 24px #6d28d955}'+
+'.box{border-radius:20px!important;box-shadow:0 6px 20px #6d28d922;border:1px solid #ede9fe}'+
+'input,select{border-radius:14px!important;border:1.5px solid #ddd6fe!important;padding:13px!important}'+
+'input:focus,select:focus{outline:2px solid #a78bfa;border-color:#7c3aed!important}'+
+'.btn{border-radius:14px!important}'+
+'.tile{border-radius:22px!important;box-shadow:0 8px 20px #00000014;border:0!important;color:#fff!important}'+
+'.tile b,.tile span{color:#fff!important}.tile .ic{background:#ffffff33!important}'+
+'.tile:nth-child(6n+1){background:linear-gradient(135deg,#7c3aed,#db2777)}'+
+'.tile:nth-child(6n+2){background:linear-gradient(135deg,#2563eb,#06b6d4)}'+
+'.tile:nth-child(6n+3){background:linear-gradient(135deg,#059669,#84cc16)}'+
+'.tile:nth-child(6n+4){background:linear-gradient(135deg,#ea580c,#f59e0b)}'+
+'.tile:nth-child(6n+5){background:linear-gradient(135deg,#db2777,#f43f5e)}'+
+'.tile:nth-child(6n+6){background:linear-gradient(135deg,#4f46e5,#9333ea)}'+
+'.mcard{border-radius:22px!important;box-shadow:0 8px 20px #6d28d922}'+
+'.mtop{background:linear-gradient(135deg,#ede9fe,#fce7f3)!important;border-radius:24px}'+
+'.bnav{border-radius:22px 22px 0 0;box-shadow:0 -6px 20px #6d28d933}'+
+'#d4menu{position:fixed;top:70px;right:12px;background:#fff;border-radius:18px;box-shadow:0 14px 36px #0003;z-index:9999;min-width:230px;overflow:hidden;display:none}'+
+'#d4menu button{display:block;width:100%;text-align:left;background:#fff;border:0;padding:14px 16px;font-size:15px;cursor:pointer}'+
+'#d4menu button:active{background:#f3f0ff}'+
+'#d4modal{position:fixed;inset:0;background:#2e1065aa;z-index:9998;overflow:auto;padding:14px;box-sizing:border-box}'+
+'#d4modal .in{background:#fff;border-radius:26px;max-width:560px;margin:26px auto;padding:8px;box-shadow:0 20px 50px #0005}'+
+'#d4modal .head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;color:#fff;border-radius:20px;font-weight:bold;font-size:18px}';
+document.head.appendChild(css);
+
+var COLORS={'Create Account':'linear-gradient(135deg,#059669,#84cc16)','Create Product':'linear-gradient(135deg,#ea580c,#f59e0b)','Create Crop':'linear-gradient(135deg,#16a34a,#65a30d)','Credit / Debit':'linear-gradient(135deg,#7c3aed,#db2777)','Sale / Purchase':'linear-gradient(135deg,#2563eb,#06b6d4)'};
+var ICONS={'Create Account':'👤','Create Product':'📦','Create Crop':'🌱','Credit / Debit':'💱','Sale / Purchase':'🛒'};
+
+function initials(n){return String(n||'?').trim().split(/\s+/).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase()}
+window.d4Download=function(){
+ var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf(DB)===0)o[k]=localStorage.getItem(k)}
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));
+ a.download='farm-backup.json';a.click();
+};
+window.d4Menu=function(){var m=document.getElementById('d4menu');if(m)m.style.display=m.style.display==='block'?'none':'block'};
+window.d4Close=function(){var m=document.getElementById('d4modal');if(m)m.remove();go('Dashboard')};
+
+function decorate(){
+ var top=document.querySelector('.top');if(!top||document.getElementById('d4ava'))return;
+ var old=top.querySelectorAll('button');old.forEach(function(b){b.style.display='none'});
+ var pill=document.createElement('span');
+ pill.id='d4online';
+ pill.style.cssText='background:#dcfce7;color:#166534;font-weight:bold;border-radius:20px;padding:7px 14px;font-size:13px;margin-right:8px';
+ pill.textContent=navigator.onLine?'🟢 Online':'🔴 Offline';
+ var ava=document.createElement('button');ava.id='d4ava';ava.textContent=initials(ME.name);
+ ava.style.cssText='width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#f59e0b,#db2777);color:#fff;font-weight:bold;font-size:17px;cursor:pointer;vertical-align:middle';
+ ava.onclick=function(e){e.stopPropagation();d4Menu()};
+ var wrap=document.createElement('span');wrap.appendChild(pill);wrap.appendChild(ava);top.appendChild(wrap);
+ var menu=document.createElement('div');menu.id='d4menu';
+ menu.innerHTML='<div style="padding:14px 16px;background:#f3f0ff"><b>'+ME.name+'</b><br><small>'+ME.role+'</small></div>'
+  +(ISADMIN?'<button onclick="d4Menu();go(\'Settings\')">⚙️ Settings</button>':'')
+  +'<button onclick="d4Menu();d4Download()">⬇️ Downloads</button>'
+  +'<button onclick="d4Menu();poll(true)">🔄 Sync now</button>'
+  +'<button onclick="logout()" style="color:#dc2626">🚪 Logout</button>';
+ document.body.appendChild(menu);
+ document.addEventListener('click',function(){menu.style.display='none'});
+ var mt=document.querySelector('.mtop');
+ if(mt){mt.innerHTML='<h1>Salaam! السلام علیکم</h1><span style="color:#6d28d9;font-weight:bold">'+ME.name+'</span>'}
+}
+window.addEventListener('online',decorate);window.addEventListener('offline',decorate);
+var _go=go;
+go=function(v,g){
+ _go(v,g);decorate();
+ if(COLORS[v]){
+  var main=document.querySelector('.main');if(!main)return;
+  var box=main.querySelector('.box');if(!box)return;
+  var m=document.createElement('div');m.id='d4modal';
+  m.innerHTML='<div class="in"><div class="head" style="background:'+COLORS[v]+'"><span>'+ICONS[v]+' '+v+'</span><button onclick="d4Close()" style="background:#ffffff33;color:#fff;border:0;border-radius:50%;width:34px;height:34px;font-size:17px;cursor:pointer">✕</button></div><div id="d4body"></div></div>';
+  document.body.appendChild(m);
+  document.getElementById('d4body').appendChild(box);
+ }
+};
+var _render2=render;
+render=function(){_render2();decorate()};
+render();
+})();
+</script><script>
+/* DESIGN 5 */
+(function(){
+var css=document.createElement('style');
+css.textContent=
+'.top{background:linear-gradient(135deg,#6d28d9,#db2777)!important}'+
+'.top .btn{display:none!important}'+
+'.mtop{background:linear-gradient(135deg,#6d28d9,#9333ea,#db2777)!important;color:#fff!important;border-radius:0 0 26px 26px!important;padding-right:76px!important}'+
+'.mtop h1,.mtop b,.mtop span{color:#fff!important}'+
+'.tiles{display:grid!important;grid-template-columns:1fr 1fr!important;gap:14px!important}'+
+'.tile{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;min-height:150px!important;padding:18px 10px!important;overflow:hidden!important}'+
+'.tile .ic{width:62px!important;height:62px!important;line-height:62px!important;font-size:34px!important;flex:none!important}'+
+'.tile b{font-size:17px!important;margin:4px 0 0!important;line-height:1.25!important}'+
+'.tile span{position:static!important;line-height:1.4!important}'+
+'#d5ava{position:fixed;top:14px;right:14px;width:52px;height:52px;border-radius:50%;border:3px solid #fff;background:linear-gradient(135deg,#f59e0b,#db2777);color:#fff;font-weight:bold;font-size:18px;z-index:10000;box-shadow:0 8px 22px #0005;cursor:pointer}'+
+'#d5menu{position:fixed;top:76px;right:14px;background:#fff;border-radius:18px;box-shadow:0 16px 40px #0005;z-index:10000;min-width:240px;overflow:hidden;display:none}'+
+'#d5menu button{display:block;width:100%;text-align:left;background:#fff;border:0;padding:15px 17px;font-size:16px;cursor:pointer}'+
+'#d5menu .hd{padding:15px 17px;background:#f3f0ff}';
+document.head.appendChild(css);
+function ini(n){return String(n||'?').trim().split(/\s+/).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase()}
+window.d5Menu=function(){var m=document.getElementById('d5menu');if(m)m.style.display=m.style.display==='block'?'none':'block'};
+function make(){
+ if(typeof ME==='undefined'||!ME||!ME.name)return;
+ if(document.getElementById('d5ava'))return;
+ var a=document.createElement('button');a.id='d5ava';a.textContent=ini(ME.name);
+ a.onclick=function(e){e.stopPropagation();d5Menu()};
+ document.body.appendChild(a);
+ var m=document.createElement('div');m.id='d5menu';
+ m.innerHTML='<div class="hd"><b>'+ME.name+'</b><br><small>'+ME.role+'</small></div>'
+ +(typeof ISADMIN!=='undefined'&&ISADMIN?'<button onclick="d5Menu();go(\'Settings\')">⚙️ Settings</button>':'')
+ +'<button onclick="d5Menu();d4Download()">⬇️ Download</button>'
+ +'<button onclick="d5Menu();poll(true)">🔄 Sync</button>'
+ +'<button onclick="d5Menu();go(\'Dashboard\')">👤 Profile</button>'
+ +'<button onclick="logout()" style="color:#dc2626">🚪 Logout</button>';
+ document.body.appendChild(m);
+ document.addEventListener('click',function(){m.style.display='none'});
+}
+setInterval(make,700);make();
+})();
+</script><script>
+/* DESIGN 6 */
+(function(){
+var css=document.createElement('style');
+css.textContent='#d4ava,#d4online,#d4menu,#syncStatus{display:none!important}'+
+'.top>span:last-child{display:none!important}';
+document.head.appendChild(css);
+setInterval(function(){
+ document.querySelectorAll('button').forEach(function(b){
+  if(b.textContent.indexOf('Sari Entries')>-1)b.style.display='none';
+ });
+},700);
+})();
+</script><script>
+/* DESIGN 8 */
+(function(){
+var css=document.createElement('style');
+css.textContent='#syncSlide{display:none!important}'+
+'#d8wrap{position:fixed;top:18px;right:74px;z-index:10000;text-align:right;pointer-events:none}'+
+'#d8pill{display:inline-block;background:#dcfce7;color:#166534;font-weight:bold;border-radius:20px;padding:6px 12px;font-size:12px;box-shadow:0 4px 14px #0003}'+
+'#d8bar{width:96px;height:5px;background:#ffffff55;border-radius:5px;overflow:hidden;margin:5px 0 0 auto;display:none}'+
+'#d8bar div{height:100%;width:40%;background:linear-gradient(90deg,#facc15,#db2777);border-radius:5px;animation:d8slide 1s linear infinite}'+
+'@keyframes d8slide{0%{margin-left:-40%}100%{margin-left:100%}}';
+document.head.appendChild(css);
+var w=document.createElement('div');w.id='d8wrap';
+w.innerHTML='<span id="d8pill">🟢 Online</span><div id="d8bar"><div></div></div>';
+document.body.appendChild(w);
+function upd(){
+ var p=document.getElementById('d8pill'),b=document.getElementById('d8bar');
+ var t=(typeof syncText!=='undefined')?syncText:'';
+ if(!navigator.onLine||t.indexOf('Offline')>-1||t.indexOf('Internet nahi')>-1){
+  p.textContent='🔴 Sync fail';p.style.background='#fee2e2';p.style.color='#b91c1c';
+  b.style.display='block';b.firstChild.style.animation='none';b.firstChild.style.background='#dc2626';b.firstChild.style.width='100%';
+ }else if(t.indexOf('⏳')>-1){
+  p.textContent='⏳ Sync ho raha hai';p.style.background='#fef9c3';p.style.color='#854d0e';
+  b.style.display='block';b.firstChild.style.animation='';b.firstChild.style.background='';b.firstChild.style.width='40%';
+ }else{
+  p.textContent='🟢 Online';p.style.background='#dcfce7';p.style.color='#166534';
+  b.style.display='none';
+ }
+ var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+ while(n=tw.nextNode()){
+  if(n.nodeValue.indexOf('Administrator')>-1)
+   n.nodeValue=n.nodeValue.split('Administrator').join('Admin');
+ }
+}
+setInterval(upd,400);upd();
+window.addEventListener('offline',upd);
+window.addEventListener('online',function(){
+ upd();
+ setTimeout(function(){
+  if(typeof pending!=='undefined'&&pending&&typeof save==='function')save();
+  else if(typeof poll==='function')poll(true);
+ },600);
+});
+})();
+</script><script>
+/* DESIGN 9 */
+(function(){
+var css=document.createElement('style');
+css.textContent='.top{position:sticky!important;top:0!important;z-index:9998!important}'+
+'#d8wrap{top:22px!important;right:72px!important}'+
+'#d8pill{font-size:11px!important;padding:5px 9px!important}';
+document.head.appendChild(css);
+})();
+</script><script>
+/* DESIGN 10 */
+(function(){
+var css=document.createElement('style');
+css.textContent='#d5ava{top:38px!important}'+
+'#d5menu{top:100px!important}'+
+'#d8wrap{top:46px!important}';
+document.head.appendChild(css);
+})();
+</script></body></html>

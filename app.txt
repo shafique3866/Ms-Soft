@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MS SOFT</title>
+  <style>
+    *{box-sizing:border-box;font-family:Arial,sans-serif}
+    body{margin:0;background:#f7f5f0;min-height:100vh}
+    header{background:linear-gradient(90deg,#65a30d,#16a34a);color:#fff;padding:12px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 4px 14px #0003}
+    .logo{background:#fff;color:#65a30d;font-weight:900;padding:8px 12px;border-radius:12px;font-size:18px}
+    .layout{display:grid;grid-template-columns:225px 1fr 320px;align-items:start}
+    .controls{background:#ffffffee;padding:12px;position:sticky;top:56px;border-radius:0 0 16px 0;box-shadow:2px 4px 14px #0001}
+    .controls button{width:100%;text-align:left;padding:13px 14px;border:0;border-radius:14px;background:#fff;cursor:pointer;font-size:15px;margin:3px 0;transition:.15s}
+    .controls button:hover{background:#f0fdf4;transform:translateX(3px)}
+    .controls button.active{background:linear-gradient(90deg,#ec4899,#db2777);color:#fff;font-weight:700;box-shadow:0 4px 12px #ec489966}
+    .center{padding:16px;min-width:0}
+    .cartbox{background:#fff;padding:16px;position:sticky;top:56px;border-radius:16px;margin:12px;box-shadow:0 4px 16px #0001}
+    input,select{width:100%;height:46px;padding:0 12px;border:1.5px solid #e5e7eb;border-radius:12px;margin:5px 0;font-size:15px;vertical-align:middle}
+    input:focus,select:focus{outline:2px solid #c0269b;border-color:#c0269b}
+    .cats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+    .cats button{padding:9px 15px;border-radius:22px;border:1.5px solid #e5e7eb;background:#fff;cursor:pointer;font-weight:600}
+    .cats button.sel{background:#c0269b;color:#fff;border-color:#c0269b}
+    .kind{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:9px;margin:10px 0}
+    .kind button{padding:15px;border:2px solid #e5e7eb;border-radius:14px;background:#fff;cursor:pointer;font-weight:700}
+    .kind button.sel{background:linear-gradient(135deg,#65a30d,#16a34a);color:#fff;border-color:#65a30d}
+    .preview{background:#fffbeb;border:2px dashed #f59e0b;border-radius:14px;padding:15px;margin:10px 0}
+    .preview.err{background:#fef2f2;border-color:#dc2626;color:#dc2626}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:13px}
+    .card{background:#fff;border-radius:16px;padding:10px;cursor:pointer;box-shadow:0 3px 12px #0001;transition:.15s}
+    .card:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0002}
+    .pimg{width:100%;height:120px;object-fit:contain;background:#f8fafc;border-radius:12px;display:block}
+    .pemoji{width:100%;height:120px;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:58px}
+    .thumb{width:44px;height:44px;object-fit:contain;background:#f8fafc;border-radius:8px;display:block;margin:0 auto}
+    .temoji{font-size:30px;line-height:44px;display:block;text-align:center}
+    .price{color:#65a30d;font-weight:900;font-size:17px}
+    .small{font-size:12px;color:#666}
+    .dash{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin:12px 0}
+    .dcard{border-radius:18px;padding:18px;color:#fff;box-shadow:0 6px 18px #0002;cursor:pointer;transition:.15s}
+    .dcard:hover{transform:translateY(-3px)}
+    .dcard .ico{font-size:30px}.dcard .lbl{font-size:13px;opacity:.92;margin-top:6px}.dcard .val{font-size:24px;font-weight:900}
+    .g1{background:linear-gradient(135deg,#65a30d,#16a34a)}.g2{background:linear-gradient(135deg,#2563eb,#0891b2)}.g3{background:linear-gradient(135deg,#ec4899,#db2777)}.g4{background:linear-gradient(135deg,#f59e0b,#ea580c)}.g5{background:linear-gradient(135deg,#7c3aed,#4f46e5)}.g6{background:linear-gradient(135deg,#dc2626,#991b1b)}
+    .box{background:#fff;padding:16px;border-radius:16px;margin-bottom:13px;overflow-x:auto;box-shadow:0 3px 12px #0001}
+    .inner{background:#f0fdf4;border:2px solid #65a30d}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th{background:#f0fdf4;font-weight:800}
+    th,td{border-bottom:1px solid #eee;padding:6px 8px;text-align:left;white-space:nowrap;vertical-align:middle;height:52px;line-height:1.35}
+    td input,td select{height:38px;padding:0 8px;margin:0;min-width:90px;font-size:13px;border-radius:9px}
+    td .btn,td label.btn{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 11px;vertical-align:middle}
+    tr:hover td{background:#fafafa}
+    .btn{padding:12px;border:0;border-radius:12px;font-weight:800;cursor:pointer}
+    .green{background:linear-gradient(135deg,#65a30d,#16a34a);color:#fff}
+    .pink{background:linear-gradient(135deg,#c0269b,#a21caf);color:#fff}
+    .gray{background:#e5e7eb}.red{background:#dc2626;color:#fff}.blue{background:#2563eb;color:#fff}.orange{background:#f59e0b;color:#fff}
+    .sm{padding:7px 11px;font-size:12px;margin:2px}
+    .flex{display:flex;gap:8px}.flex>*{flex:1}
+    .paybtn{opacity:.45}.paybtn.sel{opacity:1;outline:3px solid #111}
+    .found{padding:12px;background:#f0fdf4;border:1.5px solid #65a30d;border-radius:12px;margin:5px 0;cursor:pointer;display:flex;align-items:center;gap:10px}
+    .found:hover{background:#dcfce7}
+    .modal{display:none;position:fixed;inset:0;background:#000a;z-index:60;justify-content:center;padding:14px;overflow:auto}
+    .modal.open{display:flex}
+    .mbox{background:#fff;width:100%;max-width:700px;border-radius:16px;padding:16px;height:fit-content}
+    #lock{position:fixed;inset:0;background:linear-gradient(135deg,#991b1b,#dc2626);display:none;align-items:center;justify-content:center;z-index:90}
+    .loginbox{background:#fff;padding:26px;border-radius:20px;width:92%;max-width:380px;text-align:center;box-shadow:0 12px 40px #0004}
+    .plan{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+    .plan div{border:2px solid #e5e7eb;border-radius:14px;padding:13px;font-weight:700}
+
+    /* Mobile Dukan-style UI */
+    .mob-hero{display:none;background:#f3d200;padding:18px 16px 46px;border-radius:0 0 28px 28px;margin:-16px -16px 0 -16px}
+    .mob-top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .mob-online{background:#e2e66b;color:#2e6f12;padding:6px 14px;border-radius:20px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+    .mob-gear{width:40px;height:40px;border-radius:50%;background:#c0269b;color:#fff;border:0;font-size:19px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 10px #c0269b44}
+    .mob-greet{font-size:25px;font-weight:900;color:#111;margin:0}
+    .mob-sub{font-size:14px;color:#333;margin:3px 0 0;font-weight:600}
+    .mob-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:-28px 0 14px}
+    .mob-stat{background:#fff;border-radius:18px;padding:15px 14px;box-shadow:0 4px 14px #0001;cursor:pointer}
+    .mob-stat .st-lbl{font-size:11px;color:#777;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+    .mob-stat .st-val{font-size:21px;font-weight:900;color:#111;margin:6px 0 3px}
+    .mob-stat .st-ur{font-size:13px;color:#a21caf;font-weight:700}
+    .mob-sale-btn{width:100%;background:linear-gradient(90deg,#c0269b,#a21caf);color:#fff;border:0;border-radius:20px;padding:15px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;box-shadow:0 8px 20px #c0269b44;margin-bottom:14px;text-align:left}
+    .mob-sale-ico{width:48px;height:48px;border-radius:14px;background:#f3d200;color:#a21caf;display:flex;align-items:center;justify-content:center;font-size:25px;flex-shrink:0}
+    .mob-sale-txt{flex:1}
+    .mob-sale-txt b{display:block;font-size:18px}
+    .mob-sale-txt span{font-size:13px;opacity:.92}
+    .mob-sale-arr{font-size:22px;font-weight:900}
+    .mob-nav{display:none}
+
+    @media(max-width:900px){
+      body{padding-bottom:76px}
+      header{padding:8px 12px}
+      .layout{grid-template-columns:1fr}
+      .controls{order:1;display:flex;overflow-x:auto;position:static;background:#fff;padding:8px;gap:6px;border-radius:0}
+      .controls button{white-space:nowrap;width:auto;padding:9px 13px;font-size:13px;border:1px solid #eee}
+      .controls button.active{background:#c0269b;box-shadow:none}
+      .center{order:2;padding:14px}
+      .cartbox{order:3;position:static;margin:12px 0}
+      .desk-head{display:none}
+      .mob-hero{display:block}
+      .dash{grid-template-columns:1fr 1fr;gap:11px}
+      .dcard{background:#fff !important;color:#111;border-radius:18px;padding:16px 14px;box-shadow:0 4px 14px #0001}
+      .dcard .ico{font-size:24px;color:#c0269b}
+      .dcard .lbl{font-size:14px;font-weight:800;color:#111;opacity:1;margin-top:8px}
+      .dcard .val{font-size:16px;font-weight:700;color:#a21caf;margin-top:2px}
+      .mob-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e7eb;z-index:50;padding:4px 0;box-shadow:0 -3px 12px #0001}
+      .mob-nav button{flex:1;background:none;border:0;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#666;cursor:pointer;border-radius:10px}
+      .mob-nav button span.ni{font-size:19px}
+      .mob-nav button.act{background:#fdf2f8;color:#c0269b;font-weight:800}
+    }
+  </style>
+</head>
+<body>
+  <div id="lock">
+    <div class="loginbox">
+      <div style="font-size:44px">🔒</div>
+      <h2 style="color:#dc2626;margin:4px">MS SOFT</h2>
+      <p><b>Demo / Activation Khatam Ho Gayi</b><br>Data mehfooz hai. Activation Key likhein.</p>
+      <input id="lockKey" placeholder="Activation Key">
+      <button class="btn pink" style="width:100%" onclick="activate(document.getElementById('lockKey').value)">🔑 ACTIVATE</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="logo">🌱 MS SOFT</div>
+    <span id="syncBadge">🟢 Online</span>
+    <span id="demoTop"></span>
+    <button class="btn blue sm" style="margin-left:auto" onclick="cloudUpload(true)">☁️ Upload</button>
+    <button class="btn orange sm" onclick="cloudDownload()">⬇️ Download</button>
+  </header>
+
+  <div class="layout">
+    <div class="controls" id="menu"></div>
+    <div class="center">
+      <div class="desk-head">
+        <b style="font-size:21px">🌱 MS SOFT Store</b> <span id="date" class="small"></span>
+        <h3 id="title"></h3>
+      </div>
+      <input id="search" placeholder="🔍 Search..." oninput="render()">
+      <div class="cats" id="cats"></div>
+      <div id="content"></div>
+    </div>
+    <div class="cartbox" id="cartPanel">
+      <h3>🛒 Cart</h3>
+      <div id="cart"></div>
+      <hr>
+      <div>Sub Total <span id="sub" style="float:right"></span></div>
+      <div>Discount <span id="disc" style="float:right"></span></div>
+      <h3>Total <span id="total" style="float:right"></span></h3>
+      <button class="btn pink" style="width:100%" onclick="openCheckout()">🧾 Checkout</button>
+      <button class="btn gray" style="width:100%;margin-top:8px" onclick="cart=[];render()">🗑️ Clear Cart</button>
+    </div>
+  </div>
+
+  <nav class="mob-nav" id="mobNav"></nav>
+
+  <div class="modal" id="checkoutM">
+    <div class="mbox">
+      <button class="btn red" style="float:right" onclick="closeM()">✖</button>
+      <h3>🧾 Checkout</h3>
+      <p>Total: <b id="chkTotal"></b></p>
+      <input id="custSearch" placeholder="Customer Naam ya Phone" oninput="searchCust()">
+      <div id="custList"></div>
+      <div id="newCust" style="display:none">
+        <input id="chkName" placeholder="Naam">
+        <input id="chkPhone" placeholder="Phone">
+        <input id="chkAddr" placeholder="Address">
+      </div>
+      <label>Sales Agent</label>
+      <select id="chkAgent"></select>
+      <div class="flex">
+        <button class="btn green" onclick="pay='Cash';payShow.innerText='Cash'">💵 CASH</button>
+        <button class="btn pink" onclick="pay='Udhaar';payShow.innerText='Udhaar'">📒 UDHAAR</button>
+      </div>
+      <p>Selected: <b id="payShow">Cash</b></p>
+      <div class="flex">
+        <button class="btn green" onclick="confirmBill(false)">💾 SAVE</button>
+        <button class="btn pink" onclick="confirmBill(true)">🖨️ SAVE + PRINT</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var KEYS={'MS-1YEAR-1111':{plan:'1 Saal',years:1},'MS-2YEAR-2222':{plan:'2 Saal',years:2},'MS-5YEAR-5555':{plan:'5 Saal',years:5},'MS-LIFE-9999':{plan:'Lifetime',years:0}};
+    var menu=[['Dashboard','🏠'],['Invoice','🧾'],['Accounts','👤'],['Credit/Debit','💱'],['Inventory','📦'],['Reports','📊'],['Master Table','🗂️'],['Products','🛍️'],['Orders','📋'],['Sales Agent','🤝'],['Purchase','🚚'],['Settings','⚙️']];
+    var cats=['All','FERTILIZER','FUNGICIDES','HERBICIDES','INSECTICIDES','SEED CARE','Grocery','Pharmacy'];
+    var catEmoji={FERTILIZER:'🌾',FUNGICIDES:'🍄',HERBICIDES:'🌿',INSECTICIDES:'🦟','SEED CARE':'🌱',Grocery:'🛒',Pharmacy:'💊'};
+    var accCats=['Bank','Cash','Customer','Supplier','Employee','Investment','Expense','Income','Purchase','Sales Agent','Loan','Other'];
+    var masterCats=['All','Customer','Bank','Investment','Supplier','Employee','Cash','Expense','Income','Purchase','Sales Agent','Loan','Other'];
+    var entryTypes=['Recovery','Payment','Cash','Bank','Expense','Investment','Sale','Purchase','General'];
+    var reportBtns=['Single Customer','Single Product','Journal','Ledger','Customer Wise','Product Wise','Purchase & Sale','Profit & Loss','Trial Balance','Stock','Supplier Baqaya','Cash & Bank','Agent Commission','Discount'];
+    var kinds=[['Recovery','💰 Recovery Aayi'],['Payment','💸 Payment Ki'],['CashToBank','🏦 Cash Bank Mein Jama'],['BankToCash','🏧 Bank Se Cash Nikala'],['BankToBank','🔁 Bank Se Bank Bheja'],['Expense','🧾 Kharcha Hua'],['InvIn','📈 Sarmaya Aaya'],['InvOut','📉 Sarmaya Wapas Gaya'],['RetCash','↩️ Sale Return Cash'],['RetCredit','📒 Sale Return Udhaar']];
+    function L(k,d){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}}
+    function today(){return new Date().toISOString().slice(0,10)}
+    function monthStart(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-01'}
+    var P=L('MS3_P',[{n:'ACTARA 25 WG 24 GM',cat:'INSECTICIDES',comp:'Syngenta',bp:450,sp:550,st:96,batch:'B-101',exp:'2027-06-01',img:''},{n:'AMISTAR TOP 100 ML',cat:'FUNGICIDES',comp:'Syngenta',bp:1200,sp:1450,st:40,batch:'B-102',exp:'2027-03-01',img:''},{n:'UREA 50 KG',cat:'FERTILIZER',comp:'Local',bp:4400,sp:4800,st:25,batch:'B-103',exp:'2028-01-01',img:''}]);
+    var CUST=L('MS3_C',[{name:'Walk-in',phone:'-'},{name:'Ahmed Ali',phone:'03001234567'}]);
+    var AG=L('MS3_A',[{name:'Bilal Agent',area:'Saddar',comm:5}]);
+    var SALES=L('MS3_S',[]),ORD=L('MS3_O',[]),K=L('MS3_K',[{name:'Ahmed Ali',note:'ACTARA',amt:5500}]);
+    var PUR=L('MS3_PUR',[{bill:'SUP-102',sup:'National',amt:6000,due:'2027-03-12',type:'Credit',prod:'',qty:0,price:0}]);
+    var EXP=L('MS3_E',[]),SUP=L('MS3_SUP',[]),RCV=L('MS3_RCV',[]),SPAY=L('MS3_SPAY',[]);
+    var ACC=L('MS3_ACC',[{name:'Cash',cat:'Cash',phone:'',accNo:'',branch:''},{name:'Meezan Bank',cat:'Bank',phone:'',accNo:'',branch:''},{name:'Sales',cat:'Income',phone:'',accNo:'',branch:''},{name:'Purchase',cat:'Purchase',phone:'',accNo:'',branch:''},{name:'Investment',cat:'Investment',phone:'',accNo:'',branch:''},{name:'Ahmed Ali',cat:'Customer',phone:'03001234567',accNo:'',branch:''},{name:'National',cat:'Supplier',phone:'',accNo:'',branch:''}]);
+    var JR=L('MS3_JR',[]),LIC=L('MS3_LIC',null);
+    var cart=[],view='Dashboard',selCat='All',pay='Cash',selCust=null,openType='Debit',entryFilter='All',innerAcc='',report='Single Customer',masterFilter='All',prodFilter='All';
+    var kind='Recovery',enAcc='',enWhere='Cash',enBank='',enBank2='',enAmt=0;
+    var purType='Cash',purSup='',purBill='',purDays=90,purSearch='',purItems=[],newImg='';
+    var repCust='',repCustSearch='',repProd=-1,repProdSearch='',repFrom=monthStart(),repTo=today();
+    var start=localStorage.getItem('MS3_START')||today();localStorage.setItem('MS3_START',start);
+
+    function licInfo(){
+      if(LIC&&LIC.plan==='Lifetime')return{ok:true,text:'♾️ Lifetime Active'};
+      if(LIC&&LIC.exp){var d=Math.ceil((new Date(LIC.exp)-new Date())/86400000);return{ok:d>0,text:'🔑 '+LIC.plan+' | '+d+' Din Baqi | Khatam: '+LIC.exp}}
+      var demo=30-Math.floor((new Date()-new Date(start))/86400000);return{ok:demo>0,text:'⏳ DEMO '+demo+' Din Baqi'}
+    }
+    function activate(key){
+      key=(key||'').trim().toUpperCase();var k=KEYS[key];
+      if(!k){alert('❌ Galat Activation Key');return}
+      var exp='';if(k.years>0){var d=new Date();d.setFullYear(d.getFullYear()+k.years);exp=d.toISOString().slice(0,10)}
+      LIC={plan:k.plan,exp:exp,key:key,from:today()};localStorage.setItem('MS3_LIC',JSON.stringify(LIC));
+      document.getElementById('lock').style.display='none';
+      alert('✅ Activate Ho Gaya: '+k.plan+(exp?'\nKhatam: '+exp:'\nHamesha ke liye'));render()
+    }
+    function save(){
+      [['MS3_P',P],['MS3_C',CUST],['MS3_A',AG],['MS3_S',SALES],['MS3_O',ORD],['MS3_K',K],['MS3_PUR',PUR],['MS3_E',EXP],['MS3_SUP',SUP],['MS3_RCV',RCV],['MS3_SPAY',SPAY],['MS3_ACC',ACC],['MS3_JR',JR]].forEach(function(x){localStorage.setItem(x[0],JSON.stringify(x[1]))});
+      render();
+      if(typeof scheduleCloudUpload==='function')scheduleCloudUpload()
+    }
+    function prodImg(p){if(p.img)return '<img class="pimg" src="'+p.img+'">';return '<div class="pemoji">'+(catEmoji[p.cat]||'📦')+'</div>'}
+    function prodThumb(p){if(p.img)return '<img class="thumb" src="'+p.img+'">';return '<span class="temoji">'+(catEmoji[p.cat]||'📦')+'</span>'}
+    function shrinkImage(file,cb){var r=new FileReader();r.onload=function(e){var img=new Image();img.onload=function(){var c=document.createElement('canvas');var w=300,h=Math.round(300*img.height/img.width);c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);cb(c.toDataURL('image/jpeg',0.75))};img.src=e.target.result};r.readAsDataURL(file)}
+    function pickImage(input){if(input.files[0])shrinkImage(input.files[0],function(d){newImg=d;render();alert('Tasveer lag gayi, ab Add Product dabayein')})}
+    function setProdImage(i,input){if(input.files[0])shrinkImage(input.files[0],function(d){P[i].img=d;save();alert('Tasveer lag gayi: '+P[i].n)})}
+    function ensureAcc(name,cat){if(name&&!ACC.find(function(a){return a.name===name}))ACC.push({name:name,cat:cat,phone:'',accNo:'',branch:''})}
+    function journal(type,desc,debit,credit,amt){if(amt>0)JR.push({date:new Date().toLocaleString(),d:today(),type:type,desc:desc,debit:debit,credit:credit,amt:amt})}
+    function accBal(name){return JR.filter(function(j){return j.debit===name}).reduce(function(a,j){return a+j.amt},0)-JR.filter(function(j){return j.credit===name}).reduce(function(a,j){return a+j.amt},0)}
+    function balText(name){var b=accBal(name);return 'Rs '+Math.abs(b)+' '+(b>=0?'Debit':'Credit')}
+    function ask(label,val){var v=prompt(label,val);return v===null?null:v}
+    function catLabel(c){return c==='Investment'?'Investor':c}
+    function editProduct(i){var p=P[i];var n=ask('Product Naam',p.n);if(n===null)return;var bp=ask('Buy Price',p.bp);if(bp===null)return;var sp=ask('Sale Price',p.sp);if(sp===null)return;var st=ask('Stock',p.st);if(st===null)return;var bt=ask('Batch',p.batch||'');if(bt===null)return;var ex=ask('Expiry YYYY-MM-DD',p.exp||'');if(ex===null)return;var ct=ask('Category: '+cats.slice(1).join(', '),p.cat);if(ct===null)return;p.n=n;p.bp=+bp||0;p.sp=+sp||0;p.st=+st||0;p.batch=bt;p.exp=ex;p.cat=ct;save();alert('Product Update: '+n)}
+    function delProduct(i){if(confirm('Product delete karein? '+(P[i].n||'Khali Product'))){P.splice(i,1);save()}}
+    function renameEverywhere(oldN,newN){JR.forEach(function(j){if(j.debit===oldN)j.debit=newN;if(j.credit===oldN)j.credit=newN});K.forEach(function(k){if(k.name===oldN)k.name=newN});RCV.forEach(function(r){if(r.name===oldN)r.name=newN});SPAY.forEach(function(s){if(s.name===oldN)s.name=newN});PUR.forEach(function(p){if(p.sup===oldN)p.sup=newN});CUST.forEach(function(c){if(c.name===oldN)c.name=newN});SUP.forEach(function(s){if(s.name===oldN)s.name=newN});ORD.forEach(function(o){if(o.cust===oldN)o.cust=newN});AG.forEach(function(a){if(a.name===oldN)a.name=newN})}
+    function editAcc(i){var a=ACC[i];var n=ask('Naam',a.name);if(n===null||!n.trim())return;var ct=ask('Category: '+accCats.join(', '),a.cat);if(ct===null)return;var ph=ask('Phone',a.phone||'');if(ph===null)return;var no=ask('Bank Account No',a.accNo||'');if(no===null)return;var br=ask('Branch',a.branch||'');if(br===null)return;if(n!==a.name){if(ACC.find(function(x){return x.name===n})){alert('Ye naam pehle hai');return}renameEverywhere(a.name,n);a.name=n}a.cat=ct;a.phone=ph;a.accNo=no;a.branch=br;save();alert('Update: '+n)}
+    function delAcc(i){var a=ACC[i];if(a.name==='Cash'||a.name==='Sales'||a.name==='Purchase'){alert('Ye khata delete nahi ho sakta');return}if(confirm('Delete karein? '+a.name+' ('+catLabel(a.cat)+')\nBalance: '+balText(a.name))){CUST=CUST.filter(function(c){return c.name!==a.name});SUP=SUP.filter(function(s){return s.name!==a.name});AG=AG.filter(function(x){return x.name!==a.name});ACC.splice(i,1);save()}}
+    function ledgerTable(name){var run=0;return '<div class="box inner"><h3>📒 Ledger: '+name+' <button class="btn red sm" style="float:right" onclick="innerAcc=\'\';render()">✖ Band</button></h3><table><tr><th>Date</th><th>Qisam</th><th>Tafseel</th><th>Debit</th><th>Credit</th><th>Baqaya</th></tr>'+JR.filter(function(j){return j.debit===name||j.credit===name}).map(function(j){var d=j.debit===name?j.amt:0,c=j.credit===name?j.amt:0;run+=d-c;return '<tr><td>'+j.date+'</td><td>'+(j.type||'General')+'</td><td>'+j.desc+'</td><td>'+(d||'')+'</td><td>'+(c||'')+'</td><td>'+Math.abs(run)+' '+(run>=0?'Dr':'Cr')+'</td></tr>'}).join('')+'</table></div>'}
+    function ledgerBtn(name){return '<button class="btn blue sm" onclick="innerAcc=\''+name+'\';render()">📒 Ledger</button>'}
+    function banks(){return ACC.filter(function(a){return a.cat==='Bank'}).map(function(a){return a.name})}
+    function accsOf(c){return ACC.filter(function(a){return c.indexOf(a.cat)>=0}).map(function(a){return a.name})}
+    function custBalance(name){return K.filter(function(k){return k.name===name}).reduce(function(a,k){return a+k.amt},0)-RCV.filter(function(r){return r.name===name}).reduce(function(a,r){return a+r.amt},0)}
+    function supBalance(name){return PUR.filter(function(p){return p.sup===name&&p.type!=='Cash'}).reduce(function(a,p){return a+p.amt},0)+SUP.filter(function(s){return s.name===name}).reduce(function(a,s){return a+(s.type==='Credit'?s.amt:-s.amt)},0)-SPAY.filter(function(s){return s.name===name}).reduce(function(a,s){return a+s.amt},0)}
+    function itemDate(x){if(x.d)return x.d;if(x.date){var t=new Date(x.date);if(!isNaN(t))return t.toISOString().slice(0,10)}return ''}
+    function inRange(x){var d=itemDate(x);return d&&d>=repFrom&&d<=repTo}
+    function dateFilterHtml(){return '<div class="flex"><div><label>📅 From Date</label><input type="date" value="'+repFrom+'" onchange="repFrom=this.value;render()"></div><div><label>📅 To Date</label><input type="date" value="'+repTo+'" onchange="repTo=this.value;render()"></div></div><div class="cats"><button onclick="repFrom=repTo=today();render()">Aaj</button><button onclick="repFrom=monthStart();repTo=today();render()">Is Mahina</button><button onclick="var d=new Date();d.setMonth(d.getMonth()-1);repFrom=d.toISOString().slice(0,10);repTo=today();render()">Pichla 1 Mahina</button><button onclick="repFrom=\'2000-01-01\';repTo=today();render()">Sab</button><button class="btn blue" onclick="window.print()">🖨️ Print</button></div>'}
+    function singleCustomerHtml(){
+      var names=[...new Set(CUST.map(function(c){return c.name}).concat(ACC.filter(function(a){return a.cat==='Customer'}).map(function(a){return a.name})))];
+      var h='<div class="box"><h3>👤 Single Customer Report</h3><label>🔍 Customer Search Karein</label><input id="repCustBox" placeholder="Customer ka naam ya phone likhein" value="'+repCustSearch+'" oninput="repCustSearch=this.value;render();var el=document.getElementById(\'repCustBox\');el.focus();el.setSelectionRange(el.value.length,el.value.length)">';
+      if(repCustSearch){var found=CUST.filter(function(c){return c.name.toLowerCase().includes(repCustSearch.toLowerCase())||(c.phone||'').includes(repCustSearch)});h+=found.length?found.map(function(c){return '<div class="found" onclick="repCust=\''+c.name+'\';repCustSearch=\'\';render()"><span>👤 <b>'+c.name+'</b> | '+c.phone+' | Udhaar Baqi: Rs '+custBalance(c.name)+'</span><span style="margin-left:auto"><b>➕ Select</b></span></div>'}).join(''):'<div class="preview err">❌ Customer nahi mila</div>'}
+      h+='<label>Ya Dropdown Se Select Karein</label><select onchange="repCust=this.value;render()"><option value="">-- Customer Select --</option>'+names.map(function(n){return '<option '+(repCust===n?'selected':'')+'>'+n+'</option>'}).join('')+'</select>'+dateFilterHtml();
+      if(!repCust){h+='<div class="preview">ℹ️ Customer select karein, report yahan aayegi.</div></div>';return h}
+      var sales=SALES.filter(function(s){return s.cust===repCust&&inRange(s)}),rcv=RCV.filter(function(r){return r.name===repCust&&inRange(r)}),entries=JR.filter(function(j){return (j.debit===repCust||j.credit===repCust)&&inRange(j)});
+      var saleTot=sales.reduce(function(a,s){return a+s.tot},0),rcvTot=rcv.reduce(function(a,r){return a+r.amt},0);
+      var deb=entries.filter(function(j){return j.debit===repCust}).reduce(function(a,j){return a+j.amt},0),cre=entries.filter(function(j){return j.credit===repCust}).reduce(function(a,j){return a+j.amt},0);
+      h+='<div class="dash"><div class="dcard g3"><div class="ico">👤</div><div class="lbl">'+repCust+'</div><div class="val" style="font-size:16px">'+repFrom+' se '+repTo+'</div></div><div class="dcard g5"><div class="ico">🧾</div><div class="lbl">Is Muddat Ki Sale</div><div class="val">Rs '+saleTot+'</div></div><div class="dcard g1"><div class="ico">💰</div><div class="lbl">Is Muddat Ki Recovery</div><div class="val">Rs '+rcvTot+'</div></div><div class="dcard g4"><div class="ico">📒</div><div class="lbl">Kul Udhaar Baqi</div><div class="val">Rs '+custBalance(repCust)+'</div></div></div>';
+      h+='<table><tr><th>Debit Kul</th><th>Credit Kul</th><th>Farq</th><th>Bill</th></tr><tr><td>Rs '+deb+'</td><td>Rs '+cre+'</td><td><b>Rs '+(deb-cre)+'</b></td><td>'+sales.length+'</td></tr></table>';
+      h+='<h3>🧾 Sale Ki Tafseel</h3><table><tr><th>Date</th><th>Bill</th><th>Product</th><th>Qty</th><th>Discount</th><th>Raqam</th><th>Cash/Udhaar</th></tr>'+(sales.length?sales.map(function(s){return '<tr><td>'+itemDate(s)+'</td><td>'+s.bill+'</td><td>'+s.n+'</td><td>'+s.q+'</td><td>'+(s.disc||0)+'</td><td><b>'+s.tot+'</b></td><td>'+s.pay+'</td></tr>'}).join(''):'<tr><td colspan="7">Is muddat mein koi sale nahi</td></tr>')+'</table>';
+      h+='<h3>💰 Recovery Ki Tafseel</h3><table><tr><th>Date</th><th>Tareeqa</th><th>Tafseel</th><th>Raqam</th></tr>'+(rcv.length?rcv.map(function(r){return '<tr><td>'+itemDate(r)+'</td><td>'+r.method+'</td><td>'+r.detail+'</td><td><b>'+r.amt+'</b></td></tr>'}).join(''):'<tr><td colspan="4">Is muddat mein koi recovery nahi</td></tr>')+'</table>';
+      var run=0;h+='<h3>📒 Ledger (Is Muddat)</h3><table><tr><th>Date</th><th>Qisam</th><th>Tafseel</th><th>Debit</th><th>Credit</th><th>Baqaya</th></tr>'+(entries.length?entries.map(function(j){var d=j.debit===repCust?j.amt:0,c=j.credit===repCust?j.amt:0;run+=d-c;return '<tr><td>'+itemDate(j)+'</td><td>'+(j.type||'General')+'</td><td>'+j.desc+'</td><td>'+(d||'')+'</td><td>'+(c||'')+'</td><td>'+Math.abs(run)+' '+(run>=0?'Dr':'Cr')+'</td></tr>'}).join(''):'<tr><td colspan="6">Is muddat mein koi entry nahi</td></tr>')+'</table></div>';
+      return h
+    }
+    function singleProductHtml(){
+      var h='<div class="box"><h3>📦 Single Product Report</h3><label>🔍 Product Search Karein</label><input id="repProdBox" placeholder="Product ka naam likhein, maslan ACT" value="'+repProdSearch+'" oninput="repProdSearch=this.value;render();var el=document.getElementById(\'repProdBox\');el.focus();el.setSelectionRange(el.value.length,el.value.length)">';
+      if(repProdSearch){var found=P.map(function(p,i){return{p:p,i:i}}).filter(function(x){return (x.p.n||'').toLowerCase().includes(repProdSearch.toLowerCase())});h+=found.length?found.map(function(x){return '<div class="found" onclick="repProd='+x.i+';repProdSearch=\'\';render()">'+prodThumb(x.p)+'<span><b>'+x.p.n+'</b> | Stock: '+x.p.st+' | Rate: Rs '+x.p.bp+' | Sale: Rs '+x.p.sp+'</span><span style="margin-left:auto"><b>➕ Select</b></span></div>'}).join(''):'<div class="preview err">❌ Product nahi mila</div>'}
+      h+='<label>Ya Dropdown Se Select Karein</label><select onchange="repProd=+this.value;render()"><option value="-1">-- Product Select --</option>'+P.map(function(p,i){return '<option value="'+i+'" '+(repProd===i?'selected':'')+'>'+p.n+' | Stock: '+p.st+'</option>'}).join('')+'</select>'+dateFilterHtml();
+      if(repProd<0||!P[repProd]){h+='<div class="preview">ℹ️ Product select karein, report yahan aayegi.</div></div>';return h}
+      var prod=P[repProd],pur=PUR.filter(function(x){return x.prod===prod.n&&inRange(x)}),sales=SALES.filter(function(s){return s.n===prod.n&&inRange(s)});
+      var purQty=pur.reduce(function(a,x){return a+(x.qty||0)},0),purAmt=pur.reduce(function(a,x){return a+x.amt},0),saleQty=sales.reduce(function(a,s){return a+s.q},0),saleAmt=sales.reduce(function(a,s){return a+s.tot},0),disc=sales.reduce(function(a,s){return a+(s.disc||0)},0),profit=sales.reduce(function(a,s){return a+s.profit},0);
+      h+='<div style="display:flex;gap:14px;align-items:center">'+prodThumb(prod)+'<div><b style="font-size:18px">'+prod.n+'</b><br><span class="small">'+prod.cat+' | '+prod.comp+' | Batch: '+(prod.batch||'-')+' | Expiry: '+(prod.exp||'-')+'<br>'+repFrom+' se '+repTo+'</span></div></div>';
+      h+='<div class="dash"><div class="dcard g4"><div class="ico">🚚</div><div class="lbl">Purchase '+purQty+' Qty</div><div class="val">Rs '+purAmt+'</div></div><div class="dcard g5"><div class="ico">🧾</div><div class="lbl">Sale '+saleQty+' Qty</div><div class="val">Rs '+saleAmt+'</div></div><div class="dcard g1"><div class="ico">📈</div><div class="lbl">Profit (Discount Rs '+disc+')</div><div class="val">Rs '+profit+'</div></div><div class="dcard g2"><div class="ico">📦</div><div class="lbl">Mojooda Stock</div><div class="val">'+prod.st+'</div></div></div>';
+      h+='<h3>🚚 Purchase Ki Tafseel</h3><table><tr><th>Date</th><th>Bill</th><th>Supplier</th><th>Cash/Udhaar</th><th>Qty</th><th>Rate</th><th>Batch</th><th>Expiry</th><th>Raqam</th></tr>'+(pur.length?pur.map(function(x){return '<tr><td>'+itemDate(x)+'</td><td>'+x.bill+'</td><td>'+x.sup+'</td><td>'+(x.type==='Cash'?'💵 Cash':'📒 Udhaar')+'</td><td>'+x.qty+'</td><td>'+x.price+'</td><td>'+(x.batch||'-')+'</td><td>'+(x.exp||'-')+'</td><td><b>'+x.amt+'</b></td></tr>'}).join(''):'<tr><td colspan="9">Is muddat mein koi purchase nahi</td></tr>')+'</table>';
+      h+='<h3>🧾 Sale Ki Tafseel</h3><table><tr><th>Date</th><th>Bill</th><th>Customer</th><th>Qty</th><th>Discount</th><th>Raqam</th><th>Profit</th><th>Cash/Udhaar</th></tr>'+(sales.length?sales.map(function(s){return '<tr><td>'+itemDate(s)+'</td><td>'+s.bill+'</td><td>'+s.cust+'</td><td>'+s.q+'</td><td>'+(s.disc||0)+'</td><td><b>'+s.tot+'</b></td><td>'+s.profit+'</td><td>'+s.pay+'</td></tr>'}).join(''):'<tr><td colspan="8">Is muddat mein koi sale nahi</td></tr>')+'</table></div>';
+      return h
+    }
+    function dashboardHtml(supNames){
+      var bankTot=ACC.filter(function(a){return a.cat==='Bank'}).reduce(function(s,a){return s+accBal(a.name)},0);
+      var udhaar=CUST.reduce(function(s,c){return s+Math.max(0,custBalance(c.name))},0);
+      var supTot=supNames.reduce(function(s,n){return s+Math.max(0,supBalance(n))},0);
+      var saleTot=SALES.reduce(function(a,s){return a+s.tot},0);
+      var todaySale=SALES.filter(function(s){return itemDate(s)===today()}).reduce(function(a,s){return a+s.tot},0);
+      var todayOrd=ORD.filter(function(o){return itemDate(o)===today()}).length;
+      var profit=SALES.reduce(function(a,s){return a+s.profit},0)-EXP.reduce(function(a,e){return a+e.amt},0);
+      var stockVal=P.reduce(function(a,p){return a+p.st*p.bp},0),low=P.filter(function(p){return p.st<5}).length;
+      var cards=[['💵','Cash','Rs '+accBal('Cash'),'g1','Credit/Debit'],['🏦','Bank Kul','Rs '+bankTot,'g2','Master Table'],['📒','Customer Udhaar','Rs '+udhaar,'g3','Master Table'],['🚚','Supplier Baqaya','Rs '+supTot,'g4','Purchase'],['🧾','Kul Sale','Rs '+saleTot,'g5','Orders'],['📈','Net Profit','Rs '+profit,'g1','Reports'],['📦','Stock Value','Rs '+stockVal,'g2','Inventory'],['⚠️','Low Stock Product',low,'g6','Inventory']];
+
+      var h='<div class="mob-hero"><div class="mob-top-row"><span class="mob-online">📶 Online</span><button class="mob-gear" onclick="view=\'Settings\';render()">⚙️</button></div><div class="mob-greet">Salaam! السلام علیکم</div><div class="mob-sub">MS SOFT • Pakistan</div></div>';
+      h+='<div class="mob-stat-row"><div class="mob-stat" onclick="view=\'Reports\';report=\'Profit & Loss\';render()"><div class="st-lbl">TODAY\'S SALES</div><div class="st-val">Rs '+todaySale.toLocaleString()+'</div><div class="st-ur">آج کی فروخت</div></div><div class="mob-stat" onclick="view=\'Orders\';render()"><div class="st-lbl">ORDERS</div><div class="st-val">'+todayOrd+'</div><div class="st-ur">آرڈرز</div></div></div>';
+      h+='<button class="mob-sale-btn" onclick="view=\'Invoice\';render()"><div class="mob-sale-ico">🛒</div><div class="mob-sale-txt"><b>New Sale</b><span>نئی فروخت</span></div><div class="mob-sale-arr">→</div></button>';
+
+      h+='<div class="dash">'+cards.map(function(c){return '<div class="dcard '+c[3]+'" onclick="view=\''+c[4]+'\';render()"><div class="ico">'+c[0]+'</div><div class="lbl">'+c[1]+'</div><div class="val">'+c[2]+'</div></div>'}).join('')+'</div>';
+      h+='<div class="box"><h3>⚡ Jaldi Kaam</h3><div class="kind"><button onclick="view=\'Invoice\';render()">🧾 Naya Bill</button><button onclick="view=\'Reports\';report=\'Single Customer\';render()">👤 Customer Report</button><button onclick="view=\'Reports\';report=\'Single Product\';render()">📦 Product Report</button><button onclick="view=\'Purchase\';render()">🚚 Purchase</button><button onclick="view=\'Accounts\';render()">👤 Naya Khata</button><button onclick="view=\'Inventory\';render()">📦 Naya Product</button></div></div>';
+      h+='<div class="box"><h3>🕐 Aakhri Entries</h3><table><tr><th>Date</th><th>Qisam</th><th>Debit</th><th>Credit</th><th>Raqam</th></tr>'+JR.slice(-8).reverse().map(function(j){return '<tr><td>'+j.date+'</td><td>'+(j.type||'General')+'</td><td>'+j.debit+'</td><td>'+j.credit+'</td><td><b>'+j.amt+'</b></td></tr>'}).join('')+'</table></div>';
+      if(low)h+='<div class="box"><h3>⚠️ Low Stock</h3><table><tr><th>Tasveer</th><th>Product</th><th>Stock</th></tr>'+P.filter(function(p){return p.st<5}).map(function(p){return '<tr><td>'+prodThumb(p)+'</td><td>'+p.n+'</td><td><b style="color:red">'+p.st+'</b></td></tr>'}).join('')+'</table></div>';
+      return h
+    }
+    function addPurItem(i){var f=purItems.find(function(x){return x.i===i});if(f)f.qty++;else purItems.push({i:i,qty:1,rate:P[i].bp,batch:P[i].batch||'',exp:P[i].exp||''});purSearch='';render()}
+    function purTotal(){return purItems.reduce(function(s,x){return s+x.qty*x.rate},0)}
+    function purchaseHtml(supNames){
+      var amt=purTotal();
+      var h='<div class="box"><h3>🚚 Nayi Purchase</h3><div class="flex"><div><label>1️⃣ Kis Supplier Se Kharid Rahe Hain</label><select onchange="purSup=this.value;render()"><option value="">-- Supplier Select --</option>'+supNames.map(function(n){return '<option '+(purSup===n?'selected':'')+'>'+n+'</option>'}).join('')+'</select></div><div><label>2️⃣ Cash Ya Udhaar</label><select onchange="purType=this.value;render()"><option value="Cash" '+(purType==='Cash'?'selected':'')+'>💵 Cash</option><option value="Credit" '+(purType==='Credit'?'selected':'')+'>📒 Udhaar</option></select></div></div>';
+      h+='<div class="flex"><div><label>Bill No</label><input placeholder="Bill No" value="'+purBill+'" onchange="purBill=this.value"></div>';
+      if(purType==='Credit')h+='<div><label>Due Din</label><select onchange="purDays=+this.value;render()"><option value="90" '+(purDays===90?'selected':'')+'>90 Din</option><option value="120" '+(purDays===120?'selected':'')+'>120 Din</option><option value="150" '+(purDays===150?'selected':'')+'>150 Din</option></select></div>';
+      h+='</div><label>3️⃣ Product Search Karke Add Karein</label><input placeholder="🔍 Product ka naam likhein, maslan ACT" value="'+purSearch+'" oninput="purSearch=this.value;render();var el=document.getElementById(\'purSearchBox\');el.focus();el.setSelectionRange(el.value.length,el.value.length)" id="purSearchBox">';
+      if(purSearch){var found=P.map(function(p,i){return{p:p,i:i}}).filter(function(x){return (x.p.n||'').toLowerCase().includes(purSearch.toLowerCase())});h+=found.length?found.map(function(x){return '<div class="found" onclick="addPurItem('+x.i+')">'+prodThumb(x.p)+'<span><b>'+x.p.n+'</b> | Stock: '+x.p.st+' | Rate: Rs '+x.p.bp+' | Batch: '+(x.p.batch||'-')+' | Expiry: '+(x.p.exp||'-')+'</span><span style="margin-left:auto"><b>➕ Add</b></span></div>'}).join(''):'<div class="preview err">❌ Ye product nahi mila. Pehle Inventory se banayein.</div>'}
+      h+='<h3>🛒 Purchase Table</h3>';
+      if(!purItems.length)h+='<div class="preview">ℹ️ Upar search karke product add karein, yahan table khulega.</div>';
+      else{h+='<table><tr><th>#</th><th>Tasveer</th><th>Product</th><th>Qty</th><th>Rate</th><th>Batch No</th><th>Expiry</th><th>Raqam</th><th>Hatao</th></tr>'+purItems.map(function(x,idx){var p=P[x.i];return '<tr><td>'+(idx+1)+'</td><td>'+prodThumb(p)+'</td><td><b>'+p.n+'</b><br><span class="small">Stock: '+p.st+' ← '+(p.st+x.qty)+'</span></td><td><input type="number" value="'+x.qty+'" onchange="purItems['+idx+'].qty=+this.value||0;render()"></td><td><input type="number" value="'+x.rate+'" onchange="purItems['+idx+'].rate=+this.value||0;render()"></td><td><input value="'+x.batch+'" onchange="purItems['+idx+'].batch=this.value"></td><td><input type="date" value="'+x.exp+'" onchange="purItems['+idx+'].exp=this.value"></td><td><b>Rs '+(x.qty*x.rate)+'</b></td><td><button class="btn red sm" onclick="purItems.splice('+idx+',1);render()">🗑️</button></td></tr>'}).join('')+'<tr><td colspan="7" style="text-align:right"><b>Kul Total</b></td><td><b>Rs '+amt+'</b></td><td></td></tr></table>'}
+      var bad=purItems.some(function(x){return x.qty<=0||x.rate<=0}),ready=purSup&&purItems.length&&amt>0&&!bad;
+      if(purItems.length&&!purSup)h+='<div class="preview err">⛔ Supplier select karein.</div>';
+      else if(bad)h+='<div class="preview err">⛔ Har line mein Qty aur Rate likhein.</div>';
+      else if(ready&&purType==='Cash'&&amt>accBal('Cash'))h+='<div class="preview err"><b>⛔ Rukain:</b> Cash mein itna nahi. Cash: Rs '+accBal('Cash')+', Purchase: Rs '+amt+'</div>';
+      else if(ready&&purType==='Cash')h+='<div class="preview">✅ '+purSup+' se <b>💵 Cash Purchase Rs '+amt+'</b><br><b>Purchase Debit Rs '+amt+'</b>, <b>Cash Credit Rs '+amt+'</b><br>Cash: Rs '+accBal('Cash')+' &larr; Rs '+(accBal('Cash')-amt)+'</div>';
+      else if(ready)h+='<div class="preview">✅ '+purSup+' se <b>📒 Udhaar Purchase Rs '+amt+'</b><br><b>Purchase Debit Rs '+amt+'</b>, <b>'+purSup+' Credit Rs '+amt+'</b><br>'+purSup+' Baqaya: Rs '+supBalance(purSup)+' &larr; Rs '+(supBalance(purSup)+amt)+' | Due: '+purDays+' din</div>';
+      var canSave=ready&&!(purType==='Cash'&&amt>accBal('Cash'));
+      h+='<button class="btn pink" style="width:100%;font-size:16px'+(canSave?'':';opacity:.4')+'" '+(canSave?'':'disabled')+' onclick="doPurchase()">✅ CONFIRM - PURCHASE SAVE KARO Rs '+amt+'</button>';
+      if(purItems.length)h+='<button class="btn gray" style="width:100%;margin-top:8px" onclick="purItems=[];render()">🗑️ Table Saaf Karo</button>';
+      h+='</div><div class="box"><h3>🚚 Purchase Table (Purani)</h3><table><tr><th>Date</th><th>Bill</th><th>Cash/Udhaar</th><th>Supplier</th><th>Product</th><th>Qty</th><th>Rate</th><th>Batch</th><th>Expiry</th><th>Raqam</th><th>Due</th></tr>'+PUR.slice().reverse().map(function(p){return '<tr><td>'+(itemDate(p)||'-')+'</td><td>'+p.bill+'</td><td>'+(p.type==='Cash'?'💵 Cash':'📒 Udhaar')+'</td><td>'+p.sup+'</td><td>'+(p.prod||'-')+'</td><td>'+(p.qty||'-')+'</td><td>'+(p.price||'-')+'</td><td>'+(p.batch||'-')+'</td><td>'+(p.exp||'-')+'</td><td><b>'+p.amt+'</b></td><td>'+(p.type==='Cash'?'-':p.due)+'</td></tr>'}).join('')+'</table></div>';
+      h+='<div class="box"><h3>🚚 Supplier Baqaya</h3><table><tr><th>Supplier</th><th>Baqaya</th><th>Ledger</th></tr>'+supNames.map(function(n){return '<tr><td>'+n+'</td><td><b>Rs '+supBalance(n)+'</b></td><td>'+ledgerBtn(n)+'</td></tr>'}).join('')+'</table></div>';
+      if(innerAcc)h+=ledgerTable(innerAcc);
+      return h
+    }
+    function doPurchase(){
+      var amt=purTotal();if(!purSup||!purItems.length||amt<=0)return;
+      if(purType==='Cash'&&amt>accBal('Cash')){alert('Cash kam hai');return}
+      var bill=purBill||('PUR-'+(PUR.length+1));var d=new Date();d.setDate(d.getDate()+purDays);
+      purItems.forEach(function(x){var prod=P[x.i];PUR.push({bill:bill,sup:purSup,amt:x.qty*x.rate,due:d.toISOString().slice(0,10),type:purType,prod:prod.n,qty:x.qty,price:x.rate,batch:x.batch,exp:x.exp,d:today()});prod.st+=x.qty;prod.bp=x.rate;if(x.batch)prod.batch=x.batch;if(x.exp)prod.exp=x.exp});
+      var names=purItems.map(function(x){return P[x.i].n+' x'+x.qty}).join(', ');
+      journal('Purchase',(purType==='Cash'?'Cash':'Udhaar')+' Purchase '+bill+' '+names+' '+purSup,'Purchase',purType==='Cash'?'Cash':purSup,amt);
+      purItems=[];purBill='';save();alert('Purchase Save: '+bill+' Rs '+amt+' '+purType)
+    }
+    function entryMap(){
+      var amt=+enAmt||0,where=enWhere==='Cash'?'Cash':enBank;
+      if(kind==='Recovery')return{type:'Recovery',debit:where,credit:enAcc,amt:amt,desc:'Recovery '+enAcc+' '+where,err:enAcc&&amt>custBalance(enAcc)?'Raqam udhaar se zyada hai. Udhaar baqi: Rs '+custBalance(enAcc):''};
+      if(kind==='Payment')return{type:'Payment',debit:enAcc,credit:where,amt:amt,desc:'Payment '+enAcc+' '+where,err:where&&amt>accBal(where)?where+' mein itna balance nahi. Balance: Rs '+accBal(where):''};
+      if(kind==='CashToBank')return{type:'Bank',debit:enBank,credit:'Cash',amt:amt,desc:'Cash to Bank '+enBank,err:amt>accBal('Cash')?'Cash mein itna nahi. Cash: Rs '+accBal('Cash'):''};
+      if(kind==='BankToCash')return{type:'Bank',debit:'Cash',credit:enBank,amt:amt,desc:'Bank to Cash '+enBank,err:enBank&&amt>accBal(enBank)?enBank+' mein itna balance nahi. Balance: Rs '+accBal(enBank):''};
+      if(kind==='BankToBank')return{type:'Bank',debit:enBank2,credit:enBank,amt:amt,desc:'Bank to Bank '+enBank+' se '+enBank2,err:enBank&&enBank===enBank2?'Ek hi bank se usi bank mein nahi bhej sakte':(enBank&&amt>accBal(enBank)?enBank+' mein itna balance nahi. Balance: Rs '+accBal(enBank):'')};
+      if(kind==='Expense')return{type:'Expense',debit:enAcc,credit:where,amt:amt,desc:'Expense '+enAcc,err:where&&amt>accBal(where)?where+' mein itna balance nahi. Balance: Rs '+accBal(where):''};
+      if(kind==='InvIn')return{type:'Investment',debit:where,credit:enAcc,amt:amt,desc:'Sarmaya Aaya '+enAcc};
+      if(kind==='InvOut')return{type:'Investment',debit:enAcc,credit:where,amt:amt,desc:'Sarmaya Wapas '+enAcc,err:where&&amt>accBal(where)?where+' mein itna balance nahi. Balance: Rs '+accBal(where):''};
+      if(kind==='RetCash')return{type:'Sale',debit:'Sales Return',credit:'Cash',amt:amt,desc:'Sale Return Cash '+enAcc,err:amt>accBal('Cash')?'Cash mein itna nahi. Cash: Rs '+accBal('Cash'):''};
+      if(kind==='RetCredit')return{type:'Sale',debit:'Sales Return',credit:enAcc,amt:amt,desc:'Sale Return Udhaar '+enAcc,err:enAcc&&amt>custBalance(enAcc)?'Raqam udhaar se zyada hai. Udhaar baqi: Rs '+custBalance(enAcc):''};
+      return{}
+    }
+    function entryForm(){
+      var m=entryMap(),h='<div class="box"><h3>1️⃣ Kya Hua?</h3><div class="kind">'+kinds.map(function(k){return '<button class="'+(kind===k[0]?'sel':'')+'" onclick="kind=\''+k[0]+'\';enAcc=\'\';enBank=\'\';enBank2=\'\';render()">'+k[1]+'</button>'}).join('')+'</div><h3>2️⃣ Tafseel</h3>';
+      var accList=[],accLabel='';
+      if(kind==='Recovery'||kind==='RetCash'||kind==='RetCredit'){accList=accsOf(['Customer']);accLabel='Customer'}
+      else if(kind==='Payment'){accList=accsOf(['Supplier','Employee','Loan','Other']);accLabel='Kis Ko Payment Ki'}
+      else if(kind==='Expense'){accList=accsOf(['Expense']);accLabel='Kharcha'}
+      else if(kind==='InvIn'||kind==='InvOut'){accList=accsOf(['Investment']);accLabel='Investor'}
+      if(accList.length)h+='<label>'+accLabel+'</label><select onchange="enAcc=this.value;render()"><option value="">-- Select --</option>'+accList.map(function(n){return '<option '+(enAcc===n?'selected':'')+'>'+n+'</option>'}).join('')+'</select>';
+      if(kind==='CashToBank'||kind==='BankToCash'||kind==='BankToBank')h+='<label>'+(kind==='BankToBank'?'Kis Bank Se Gaya':'Bank')+'</label><select onchange="enBank=this.value;render()"><option value="">-- Bank Select --</option>'+banks().map(function(n){return '<option '+(enBank===n?'selected':'')+'>'+n+'</option>'}).join('')+'</select>';
+      if(kind==='BankToBank')h+='<label>Kis Bank Mein Aaya</label><select onchange="enBank2=this.value;render()"><option value="">-- Bank Select --</option>'+banks().map(function(n){return '<option '+(enBank2===n?'selected':'')+'>'+n+'</option>'}).join('')+'</select>';
+      if(['Recovery','Payment','Expense','InvIn','InvOut'].indexOf(kind)>=0){h+='<label>Paisa Kahan '+(kind==='Recovery'||kind==='InvIn'?'Aaya':'Se Gaya')+'</label><div class="flex"><button class="btn green paybtn '+(enWhere==='Cash'?'sel':'')+'" onclick="enWhere=\'Cash\';render()">💵 CASH</button><button class="btn pink paybtn '+(enWhere==='Bank'?'sel':'')+'" onclick="enWhere=\'Bank\';render()">🏦 BANK</button></div>';if(enWhere==='Bank')h+='<label>Bank</label><select onchange="enBank=this.value;render()"><option value="">-- Bank Select --</option>'+banks().map(function(n){return '<option '+(enBank===n?'selected':'')+'>'+n+'</option>'}).join('')+'</select>'}
+      h+='<label>3️⃣ Raqam</label><input type="number" placeholder="Raqam" value="'+(enAmt||'')+'" onchange="enAmt=+this.value||0;render()">';
+      var ready=m.debit&&m.credit&&m.amt>0&&m.debit!==m.credit;
+      if(!ready)h+='<div class="preview">ℹ️ Upar wali tafseel aur raqam likhein, yahan jumla nazar aayega.</div>';
+      else if(m.err)h+='<div class="preview err"><b>⛔ Rukain:</b> '+m.err+'</div>';
+      else h+='<div class="preview">✅ <b>'+m.debit+'</b> mein Rs '+m.amt+' <b>Debit</b> hoga, <b>'+m.credit+'</b> mein Rs '+m.amt+' <b>Credit</b> hoga.<br>'+m.debit+': Rs '+accBal(m.debit)+' &larr; Rs '+(accBal(m.debit)+m.amt)+'<br>'+m.credit+': Rs '+accBal(m.credit)+' &larr; Rs '+(accBal(m.credit)-m.amt)+'</div>';
+      h+='<button class="btn pink" style="width:100%;font-size:16px'+(ready&&!m.err?'':';opacity:.4')+'" '+(ready&&!m.err?'':'disabled')+' onclick="confirmEntry()">✅ CONFIRM - ENTRY SAVE KARO</button></div>';
+      return h
+    }
+    function confirmEntry(){
+      var m=entryMap();if(!m.debit||!m.credit||m.amt<=0||m.err)return;
+      var dup=JR.find(function(j){return j.debit===m.debit&&j.credit===m.credit&&j.amt===m.amt&&j.date.slice(0,10)===new Date().toLocaleString().slice(0,10)});
+      if(dup&&!confirm('Ye entry aaj pehle bhi lagi hai. Phir bhi lagayein?'))return;
+      ensureAcc('Sales Return','Income');journal(m.type,m.desc,m.debit,m.credit,m.amt);
+      if(kind==='Recovery')RCV.push({name:enAcc,amt:m.amt,method:enWhere,detail:m.debit,date:new Date().toLocaleString(),d:today()});
+      if(kind==='Payment'&&ACC.find(function(a){return a.name===enAcc&&a.cat==='Supplier'}))SPAY.push({name:enAcc,amt:m.amt,method:enWhere,detail:m.credit,date:new Date().toLocaleString(),d:today()});
+      if(kind==='Expense')EXP.push({title:enAcc,amt:m.amt,d:today()});
+      if(kind==='RetCredit')K.push({name:enAcc,note:'Sale Return',amt:-m.amt,d:today()});
+      enAmt=0;save();alert('Entry Save: '+m.debit+' Debit / '+m.credit+' Credit Rs '+m.amt)
+    }
+    function createAccount(){
+      var name=accName.value.trim();if(!name){alert('Khata naam likhein');return}
+      if(ACC.find(function(a){return a.name===name})){alert('Ye khata pehle hai');return}
+      var cat=accCat.value;ACC.push({name:name,cat:cat,phone:accPhone.value,accNo:accNo.value,branch:accBranch.value});
+      var amt=+accOpen.value||0;if(amt>0){if(openType==='Debit')journal('General','Opening Balance '+name,name,'Investment',amt);else journal('General','Opening Balance '+name,'Investment',name,amt)}
+      if(cat==='Customer'&&!CUST.find(function(c){return c.name===name}))CUST.push({name:name,phone:accPhone.value||'-'});
+      if(cat==='Supplier'&&!SUP.find(function(s){return s.name===name}))SUP.push({name:name,type:'Credit',amt:0});
+      if(cat==='Sales Agent'&&!AG.find(function(a){return a.name===name}))AG.push({name:name,area:'',comm:0});
+      save();alert('Khata ban gaya: '+name)
+    }
+    function addProduct(){
+      if(!np.value.trim()){alert('Product naam likhein');return}
+      P.push({n:np.value,cat:ncat.value,comp:ncomp.value||'Local',bp:+nbp.value||0,sp:+nsp.value||0,st:+nst.value||0,batch:nbatch.value,exp:nexp.value,img:newImg||nimg.value.trim()});
+      newImg='';save();alert('Product Add: '+np.value)
+    }
+    function closeM(){checkoutM.classList.remove('open')}
+    function gross(c){return P[c.i].sp*c.q}
+    function net(c){return gross(c)-(c.discAmt||0)}
+    function setDiscPct(i,v){cart[i].discPct=+v||0;cart[i].discAmt=Math.round(gross(cart[i])*cart[i].discPct/100);render()}
+    function setDiscAmt(i,v){cart[i].discAmt=+v||0;cart[i].discPct=gross(cart[i])?Math.round(cart[i].discAmt/gross(cart[i])*10000)/100:0;render()}
+    function addCart(i){if(P[i].st<=0){alert('Out of Stock');return}var f=cart.find(function(c){return c.i===i});if(f)f.q++;else cart.push({i:i,q:1,discPct:0,discAmt:0});render()}
+    function openCheckout(){if(!cart.length){alert('Cart empty');return}chkTotal.innerText='Rs '+cart.reduce(function(s,c){return s+net(c)},0);chkAgent.innerHTML='<option>Counter</option>'+AG.map(function(a){return '<option>'+a.name+'</option>'}).join('');checkoutM.classList.add('open')}
+    function searchCust(){
+      var q=custSearch.value.toLowerCase();var f=CUST.filter(function(c){return c.name.toLowerCase().includes(q)||c.phone.includes(q)});
+      if(f.length&&q){custList.innerHTML=f.map(function(c){return '<div style="padding:10px;background:#f0fdf4;margin:4px;cursor:pointer" onclick="selCust=CUST['+CUST.indexOf(c)+'];custSearch.value=selCust.name;custList.innerHTML=\'OK \'+selCust.name">'+c.name+' - '+c.phone+'</div>'}).join('');newCust.style.display='none'}
+      else if(q){custList.innerHTML='Nahi mila, naya banao';newCust.style.display='block';chkName.value=custSearch.value}
+    }
+    function confirmBill(print){
+      var name=selCust?selCust.name:chkName.value;if(!name){alert('Customer likhein');return}
+      if(!selCust&&!CUST.find(function(c){return c.name===name}))CUST.push({name:name,phone:chkPhone.value||'-',addr:chkAddr.value||''});
+      ensureAcc(name,'Customer');
+      var tot=cart.reduce(function(s,c){return s+net(c)},0),inv='INV-'+String(ORD.length+1).padStart(3,'0');
+      ORD.push({inv:inv,cust:name,agent:chkAgent.value,total:tot,pay:pay,d:today()});
+      cart.forEach(function(c){P[c.i].st-=c.q;SALES.push({n:P[c.i].n,q:c.q,tot:net(c),profit:net(c)-P[c.i].bp*c.q,disc:c.discAmt||0,pay:pay,cust:name,agent:chkAgent.value,bill:inv,d:today()});if(pay==='Udhaar')K.push({name:name,note:P[c.i].n+' '+inv,amt:net(c),d:today()})});
+      journal('Sale','Sale '+inv+' '+name,pay==='Udhaar'?name:'Cash','Sales',tot);
+      cart=[];selCust=null;closeM();save();alert('Bill Save '+inv+' Rs '+tot);if(print)window.print()
+    }
+    function settingsHtml(){
+      var li=licInfo();
+      return '<div class="box"><h3>🔑 Activation</h3><div class="preview">'+li.text+(LIC?'<br>Shuru: '+LIC.from:'')+'</div><div class="plan"><div>📅 1 Saal</div><div>📅 2 Saal</div><div>📅 5 Saal</div><div>♾️ Lifetime</div></div><input id="licKey" placeholder="Activation Key likhein"><button class="btn pink" style="width:100%" onclick="activate(document.getElementById(\'licKey\').value)">🔑 ACTIVATE KARO</button></div><div class="box"><h3>⚙️ Settings</h3><input value="MS SOFT"><select><option>Fertilizer</option><option>Pharmacy</option><option>Karyana</option></select><button class="btn green" onclick="alert(\'Save\')">💾 Save</button></div>'
+    }
+    function reportsHtml(supNames){
+      var h='<div class="cats">'+reportBtns.map(function(r){return '<button class="'+(report===r?'sel':'')+'" onclick="report=\''+r+'\';innerAcc=\'\';render()">'+(r==='Single Customer'?'👤 ':r==='Single Product'?'📦 ':'📊 ')+r+'</button>'}).join('')+'</div>';
+      if(report==='Single Customer')return h+singleCustomerHtml();
+      if(report==='Single Product')return h+singleProductHtml();
+      var saleTot=SALES.reduce(function(a,s){return a+s.tot},0),profit=SALES.reduce(function(a,s){return a+s.profit},0),expTot=EXP.reduce(function(a,e){return a+e.amt},0),discTot=SALES.reduce(function(a,s){return a+(s.disc||0)},0);
+      if(report==='Journal')h+='<div class="box"><h3>📒 Journal Report</h3><table><tr><th>Date</th><th>Qisam</th><th>Debit Khata</th><th>Debit</th><th>Credit Khata</th><th>Credit</th><th>Tafseel</th></tr>'+JR.slice().reverse().map(function(j){return '<tr><td>'+j.date+'</td><td>'+(j.type||'General')+'</td><td>'+j.debit+'</td><td>'+j.amt+'</td><td>'+j.credit+'</td><td>'+j.amt+'</td><td>'+j.desc+'</td></tr>'}).join('')+'</table></div>';
+      else if(report==='Ledger'){h+='<div class="box"><h3>📒 Ledger Report</h3><table><tr><th>Khata</th><th>Category</th><th>Balance</th><th>Ledger</th></tr>'+ACC.map(function(a){return '<tr><td>'+a.name+'</td><td>'+catLabel(a.cat)+'</td><td><b>'+balText(a.name)+'</b></td><td>'+ledgerBtn(a.name)+'</td></tr>'}).join('')+'</table></div>';if(innerAcc)h+=ledgerTable(innerAcc)}
+      else if(report==='Customer Wise'){h+='<div class="box"><h3>👤 Customer Wise Report</h3><table><tr><th>Customer</th><th>Kul Sale</th><th>Recovery</th><th>Udhaar Baqi</th><th>Ledger</th></tr>'+CUST.map(function(c){var s=SALES.filter(function(x){return x.cust===c.name}).reduce(function(a,x){return a+x.tot},0);var r=RCV.filter(function(x){return x.name===c.name}).reduce(function(a,x){return a+x.amt},0);return '<tr><td>'+c.name+'</td><td>'+s+'</td><td>'+r+'</td><td><b>'+custBalance(c.name)+'</b></td><td>'+ledgerBtn(c.name)+'</td></tr>'}).join('')+'</table></div>';if(innerAcc)h+=ledgerTable(innerAcc)}
+      else if(report==='Product Wise')h+='<div class="box"><h3>🛍️ Product Wise Report</h3><table><tr><th>Tasveer</th><th>Product</th><th>Purchase Qty</th><th>Purchase Raqam</th><th>Bika Qty</th><th>Sale Raqam</th><th>Profit</th><th>Stock</th></tr>'+P.map(function(p){var s=SALES.filter(function(x){return x.n===p.n});var pu=PUR.filter(function(x){return x.prod===p.n});return '<tr><td>'+prodThumb(p)+'</td><td>'+p.n+'</td><td>'+pu.reduce(function(a,x){return a+(x.qty||0)},0)+'</td><td>'+pu.reduce(function(a,x){return a+x.amt},0)+'</td><td>'+s.reduce(function(a,x){return a+x.q},0)+'</td><td>'+s.reduce(function(a,x){return a+x.tot},0)+'</td><td>'+s.reduce(function(a,x){return a+x.profit},0)+'</td><td>'+p.st+'</td></tr>'}).join('')+'</table></div>';
+      else if(report==='Purchase & Sale')h+='<div class="box"><h3>🔁 Purchase & Sale</h3><p>💵 Cash Purchase: <b>Rs '+PUR.filter(function(p){return p.type==='Cash'}).reduce(function(a,p){return a+p.amt},0)+'</b> | 📒 Udhaar Purchase: <b>Rs '+PUR.filter(function(p){return p.type!=='Cash'}).reduce(function(a,p){return a+p.amt},0)+'</b> | Kul Sale: <b>Rs '+saleTot+'</b></p><table><tr><th>Tasveer</th><th>Product</th><th>Purchase Qty</th><th>Sale Qty</th><th>Stock</th></tr>'+P.map(function(p){var s=SALES.filter(function(x){return x.n===p.n});var pu=PUR.filter(function(x){return x.prod===p.n});return '<tr><td>'+prodThumb(p)+'</td><td>'+p.n+'</td><td>'+pu.reduce(function(a,x){return a+(x.qty||0)},0)+'</td><td>'+s.reduce(function(a,x){return a+x.q},0)+'</td><td>'+p.st+'</td></tr>'}).join('')+'</table></div>';
+      else if(report==='Profit & Loss')h+='<div class="box"><h3>📈 Profit & Loss</h3><table><tr><td>Kul Sale</td><td><b>Rs '+saleTot+'</b></td></tr><tr><td>Discount</td><td>Rs '+discTot+'</td></tr><tr><td>Gross Profit</td><td><b>Rs '+profit+'</b></td></tr><tr><td>Expense</td><td>Rs '+expTot+'</td></tr><tr><td><b>Net Profit</b></td><td><b>Rs '+(profit-expTot)+'</b></td></tr></table></div>';
+      else if(report==='Trial Balance'){var td=ACC.reduce(function(s,a){return s+Math.max(0,accBal(a.name))},0),tc=ACC.reduce(function(s,a){return s+Math.max(0,-accBal(a.name))},0);h+='<div class="box"><h3>⚖️ Trial Balance</h3><table><tr><th>Khata</th><th>Debit</th><th>Credit</th></tr>'+ACC.map(function(a){var b=accBal(a.name);return '<tr><td>'+a.name+'</td><td>'+(b>0?b:'')+'</td><td>'+(b<0?-b:'')+'</td></tr>'}).join('')+'<tr><td><b>Total</b></td><td><b>'+td+'</b></td><td><b>'+tc+'</b></td></tr></table></div>'}
+      else if(report==='Stock')h+='<div class="box"><h3>📦 Stock Report</h3><p>Stock Value: <b>Rs '+P.reduce(function(a,p){return a+p.st*p.bp},0)+'</b></p><table><tr><th>Tasveer</th><th>Product</th><th>Batch</th><th>Expiry</th><th>Stock</th><th>Halat</th></tr>'+P.map(function(p){return '<tr><td>'+prodThumb(p)+'</td><td>'+p.n+'</td><td>'+p.batch+'</td><td>'+p.exp+'</td><td>'+p.st+'</td><td>'+(p.st<5?'<b style="color:red">⚠️ LOW</b>':'✅ OK')+'</td></tr>'}).join('')+'</table></div>';
+      else if(report==='Supplier Baqaya'){h+='<div class="box"><h3>🚚 Supplier Baqaya</h3><table><tr><th>Supplier</th><th>Udhaar Purchase</th><th>Payment</th><th>Baqaya</th><th>Ledger</th></tr>'+supNames.map(function(n){var pu=PUR.filter(function(p){return p.sup===n&&p.type!=='Cash'}).reduce(function(a,p){return a+p.amt},0);var pa=SPAY.filter(function(s){return s.name===n}).reduce(function(a,s){return a+s.amt},0);return '<tr><td>'+n+'</td><td>'+pu+'</td><td>'+pa+'</td><td><b>'+supBalance(n)+'</b></td><td>'+ledgerBtn(n)+'</td></tr>'}).join('')+'</table></div>';if(innerAcc)h+=ledgerTable(innerAcc)}
+      else if(report==='Cash & Bank'){h+='<div class="box"><h3>💵 Cash & Bank</h3><table><tr><th>Khata</th><th>Balance</th><th>Ledger</th></tr>'+ACC.filter(function(a){return a.cat==='Cash'||a.cat==='Bank'}).map(function(a){return '<tr><td>'+a.name+'</td><td><b>'+balText(a.name)+'</b></td><td>'+ledgerBtn(a.name)+'</td></tr>'}).join('')+'</table></div>';if(innerAcc)h+=ledgerTable(innerAcc)}
+      else if(report==='Agent Commission')h+='<div class="box"><h3>🤝 Agent Commission</h3><table><tr><th>Agent</th><th>Sale</th><th>%</th><th>Commission</th></tr>'+AG.map(function(a){var s=SALES.filter(function(x){return x.agent===a.name}).reduce(function(t,x){return t+x.tot},0);return '<tr><td>'+a.name+'</td><td>'+s+'</td><td>'+a.comm+'%</td><td><b>'+Math.round(s*a.comm/100)+'</b></td></tr>'}).join('')+'</table></div>';
+      else if(report==='Discount')h+='<div class="box"><h3>🏷️ Discount Report</h3><p>Kul Discount: <b>Rs '+discTot+'</b></p><table><tr><th>Date</th><th>Bill</th><th>Customer</th><th>Product</th><th>Discount</th></tr>'+SALES.filter(function(s){return s.disc>0}).map(function(s){return '<tr><td>'+(itemDate(s)||'-')+'</td><td>'+s.bill+'</td><td>'+s.cust+'</td><td>'+s.n+'</td><td>'+s.disc+'</td></tr>'}).join('')+'</table></div>';
+      return h
+    }
+    function render(){
+      var li=licInfo();
+      document.getElementById('date').innerText=new Date().toDateString();
+      document.getElementById('demoTop').innerText=li.text;
+      document.getElementById('lock').style.display=(!li.ok)?'flex':'none';
+      var cur=menu.find(function(m){return m[0]===view});
+      document.getElementById('title').innerText=(cur?cur[1]+' ':'')+view;
+      document.getElementById('cartPanel').style.display=(view==='Invoice')?'block':'none';
+      document.getElementById('cats').style.display=(view==='Invoice')?'flex':'none';
+      document.getElementById('search').style.display=(view==='Dashboard')?'none':'block';
+      document.getElementById('menu').innerHTML=menu.map(function(m){return '<button class="'+(view===m[0]?'active':'')+'" onclick="view=\''+m[0]+'\';innerAcc=\'\';render()">'+m[1]+' '+m[0]+'</button>'}).join('');
+      document.getElementById('cats').innerHTML=cats.map(function(c){return '<button class="'+(selCat===c?'sel':'')+'" onclick="selCat=\''+c+'\';render()">'+(c==='All'?'🛍️ All':(catEmoji[c]||'')+' '+c)+'</button>'}).join('');
+
+      var navItems=[['Dashboard','🏠','Home'],['Invoice','🛒','POS'],['Inventory','📦','Inventory'],['Orders','📋','Orders'],['Credit/Debit','💳','Credit'],['Reports','📊','More']];
+      document.getElementById('mobNav').innerHTML=navItems.map(function(n){return '<button class="'+(view===n[0]?'act':'')+'" onclick="view=\''+n[0]+'\';innerAcc=\'\';render()"><span class="ni">'+n[1]+'</span><span>'+n[2]+'</span></button>'}).join('');
+
+      var q=document.getElementById('search').value.toLowerCase(),list=P.filter(function(p){return (selCat==='All'||p.cat===selCat)&&(p.n||'').toLowerCase().includes(q)});
+      var supNames=[...new Set(PUR.map(function(p){return p.sup}).concat(SUP.map(function(s){return s.name})).concat(ACC.filter(function(a){return a.cat==='Supplier'}).map(function(a){return a.name})))];
+      var html='';
+      if(view==='Dashboard')html=dashboardHtml(supNames);
+      else if(view==='Purchase')html=purchaseHtml(supNames);
+      else if(view==='Settings')html=settingsHtml();
+      else if(view==='Master Table'){html='<div class="box"><h3>🗂️ Master Table</h3><label>Qisam Select Karein</label><select onchange="masterFilter=this.value;render()">'+masterCats.map(function(c){return '<option value="'+c+'" '+(masterFilter===c?'selected':'')+'>'+catLabel(c)+'</option>'}).join('')+'</select><table><tr><th>Naam</th><th>Qisam</th><th>Phone</th><th>Account No</th><th>Branch</th><th>Balance</th><th>Ledger</th><th>Edit / Delete</th></tr>'+ACC.map(function(a,i){return{a:a,i:i}}).filter(function(x){return (masterFilter==='All'||x.a.cat===masterFilter)&&x.a.name.toLowerCase().includes(q)}).map(function(x){return '<tr><td><b>'+x.a.name+'</b></td><td>'+catLabel(x.a.cat)+'</td><td>'+(x.a.phone||'')+'</td><td>'+(x.a.accNo||'')+'</td><td>'+(x.a.branch||'')+'</td><td><b>'+balText(x.a.name)+'</b></td><td>'+ledgerBtn(x.a.name)+'</td><td><button class="btn orange sm" onclick="editAcc('+x.i+')">✏️ Edit</button><button class="btn red sm" onclick="delAcc('+x.i+')">🗑️ Delete</button></td></tr>'}).join('')+'</table></div>';if(innerAcc)html+=ledgerTable(innerAcc)}
+      else if(view==='Products'){html='<div class="box"><h3>🛍️ Products Master</h3><label>Category Select Karein</label><select onchange="prodFilter=this.value;render()">'+cats.map(function(c){return '<option '+(prodFilter===c?'selected':'')+'>'+c+'</option>'}).join('')+'</select><table><tr><th>Tasveer</th><th>Product</th><th>Category</th><th>Company</th><th>Buy</th><th>Sale</th><th>Stock</th><th>Batch</th><th>Expiry</th><th>Edit / Delete</th></tr>'+P.map(function(p,i){return{p:p,i:i}}).filter(function(x){return (prodFilter==='All'||x.p.cat===prodFilter)&&(x.p.n||'').toLowerCase().includes(q)}).map(function(x){var p=x.p;return '<tr><td>'+prodThumb(p)+'</td><td><b>'+(p.n||'(Khali)')+'</b></td><td>'+p.cat+'</td><td>'+p.comp+'</td><td>'+p.bp+'</td><td>'+p.sp+'</td><td>'+p.st+'</td><td>'+(p.batch||'')+'</td><td>'+(p.exp||'')+'</td><td><label class="btn blue sm">📷 Tasveer<input type="file" accept="image/*" style="display:none" onchange="setProdImage('+x.i+',this)"></label><button class="btn orange sm" onclick="editProduct('+x.i+')">✏️ Edit</button><button class="btn red sm" onclick="delProduct('+x.i+')">🗑️ Delete</button></td></tr>'}).join('')+'</table></div>'}
+      else if(view==='Accounts')html='<div class="box"><h3>👤 Naya Khata Banayein</h3><input id="accName" placeholder="Khata Ka Naam"><label>Category</label><select id="accCat">'+accCats.map(function(c){return '<option value="'+c+'">'+catLabel(c)+'</option>'}).join('')+'</select><input id="accOpen" type="number" placeholder="Opening Balance"><div class="flex"><button class="btn green paybtn '+(openType==='Debit'?'sel':'')+'" onclick="openType=\'Debit\';render()">➕ DEBIT</button><button class="btn pink paybtn '+(openType==='Credit'?'sel':'')+'" onclick="openType=\'Credit\';render()">➖ CREDIT</button></div><input id="accPhone" placeholder="Phone"><input id="accNo" placeholder="Bank Account No"><input id="accBranch" placeholder="Branch"><button class="btn green" style="width:100%" onclick="createAccount()">✅ KHATA BANAYEIN</button><p class="small">✏️ Edit/Delete ke liye Master Table mein jayein.</p></div>';
+      else if(view==='Credit/Debit'){html=entryForm();html+='<div class="box"><h3>💱 Credit / Debit Table</h3><select onchange="entryFilter=this.value;render()"><option>All</option>'+entryTypes.map(function(t){return '<option '+(entryFilter===t?'selected':'')+'>'+t+'</option>'}).join('')+'</select><table><tr><th>Date</th><th>Qisam</th><th>Debit Khata</th><th>Debit</th><th>Credit Khata</th><th>Credit</th><th>Tafseel</th></tr>'+JR.slice().reverse().filter(function(j){return entryFilter==='All'||j.type===entryFilter}).map(function(j){return '<tr><td>'+j.date+'</td><td>'+(j.type||'General')+'</td><td>'+j.debit+'</td><td>'+j.amt+'</td><td>'+j.credit+'</td><td>'+j.amt+'</td><td>'+j.desc+'</td></tr>'}).join('')+'</table></div>'}
+      else if(view==='Invoice')html='<div class="grid">'+list.map(function(p){return '<div class="card" onclick="addCart('+P.indexOf(p)+')">'+prodImg(p)+'<b>'+p.n+'</b><div class="price">Rs '+p.sp+'</div><div class="small">📦 Stock: '+(p.st<5?'<b style="color:red">'+p.st+' ⚠️ LOW</b>':p.st)+'<br>🏭 '+p.comp+' | '+p.batch+'<br>📅 Expiry: '+p.exp+'</div></div>'}).join('')+'</div>';
+      else if(view==='Reports')html=reportsHtml(supNames);
+      else if(view==='Inventory')html='<div class="box"><h3>📦 Naya Product</h3>'+(newImg?'<img class="pimg" src="'+newImg+'">':'<div class="pemoji">📷</div>')+'<label>📷 Tasveer Select Karein</label><input type="file" accept="image/*" onchange="pickImage(this)"><input id="nimg" placeholder="Ya Tasveer Ka Link (https://...)"><input id="np" placeholder="Product Naam"><select id="ncat">'+cats.slice(1).map(function(c){return '<option value="'+c+'">'+catEmoji[c]+' '+c+'</option>'}).join('')+'</select><input id="ncomp" placeholder="Company"><div class="flex"><input id="nbp" type="number" placeholder="Buy Price"><input id="nsp" type="number" placeholder="Sale Price"></div><div class="flex"><input id="nbatch" placeholder="Batch"><input id="nexp" type="date"></div><input id="nst" type="number" placeholder="Stock"><button class="btn green" style="width:100%" onclick="addProduct()">✅ Add Product</button></div><div class="box"><h3>📦 Stock Table</h3><table><tr><th>Tasveer</th><th>Product</th><th>Category</th><th>Stock</th><th>Batch</th><th>Expiry</th></tr>'+P.map(function(p){return '<tr><td>'+prodThumb(p)+'</td><td>'+p.n+'</td><td>'+p.cat+'</td><td>'+p.st+'</td><td>'+(p.batch||'')+'</td><td>'+(p.exp||'')+'</td></tr>'}).join('')+'</table><p class="small">✏️ Edit/Delete aur Tasveer ke liye Products mein jayein.</p></div>';
+      else if(view==='Orders')html='<div class="box"><h3>📋 Orders Table</h3><table><tr><th>Date</th><th>Bill</th><th>Customer</th><th>Agent</th><th>Total</th><th>Payment</th></tr>'+ORD.map(function(o){return '<tr><td>'+(itemDate(o)||'-')+'</td><td>'+o.inv+'</td><td>'+o.cust+'</td><td>'+(o.agent||'')+'</td><td>'+o.total+'</td><td>'+o.pay+'</td></tr>'}).join('')+'</table></div>';
+      else if(view==='Sales Agent')html='<div class="box"><h3>🤝 Sales Agent Table</h3><table><tr><th>Naam</th><th>Area</th><th>Commission</th></tr>'+AG.map(function(a){return '<tr><td>'+a.name+'</td><td>'+a.area+'</td><td>'+a.comm+'%</td></tr>'}).join('')+'</table><p class="small">✏️ Edit/Delete ke liye Master Table mein Sales Agent select karein.</p></div>';
+      document.getElementById('content').innerHTML=html;
+      document.getElementById('cart').innerHTML=cart.length?cart.map(function(c,i){return '<div style="background:#f8fafc;padding:8px;margin:6px 0;border-radius:8px;display:flex;gap:8px;align-items:center">'+prodThumb(P[c.i])+'<div style="flex:1"><b>'+P[c.i].n+'</b><br>Rs '+P[c.i].sp+' x '+c.q+' = Rs '+net(c)+'<br><button class="btn gray sm" onclick="cart['+i+'].q=Math.max(1,cart['+i+'].q-1);render()">➖</button> '+c.q+' <button class="btn green sm" onclick="cart['+i+'].q++;render()">➕</button> <button class="btn red sm" onclick="cart.splice('+i+',1);render()">🗑️</button><div class="flex"><input type="number" placeholder="Discount %" value="'+(c.discPct||'')+'" oninput="setDiscPct('+i+',this.value)"><input type="number" placeholder="Discount Rs" value="'+(c.discAmt||'')+'" oninput="setDiscAmt('+i+',this.value)"></div></div></div>'}).join(''):'Cart is empty';
+      var g=cart.reduce(function(s,c){return s+gross(c)},0),d=cart.reduce(function(s,c){return s+(c.discAmt||0)},0);
+      document.getElementById('sub').innerText='Rs '+g;document.getElementById('disc').innerText='- Rs '+d;document.getElementById('total').innerText='Rs '+(g-d)
+    }
+
+    var FB_API_KEY='AIzaSyBHtLHcK3rXSaJGD0mhN2s_w9PfcEKMFBE';
+    var FB_MAIN='https://firestore.googleapis.com/v1/projects/ms-soft-c7e8b/databases/(default)/documents/mssoft/main';
+    var uploadTimer=null,syncBusy=false;
+
+    function setSyncBadge(txt){var el=document.getElementById('syncBadge');if(el)el.innerText=txt}
+    function cloudData(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('MS3_')===0)o[k]=localStorage.getItem(k)}return o}
+    function fbSignIn(){
+      var em=prompt('Firebase Email',localStorage.getItem('MS3_EMAIL')||'');if(!em)return Promise.reject(new Error('cancelled'));
+      var pw=prompt('Firebase Password');if(!pw)return Promise.reject(new Error('cancelled'));
+      return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+FB_API_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,password:pw,returnSecureToken:true})})
+        .then(function(r){return r.json()})
+        .then(function(j){if(!j.idToken){alert('❌ Email ya Password galat hai');throw new Error('auth')}localStorage.setItem('MS3_EMAIL',em);localStorage.setItem('MS3_REFRESH',j.refreshToken);sessionStorage.setItem('MS3_TOKEN',j.idToken);return j.idToken})
+    }
+    function fbToken(interactive){
+      var t=sessionStorage.getItem('MS3_TOKEN');if(t)return Promise.resolve(t);
+      var rf=localStorage.getItem('MS3_REFRESH');
+      if(!rf)return interactive?fbSignIn():Promise.reject(new Error('no-session'));
+      return fetch('https://securetoken.googleapis.com/v1/token?key='+FB_API_KEY,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(rf)})
+        .then(function(r){return r.json()})
+        .then(function(j){if(!j.id_token)return interactive?fbSignIn():Promise.reject(new Error('expired'));sessionStorage.setItem('MS3_TOKEN',j.id_token);if(j.refresh_token)localStorage.setItem('MS3_REFRESH',j.refresh_token);return j.id_token})
+    }
+    function authFetch(url,opt,interactive){
+      return fbToken(interactive).then(function(t){
+        opt=opt||{};opt.headers=Object.assign({},opt.headers||{},{Authorization:'Bearer '+t});
+        return fetch(url,opt).then(function(r){
+          if(r.status===401||r.status===403){sessionStorage.removeItem('MS3_TOKEN');return fbToken(interactive).then(function(t2){opt.headers.Authorization='Bearer '+t2;return fetch(url,opt)})}
+          return r
+        })
+      })
+    }
+    function cloudUpload(show){
+      if(syncBusy)return;
+      syncBusy=true;var now=Date.now();
+      authFetch(FB_MAIN,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{data:{stringValue:JSON.stringify(cloudData())},updated:{integerValue:String(now)}}})},show)
+        .then(function(r){if(!r.ok)throw new Error('upload');localStorage.setItem('MS3_LASTUP',String(now));setSyncBadge('🟢 Synced');if(show)alert('☁️ Upload ho gaya')})
+        .catch(function(){setSyncBadge('🟢 Online');if(show)alert('❌ Upload nahi hua')})
+        .finally(function(){syncBusy=false})
+    }
+    function cloudDownload(){
+      if(!confirm('Server wala data is mobile par aa jayega. Theek hai?'))return;
+      authFetch(FB_MAIN,{},true).then(function(r){return r.json()}).then(function(j){
+        if(!j.fields||!j.fields.data){alert('Server par data nahi hai');return}
+        var o=JSON.parse(j.fields.data.stringValue);
+        Object.keys(o).forEach(function(k){localStorage.setItem(k,o[k])});
+        if(j.fields.updated)localStorage.setItem('MS3_LASTUP',String(j.fields.updated.integerValue));
+        alert('⬇️ Download ho gaya');location.reload()
+      }).catch(function(){alert('❌ Download nahi hua')})
+    }
+    function scheduleCloudUpload(){clearTimeout(uploadTimer);uploadTimer=setTimeout(function(){if(localStorage.getItem('MS3_REFRESH'))cloudUpload(false)},2000)}
+
+    render();
+  </script>
+</body>
+</html>

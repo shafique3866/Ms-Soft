@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MS SOFT</title>
+<style>
+body{font-family:Arial;margin:0;background:#14532d;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.card{background:#fff;border-radius:20px;padding:28px;width:100%;max-width:400px;text-align:center;box-shadow:0 8px 30px #0005}
+h1{font-size:24px;margin:6px 0 2px}
+p{color:#64748b;margin:2px 0 18px}
+input{width:100%;padding:14px;margin:6px 0 12px;border:1px solid #cbd5e1;border-radius:12px;box-sizing:border-box;font-size:20px;text-align:center;letter-spacing:4px}
+button{width:100%;padding:15px;border:0;border-radius:14px;background:#16a34a;color:#fff;font-size:16px;font-weight:bold;cursor:pointer;margin:5px 0}
+button:active{transform:scale(.98)}
+.blue{background:#2563eb}.pink{background:#db2777}.orange{background:#ea580c}.grey{background:#64748b}
+#msg{color:#dc2626;font-weight:bold;min-height:20px}
+#keyBox{display:none;background:#fef9c3;border-radius:14px;padding:16px;margin:14px 0}
+#keyBox small{color:#64748b;font-weight:bold}
+#keyText{font-size:24px;font-weight:bold;letter-spacing:1px;margin:6px 0;word-break:break-all}
+#panel{display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid button{margin:0;padding:18px 6px}
+</style></head><body>
+<div class="card">
+<div style="font-size:46px">🔐</div>
+<h1>MS SOFT</h1>
+<p id="sub">PIN likhein</p>
+<div id="lock">
+<input id="pin" type="password" inputmode="numeric" placeholder="••••••••">
+<div id="msg"></div>
+<button onclick="unlock()">🔓 KHOLEN</button>
+</div>
+<div id="panel">
+<div class="grid">
+<button class="blue" onclick="genKey(1)">🔑 1 Saal Key</button>
+<button class="blue" onclick="genKey(2)">🔑 2 Saal Key</button>
+<button class="orange" onclick="genKey(5)">🔑 5 Saal Key</button>
+<button class="pink" onclick="genKey('L')">🔑 Lifetime Key</button>
+</div>
+<div id="keyBox">
+<small id="keyType"></small>
+<div id="keyText"></div>
+<button class="grey" onclick="copyKey()">📋 Copy Karein</button>
+<button onclick="shareKey()">💬 WhatsApp Par Bhejein</button>
+</div>
+<button class="grey" onclick="location.reload()">🔒 Band Karein</button>
+</div>
+</div>
+<script>
+var PIN='13061989',lastKey='',lastType='';
+function unlock(){
+ if(document.getElementById('pin').value===PIN){
+  document.getElementById('lock').style.display='none';
+  document.getElementById('panel').style.display='block';
+  document.getElementById('sub').innerHTML='Key banayein';
+ }else{
+  document.getElementById('msg').innerHTML='❌ PIN ghalat hai';
+  document.getElementById('pin').value='';
+ }
+}
+document.getElementById('pin').addEventListener('keydown',function(e){if(e.key==='Enter')unlock()});
+function keyCheck(body){
+ var s=body+'TAWAKAL786',h=0;
+ for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;
+ return ('0000'+h.toString(36).toUpperCase()).slice(-4);
+}
+function genKey(y){
+ var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r='';
+ for(var i=0;i<4;i++)r+=chars[Math.floor(Math.random()*chars.length)];
+ var body=(y==='L'?'L':y)+r;
+ lastKey='MS-'+body+'-'+keyCheck(body);
+ lastType=y==='L'?'Lifetime Key':y+' Saal Key';
+ document.getElementById('keyType').innerHTML=lastType;
+ document.getElementById('keyText').innerHTML=lastKey;
+ document.getElementById('keyBox').style.display='block';
+}
+function copyKey(){
+ if(navigator.clipboard)navigator.clipboard.writeText(lastKey);
+ alert('📋 Copy ho gayi: '+lastKey);
+}
+function shareKey(){
+ var txt='MS SOFT '+lastType+': '+lastKey;
+ location.href='https://wa.me/?text='+encodeURIComponent(txt);
+}
+</script></body></html>
