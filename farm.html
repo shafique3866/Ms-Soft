@@ -97,7 +97,8 @@ var view='Dashboard',selKhata='',fromD='2026-01-01',toD='2026-12-31',openGroup='
 var searchQ='',filterCat='All',spSel='',spType='Purchase',spKind='Product';
 var tillD=new Date().toISOString().slice(0,10),dailyD=tillD;
 var FARM_FB='https://firestore.googleapis.com/v1/projects/ms-soft-c7e8b/databases/(default)/documents/mssoft/farm';
-var farmTimer=null,lastSeen=0,syncing=false,pending=false,booted=false,syncText='⏳ Sync ho raha hai...';
+var BIZ_ID=localStorage.getItem('MSFARM_BIZ_ID')||'FARM-001';
+FARM_FB=FARM_FB.replace('mssoft/farm','businesses/'+BIZ_ID);var farmTimer=null,lastSeen=0,syncing=false,pending=false,booted=false,syncText='⏳ Sync ho raha hai...';
 function loadLocal(){
  KH=JSON.parse(localStorage.getItem(DB+'ACCOUNTS')||'[]');
  KE=JSON.parse(localStorage.getItem(DB+'ENTRIES')||'[]');
