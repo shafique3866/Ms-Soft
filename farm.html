@@ -1764,4 +1764,47 @@ window.saveEditProduct=function(i){
  alert('✅ '+p.cat+' Update ho gaya');
 };
 })();
+ </script><script>
+/* POPUP BAR SAFETY */
+setInterval(function(){
+ var h=document.querySelector('#formModal .d11head span');
+ if(!h)return;
+ var t=h.textContent;
+ if(t.indexOf('Profile')>-1||t.indexOf('Update')>-1){
+  document.querySelectorAll('#formModal .d11bar button').forEach(function(b){
+   if(b.textContent.indexOf('Delete')>-1||b.textContent.indexOf('Clear')>-1){
+    b.style.display='none';
+   }
+  });
+ }
+},400);
+ </script><script>
+/* CROP NAME EK JAGAH */
+(function(){
+var _add=window.epAddVariant;
+window.epAddVariant=function(v){
+ _add(v);
+ var cat=document.getElementById('epCat');
+ if(cat&&cat.value==='Crop'){
+  var rows=document.querySelectorAll('.epRow');
+  var r=rows[rows.length-1];
+  if(r){
+   var inp=r.querySelector('.epVname');
+   if(inp){inp.style.display='none';
+    if(inp.previousElementSibling)inp.previousElementSibling.style.display='none';}
+  }
+ }
+};
+var _save=window.saveEditProduct;
+window.saveEditProduct=function(i){
+ var cat=document.getElementById('epCat');
+ var nm=document.getElementById('epName');
+ if(cat&&cat.value==='Crop'&&nm){
+  document.querySelectorAll('.epVname').forEach(function(x){
+   x.value=nm.value.trim();
+  });
+ }
+ _save(i);
+};
+})();
  </script></body></html>
