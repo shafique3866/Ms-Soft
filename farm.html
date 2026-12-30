@@ -1807,4 +1807,58 @@ window.saveEditProduct=function(i){
  _save(i);
 };
 })();
- </script></body></html>
+ </script><script>
+/* CROP BUTTON + COMMISSION % */
+setInterval(function(){
+ document.querySelectorAll('button.paybtn').forEach(function(b){
+  if(b.textContent.indexOf('Crop')>-1&&!b.dataset.cropfix){
+   b.dataset.cropfix='1';
+   b.onclick=function(){spKind='Crop';spSel='';render();};
+  }
+  if(b.textContent.indexOf('Product')>-1&&!b.dataset.cropfix){
+   b.dataset.cropfix='1';
+   b.onclick=function(){spKind='Product';spSel='';render();};
+  }
+ });
+ var c=document.getElementById('expComm');
+ if(c){
+  c.classList.remove('exp');
+  c.placeholder='% likhein, na ho to khali';
+  var lb=c.previousElementSibling;
+  if(lb)lb.innerHTML='<b>Commission %</b>';
+ }
+},400);
+window.spCalc=function(){
+ var q=+document.getElementById('spQty').value||0;
+ var r=+document.getElementById('spRate').value||0;
+ if(spKind==='Crop'){
+  var mann=q/40,gross=mann*r,exp=0;
+  document.querySelectorAll('.exp').forEach(function(i){exp+=+i.value||0});
+  var pc=+document.getElementById('expComm').value||0;
+  var comm=Math.round(gross*pc/100);
+  exp+=comm;
+  document.getElementById('spCalcBox').innerHTML=
+   '⚖️ '+q+' kg = <b>'+mann.toFixed(2)+' mann</b><br>'
+   +'💰 Kul Raqam: <b>Rs '+Math.round(gross)+'</b><br>'
+   +'➖ Commission '+pc+'%: <b>Rs '+comm+'</b><br>'
+   +'➖ Kul Kharchay: <b>Rs '+exp+'</b><br>'
+   +'✅ Asal Raqam: <b>Rs '+Math.round(gross-exp)+'</b>';
+  document.getElementById('spAmt').value=Math.round(gross-exp);
+ }else{
+  document.getElementById('spAmt').value=q*r;
+ }
+};
+(function(){
+var _spSave=window.spSave;
+window.spSave=function(){
+ if(spKind==='Crop'){
+  var q=+document.getElementById('spQty').value||0;
+  var r=+document.getElementById('spRate').value||0;
+  var c=document.getElementById('expComm');
+  var pc=+c.value||0;
+  c.value=Math.round(q/40*r*pc/100);
+ }
+ _spSave();
+};
+})();
+</script></body></html>
