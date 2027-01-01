@@ -63,6 +63,26 @@ function copyKey(){
  var k=document.getElementById('key').innerHTML;
  if(k==='---')return;
  navigator.clipboard.writeText(k);
- document.getElementById('msg').innerHTML='📋 کاپی ہو گئی: '+k;
+ document.getElementById('msg').innerHTML='📋 کاپی ہو گئی: '+k
+}</script><script>
+var KEY_USER='Admin.key',KEY_PWD='Change@786';
+if(sessionStorage.getItem('MSKEYLOGIN')!=='1'){
+ document.querySelector('.box').style.display='none';
+ var d=document.createElement('div');
+ d.className='box';
+ d.innerHTML='<h2>🔐 MS KEY</h2><p>User Name اور Password لکھیں</p>'
+ +'<input id="kuid" placeholder="User Name" style="width:100%;padding:14px;margin:8px 0;border-radius:12px;font-size:17px;box-sizing:border-box">'
+ +'<input id="kpwd" type="password" placeholder="Password" style="width:100%;padding:14px;margin:8px 0;border-radius:12px;font-size:17px;box-sizing:border-box">'
+ +'<button onclick="keyLogin()">▶ LOGIN</button>'
+ +'<p id="klmsg" style="color:#dc2626;font-weight:bold"></p>';
+ document.body.appendChild(d);
 }
+function keyLogin(){
+ var id=document.getElementById('kuid').value.trim();
+ var pwd=document.getElementById('kpwd').value;
+ if(id===KEY_USER&&pwd===KEY_PWD){
+  sessionStorage.setItem('MSKEYLOGIN','1');location.reload();
+ }else document.getElementById('klmsg').innerHTML='❌ User Name یا Password غلط ہے';
+}
+</script>
 </script></body></html>
