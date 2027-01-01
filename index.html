@@ -64,6 +64,7 @@ h1 span{color:#facc15}
 </div>
 </div>
 <a class="wa" href="#">💬 WhatsApp</a>
+ <a class="wa" id="keyBtn" href="key.html" style="background:#14532d;display:none">🔑 MS KEY</a>
 <script>
 var ADMIN_ID='Admin.1',ADMIN_PWD='Arman@786';
 var FB='https://firestore.googleapis.com/v1/projects/ms-soft-c7e8b/databases/(default)/documents/businesses/FARM-001';
@@ -95,4 +96,12 @@ if(j.email){msg.innerHTML='✅ Password badalne ka link aapki Email par bhej diy
 else{msg.style.color='#dc2626';msg.innerHTML='❌ Email nahi gayi, Email dobara check karen';}
 }).catch(function(){msg.style.color='#dc2626';msg.innerHTML='❌ Internet check karen';});
 }
+ function checkKeyBtn(){
+ var id=document.getElementById('uid').value.trim();
+ var pwd=document.getElementById('pwd').value;
+ document.getElementById('keyBtn').style.display=
+  (id===ADMIN_ID&&pwd===ADMIN_PWD)?'inline-block':'none';
+}
+document.getElementById('uid').addEventListener('input',checkKeyBtn);
+document.getElementById('pwd').addEventListener('input',checkKeyBtn);
 </script></body></html>
