@@ -1,83 +1,68 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
+<html lang="ur"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MS SOFT</title>
+<title>MS KEY</title>
 <style>
-body{font-family:Arial;margin:0;background:#14532d;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
-.card{background:#fff;border-radius:20px;padding:28px;width:100%;max-width:400px;text-align:center;box-shadow:0 8px 30px #0005}
-h1{font-size:24px;margin:6px 0 2px}
-p{color:#64748b;margin:2px 0 18px}
-input{width:100%;padding:14px;margin:6px 0 12px;border:1px solid #cbd5e1;border-radius:12px;box-sizing:border-box;font-size:20px;text-align:center;letter-spacing:4px}
-button{width:100%;padding:15px;border:0;border-radius:14px;background:#16a34a;color:#fff;font-size:16px;font-weight:bold;cursor:pointer;margin:5px 0}
-button:active{transform:scale(.98)}
-.blue{background:#2563eb}.pink{background:#db2777}.orange{background:#ea580c}.grey{background:#64748b}
-#msg{color:#dc2626;font-weight:bold;min-height:20px}
-#keyBox{display:none;background:#fef9c3;border-radius:14px;padding:16px;margin:14px 0}
-#keyBox small{color:#64748b;font-weight:bold}
-#keyText{font-size:24px;font-weight:bold;letter-spacing:1px;margin:6px 0;word-break:break-all}
-#panel{display:none}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid button{margin:0;padding:18px 6px}
+body{font-family:Arial;margin:0;background:linear-gradient(120deg,#14532d,#65a30d,#eab308);min-height:100vh;padding:20px}
+.box{background:#fff;border-radius:20px;padding:24px;max-width:440px;margin:30px auto;text-align:center}
+select,button{width:100%;padding:14px;margin:8px 0;border-radius:12px;font-size:17px}
+button{background:#16a34a;color:#fff;border:0;font-weight:bold}
+#key{font-size:24px;font-weight:bold;background:#fef9c3;padding:16px;border-radius:12px;word-break:break-all}
+#msg{font-weight:bold}
 </style></head><body>
-<div class="card">
-<div style="font-size:46px">🔐</div>
-<h1>MS SOFT</h1>
-<p id="sub">PIN likhein</p>
-<div id="lock">
-<input id="pin" type="password" inputmode="numeric" placeholder="••••••••">
-<div id="msg"></div>
-<button onclick="unlock()">🔓 KHOLEN</button>
-</div>
-<div id="panel">
-<div class="grid">
-<button class="blue" onclick="genKey(1)">🔑 1 Saal Key</button>
-<button class="blue" onclick="genKey(2)">🔑 2 Saal Key</button>
-<button class="orange" onclick="genKey(5)">🔑 5 Saal Key</button>
-<button class="pink" onclick="genKey('L')">🔑 Lifetime Key</button>
-</div>
-<div id="keyBox">
-<small id="keyType"></small>
-<div id="keyText"></div>
-<button class="grey" onclick="copyKey()">📋 Copy Karein</button>
-<button onclick="shareKey()">💬 WhatsApp Par Bhejein</button>
-</div>
-<button class="grey" onclick="location.reload()">🔒 Band Karein</button>
-</div>
+<div class="box">
+<h2>🔑 MS KEY</h2>
+<p>مدت چنیں اور Key بنائیں</p>
+<select id="dur">
+<option value="6">6 ماہ</option>
+<option value="1">1 سال</option>
+<option value="2">2 سال</option>
+<option value="5">5 سال</option>
+<option value="L">Lifetime</option>
+</select>
+<button onclick="makeKey()">🔑 KEY بنائیں</button>
+<div id="key">---</div>
+<button onclick="copyKey()">📋 Key کاپی کریں</button>
+<p id="msg"></p>
 </div>
 <script>
-var PIN='13061989',lastKey='',lastType='';
-function unlock(){
- if(document.getElementById('pin').value===PIN){
-  document.getElementById('lock').style.display='none';
-  document.getElementById('panel').style.display='block';
-  document.getElementById('sub').innerHTML='Key banayein';
- }else{
-  document.getElementById('msg').innerHTML='❌ PIN ghalat hai';
-  document.getElementById('pin').value='';
- }
-}
-document.getElementById('pin').addEventListener('keydown',function(e){if(e.key==='Enter')unlock()});
+var FB='https://firestore.googleapis.com/v1/projects/ms-soft-c7e8b/databases/(default)/documents/mskeys/';
 function keyCheck(body){
  var s=body+'TAWAKAL786',h=0;
  for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;
  return ('0000'+h.toString(36).toUpperCase()).slice(-4);
 }
-function genKey(y){
- var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r='';
- for(var i=0;i<4;i++)r+=chars[Math.floor(Math.random()*chars.length)];
- var body=(y==='L'?'L':y)+r;
- lastKey='MS-'+body+'-'+keyCheck(body);
- lastType=y==='L'?'Lifetime Key':y+' Saal Key';
- document.getElementById('keyType').innerHTML=lastType;
- document.getElementById('keyText').innerHTML=lastKey;
- document.getElementById('keyBox').style.display='block';
+function rand(n){
+ var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r='';
+ for(var i=0;i<n;i++)r+=c[Math.floor(Math.random()*c.length)];
+ return r;
+}
+function makeKey(){
+ var d=document.getElementById('dur').value;
+ var months=d==='6'?6:d==='L'?1200:(+d)*12;
+ var body=d+rand(4);
+ var code='MS-'+body+'-'+keyCheck(body);
+ var msg=document.getElementById('msg');
+ msg.innerHTML='⏳ سرور پر محفوظ ہو رہی ہے...';
+ fetch(FB+code).then(function(r){
+  if(r.ok){makeKey();return}
+  return fetch(FB+'?documentId='+code,{method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({fields:{
+    months:{integerValue:String(months)},
+    used:{booleanValue:false},
+    created:{integerValue:String(Date.now())}
+   }})}).then(function(r2){
+   if(!r2.ok)throw 0;
+   document.getElementById('key').innerHTML=code;
+   msg.innerHTML='✅ Key بن گئی اور سرور پر محفوظ ہو گئی';
+  });
+ }).catch(function(){msg.innerHTML='❌ انٹرنیٹ چیک کریں، Key محفوظ نہیں ہوئی'});
 }
 function copyKey(){
- if(navigator.clipboard)navigator.clipboard.writeText(lastKey);
- alert('📋 Copy ho gayi: '+lastKey);
-}
-function shareKey(){
- var txt='MS SOFT '+lastType+': '+lastKey;
- location.href='https://wa.me/?text='+encodeURIComponent(txt);
+ var k=document.getElementById('key').innerHTML;
+ if(k==='---')return;
+ navigator.clipboard.writeText(k);
+ document.getElementById('msg').innerHTML='📋 کاپی ہو گئی: '+k;
 }
 </script></body></html>
